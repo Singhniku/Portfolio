@@ -22,7 +22,7 @@
 | <img src="docs/life.webp" alt="Nikita hiking with mountains behind her" width="410"><br>**Off the clock**<br>Point at something and she goes and does it | <img src="docs/projects.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
 | <img src="docs/toolkit.webp" alt="A pit of basketballs, each named after a skill" width="410"><br>**Toolkit**<br>Every skill is a ball. The hoop works | <img src="docs/contact.webp" alt="Nikita waving next to an envelope" width="410"><br>**Say hi**<br>An envelope with the ways to write |
 
-## Built with it
+## The projects
 
 | Project | In a few words | Open |
 |---|---|---|
