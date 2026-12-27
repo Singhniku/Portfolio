@@ -10,6 +10,8 @@ import { createCharacter, SCENES } from './character.js';
 import { createTips, createDisclosures } from './reveal.js';
 import { createPit } from './pit.js';
 import { createReels } from './reels.js';
+import { createSky } from './sky.js';
+import { createArcade } from './arcade.js';
 
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   || new URLSearchParams(location.search).has('still');
@@ -19,6 +21,7 @@ const { gsap, Lenis } = window;
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wideQuery = window.matchMedia('(min-width: 900px) and (min-height: 600px)');
+const sideQuery = window.matchMedia('(max-height: 599px) and (min-width: 600px)');      // a phone on its side
 
 /* ============================================================ */
 /* Where she goes                                                */
@@ -31,12 +34,14 @@ const ROOMS = {
   top: {
     scene: 'work', cycle: SCENES,
     wide: { cx: 0.72, cy: 0.52, s: 0.6, w: 0.5 },
-    tall: { cx: 0.5, cy: 0.37, s: 0.44, w: 0.9 },
+    tall: { cx: 0.5, cy: 0.365, s: 0.42, w: 0.86 },
+    side: { cx: 0.66, cy: 0.55, s: 0.62, w: 0.42 },
   },
   life: {
     scene: 'dance', cycle: null,
     wide: { cx: 0.5, cy: 0.475, s: 0.52, w: 0.46 },
     tall: { cx: 0.5, cy: 0.49, s: 0.44, w: 0.94 },
+    side: { cx: 0.5, cy: 0.42, s: 0.5, w: 0.4 },
   },
   wall: {},
   projects: {
@@ -46,12 +51,19 @@ const ROOMS = {
   kit: {
     scene: 'fan', cycle: null,
     wide: { cx: 0.13, cy: 0.33, s: 0.36, w: 0.24 },
-    tall: { cx: 0.24, cy: 0.33, s: 0.2, w: 0.42 },
+    tall: { cx: 0.24, cy: 0.345, s: 0.19, w: 0.42 },
+    side: { cx: 0.09, cy: 0.37, s: 0.36, w: 0.2 },
+  },
+  play: {
+    scene: 'fan', cycle: null,
+    wide: { cx: 0.22, cy: 0.54, s: 0.54, w: 0.36 },
+    side: { cx: 0.21, cy: 0.52, s: 0.56, w: 0.34 },
   },
   contact: {
     scene: 'guide', cycle: null,
     wide: { cx: 0.29, cy: 0.52, s: 0.58, w: 0.46 },
-    tall: { cx: 0.5, cy: 0.33, s: 0.38, w: 0.8 },
+    tall: { cx: 0.5, cy: 0.355, s: 0.36, w: 0.8 },
+    side: { cx: 0.32, cy: 0.53, s: 0.62, w: 0.4 },
   },
 };
 /* In her time off she flies over whatever you point at, except that the Vagabond
@@ -84,8 +96,10 @@ function speak(text, ms = 0) {
 function spotFor(room) {
   const r = ROOMS[room];
   const wide = wideQuery.matches;
-  const spot = wide ? r.wide : r.tall;
+  const side = sideQuery.matches;
+  const spot = wide ? r.wide : side ? r.side : r.tall;
   if (!spot) return null;
+  if (room === 'life' && side) return { ...spot, cx: clamp(SPOT_X[act], 0.27, 0.76) };
   if (room === 'life' && !wide && act === 'travel') return { ...spot, cy: 0.565, s: 0.34 };        // room above her for the windows
   if (room === 'life' && wide) return { ...spot, cx: clamp(SPOT_X[act], 0.21, 0.79) };
   return spot;
@@ -106,8 +120,9 @@ function followHer(b) {
   const w = say.offsetWidth;
   const h = say.offsetHeight;
   const left = here === 'top' && !wideQuery.matches && innerWidth < 600 ? 166 : 12;      // clear of the badge on a phone
-  const x = clamp(b.x - w / 2, Math.min(left, innerWidth - w - 12), innerWidth - w - 12);
-  const y = Math.max(wideQuery.matches ? 14 : 66, b.top - h - 20);
+  const right = sideQuery.matches ? 262 : 12;      // and of the buttons, when they share her height
+  const x = clamp(b.x - w / 2, Math.min(left, innerWidth - w - right), innerWidth - w - right);
+  const y = Math.max(wideQuery.matches || sideQuery.matches ? 14 : 66, b.top - h - 20);
   say.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   say.style.setProperty('--tail', `${clamp(b.x - (x + w / 2), -w / 2 + 26, w / 2 - 26).toFixed(0)}px`);
 }
@@ -140,7 +155,19 @@ const rooms = [...document.querySelectorAll('.room')];
 const dockLinks = [...document.querySelectorAll('.dock a')];
 const ball = $('dock-ball');
 const sun = $('sun');
+/* Where the sun hangs in each room, as shares of the window: up between her and her
+   name, high through the day, and down again by the end. Always somewhere with sky. */
+const SUN = {
+  wide: { top: [0.445, 0.58], life: [0.6, 0.11], wall: [0.6, 0.12], projects: [0.5, 0.17], kit: [0.72, 0.19], play: [0.385, 0.2], contact: [0.46, 0.6] },
+  tall: { top: [0.9, 0.55], life: [0.9, 0.46], wall: [0.8, 0.1], projects: [0.88, 0.1], kit: [0.44, 0.3], play: [0.84, 0.18], contact: [0.86, 0.5] },
+  side: { top: [0.46, 0.5], life: [0.5, 0.09], wall: [0.5, 0.1], projects: [0.52, 0.09], kit: [0.6, 0.27], play: [0.36, 0.13], contact: [0.5, 0.3] },
+};
+function hangSun() {
+  const [x, y] = (wideQuery.matches ? SUN.wide : sideQuery.matches ? SUN.side : SUN.tall)[here] || SUN.wide.top;
+  sun.style.transform = `translate(${(x * innerWidth).toFixed(0)}px, ${(y * innerHeight).toFixed(0)}px)`;
+}
 let pit = null;
+let arcade = null;
 
 function rollDock(i) {
   const x = i * 50;
@@ -158,8 +185,10 @@ function enter(id, opts) {
     const on = a.getAttribute('href') === `#${id}`;
     if (on) { a.setAttribute('aria-current', 'true'); rollDock(i); } else a.removeAttribute('aria-current');
   });
+  hangSun();
   tips.hide();
   pit?.setActive(id === 'kit');
+  arcade?.setActive(id === 'play');
   goTo(id, opts);
 }
 
@@ -173,16 +202,11 @@ function onScroll() {
     const b = r.getBoundingClientRect();
     if (b.top <= mid && b.bottom > mid) { found = r.id; break; }
   }
-  const p = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1);
-  // sunrise low on the left, noon overhead, down on the right; the night borrows it for a moon
-  const x = 0.1 + p * 0.8;
-  const y = 0.74 - Math.sin(p * Math.PI) * 0.56;
-  sun.style.transform = `translate(${(x * innerWidth).toFixed(0)}px, ${(y * innerHeight).toFixed(0)}px)`;
   if (found !== here) enter(found);
 }
 const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
 window.addEventListener('scroll', tick, { passive: true });
-window.addEventListener('resize', () => { tick(); goTo(here, { jump: true }); });
+window.addEventListener('resize', () => { tick(); hangSun(); goTo(here, { jump: true }); });
 wideQuery.addEventListener('change', () => goTo(here, { jump: true }));
 
 /* ============================================================ */
@@ -223,30 +247,25 @@ for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) {
 }
 
 /* ============================================================ */
-/* Hello: the name, cut out of sticker paper                     */
+/* Hello: the name, blown up like balloons                       */
 /* ============================================================ */
 
-const HUES = ['#ff2e88', '#ff9f1c', '#00cfa6', '#7a3bff', '#2bb9ff'];
+const PUFFS = ['#ff9dbd', '#ffb3cb', '#ff8fb3', '#ffc1d5', '#ffa6c3'];
 {
   const art = $('name-art');
-  for (const layer of ['ink', 'cut', 'fill']) {
-    const l = document.createElement('span');
-    l.className = `name__layer name__layer--${layer}`;
-    let n = 0;
-    for (const word of ['Nikita', 'Singh']) {
-      const w = document.createElement('span');
-      w.className = 'name__word';
-      for (const ch of word) {
-        const i = document.createElement('i');
-        i.textContent = ch;
-        i.dataset.n = n;
-        if (layer === 'fill') i.style.color = HUES[n % HUES.length];
-        n += 1;
-        w.append(i);
-      }
-      l.append(w);
+  let n = 0;
+  for (const word of ['Nikita', 'Singh']) {
+    const w = document.createElement('span');
+    w.className = 'name__word';
+    for (const ch of word) {
+      const i = document.createElement('i');
+      i.textContent = ch;
+      i.dataset.n = n;
+      i.style.color = PUFFS[n % PUFFS.length];
+      n += 1;
+      w.append(i);
     }
-    art.append(l);
+    art.append(w);
   }
   const at = (n) => art.querySelectorAll(`i[data-n="${n}"]`);
   if (!still) {
@@ -254,11 +273,19 @@ const HUES = ['#ff2e88', '#ff9f1c', '#00cfa6', '#7a3bff', '#2bb9ff'];
       gsap.from(at(n), { y: -innerHeight * 0.7, rotate: (n % 2 ? 1 : -1) * 24, duration: 0.9, delay: 0.1 + n * 0.055, ease: 'bounce.out' });
     }
     art.addEventListener('pointerover', (e) => {
-      const i = e.target.closest('.name__layer--fill i');
+      const i = e.target.closest('i');
       if (!i || gsap.isTweening(i)) return;
       gsap.timeline()
         .to(at(i.dataset.n), { y: '-0.22em', rotate: (Math.random() - 0.5) * 26, duration: 0.16, ease: 'power2.out' })
         .to(at(i.dataset.n), { y: 0, rotate: 0, duration: 0.6, ease: 'bounce.out' });
+    });
+    // press a letter and it squashes like a balloon
+    art.addEventListener('click', (e) => {
+      const i = e.target.closest('i');
+      if (!i) return;
+      const r = i.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 12);
+      gsap.timeline({ defaults: { overwrite: true } }).to(i, { scaleX: 1.35, scaleY: 0.6, duration: 0.1, transformOrigin: '50% 100%' }).to(i, { scaleX: 1, scaleY: 1, y: 0, rotate: 0, duration: 1.3, ease: 'elastic.out(1.2, 0.3)' });
     });
     // the badge hangs from the top of the window and swings when touched
     const swing = document.querySelector('.lanyard__swing');
@@ -277,22 +304,12 @@ const HUES = ['#ff2e88', '#ff9f1c', '#00cfa6', '#7a3bff', '#2bb9ff'];
 /* Things that answer                                            */
 /* ============================================================ */
 
-function burst(x, y, n = 14) {
-  if (still) return;
-  for (let i = 0; i < n; i += 1) {
-    const dot = document.createElement('i');
-    dot.className = 'burst';
-    const size = 6 + Math.random() * 9;
-    Object.assign(dot.style, { width: `${size}px`, height: `${size}px`, background: HUES[i % HUES.length], borderRadius: i % 3 ? '50%' : '3px' });
-    document.body.append(dot);
-    const a = (i / n) * Math.PI * 2 + Math.random() * 0.5;
-    const reach = 60 + Math.random() * 90;
-    gsap.fromTo(dot, { x, y }, {
-      x: x + Math.cos(a) * reach, y: y + Math.sin(a) * reach + 40, rotate: Math.random() * 400, opacity: 0, scale: 0.3,
-      duration: 0.8 + Math.random() * 0.4, ease: 'power2.out', onComplete: () => dot.remove(),
-    });
-  }
-}
+const sky = createSky({
+  gsap, still,
+  getHer: () => (her?.isActive ? her.bounds() : null),
+  onCatch() { if (her?.isActive) { her.react('cheer'); speak('You caught a butterfly!', 2000); } },
+});
+function burst(x, y, n, shapes) { sky.burst(x, y, n, shapes); }
 
 const tips = createTips($('tip'));
 
@@ -382,6 +399,53 @@ for (const b of legend) {
 $('shake').addEventListener('click', () => pit.shake());
 document.fonts?.ready.then(() => { if (here === 'kit' || still) pit.refresh(); });
 
+/* the games */
+arcade = createArcade({
+  still,
+  onScore(x, y, worth) { burst(x, y, worth > 1 ? 14 : 6, ['heart', 'star']); },
+  onEnd(name, score, record, x, y) {
+    if (record) burst(x, y, 34, ['heart', 'bow', 'star']);
+    if (her && here === 'play') { her.react(record ? 'spin' : 'wave'); speak(record ? 'A new best!' : 'Good game!', 2200); }
+    $('live').textContent = $('card-text').textContent;
+  },
+});
+
+/* the bow hunt: five are tucked away, and whoever finds them all gives her one to wear */
+{
+  const bows = [...document.querySelectorAll('.bow')];
+  const kept = () => { try { return JSON.parse(sessionStorage.getItem('bows')) || []; } catch { return []; } };
+  const got = new Set(kept());
+  const show = () => {
+    for (const b of bows) b.hidden = got.has(b.dataset.bow);
+    $('found-n').textContent = `${got.size}/${bows.length}`;
+    $('found').setAttribute('aria-label', `Bow hunt: ${got.size} of ${bows.length} found`);
+    $('found').dataset.tip = got.size === bows.length ? 'You found all five. Press to hide them again.' : got.size ? `${bows.length - got.size} still hidden. Look in every room, and open things.` : 'Five bows are hidden on this page. Find them all!';
+    $('found').classList.toggle('is-done', got.size === bows.length);
+    try { sessionStorage.setItem('bows', JSON.stringify([...got])); } catch { /* fine without */ }
+  };
+  for (const b of bows) {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const r = b.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      got.add(b.dataset.bow);
+      show();
+      const all = got.size === bows.length;
+      burst(x, y, all ? 40 : 18, ['bow', 'heart', 'star']);
+      if (!still) gsap.fromTo($('found'), { scale: 1.35 }, { scale: 1, duration: 1, ease: 'elastic.out(1.2, 0.4)' });
+      if (all) {
+        her?.prize(true);
+        if (her?.isActive) { her.react('spin'); speak('All five! This one is going in my hair.', 4200); }
+        for (let i = 1; i < 6; i += 1) setTimeout(() => burst(Math.random() * innerWidth, Math.random() * innerHeight * 0.6, 22, ['bow', 'heart']), i * 260);
+      } else if (her?.isActive) speak(`${got.size} of ${bows.length}! Keep looking.`, 2200);
+      $('live').textContent = `Bow found. ${got.size} of ${bows.length}.`;
+    });
+  }
+  $('found').addEventListener('click', () => { if (got.size === bows.length) { got.clear(); her?.prize(false); } show(); });
+  show();
+}
+
 /* copy the address */
 $('copy-mail').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
@@ -434,8 +498,9 @@ createCharacter($('world'), {
   if (!her) throw new Error('no WebGL');
   her.isActive = true;
   her.onFrame(followHer);
+  her.prize($('found').classList.contains('is-done'));
   goTo(here, { jump: true });
-  if (here === 'top') speak('Hi! Tap me. Hover over anything.', 4200);
+  if (here === 'top') speak('Hi! Try touching everything.', 4200);
 }).catch(() => {
   her = null;
   document.documentElement.classList.add('no-webgl');

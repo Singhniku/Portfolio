@@ -16,31 +16,31 @@
 import * as THREE from 'three';
 import { makeFace, facePatch, hairOmbre, hairShell, hairStrands } from './face.js';
 
-const INK = 0x241036;
+const INK = 0xb06a86;          // a rose pencil line, never black
 
 const C = {
-  skin: 0xe9b184, skinDark: 0xd0925f,
+  skin: 0xf0bd97, skinDark: 0xdb9f77,
   hair: 0x2a1a12, hairLit: 0x4a3020,
   ink: INK,
   white: 0xfdfbff,
-  shirt: 0x3fb8b0,     // desk: a soft teal shirt
-  jacket: 0xef7a3d,    // trail: an orange shell
-  jersey: 0xff2e88,    // court: pink jersey
-  skirt: 0xffb01f,     // stage: marigold skirt
-  choli: 0xff2e88,
-  sleeve: 0x7a3bff,    // stage sleeves and dupatta: violet, so arms read against the pink
-  calm: 0x00cfa6,      // mornings: mint
-  pants: 0x3b2b63,
-  shorts: 0x2a1f52,
-  shoe: 0x00cfa6,
-  pack: 0x7a3bff,
-  ball: 0xff8c1a,
-  wood: 0xc98a4b,
+  shirt: 0xffadc7,     // desk: a baby pink shirt
+  jacket: 0xffffff,    // trail: a white shell
+  jersey: 0xff94b6,    // court: pink jersey
+  skirt: 0xffc3d6,     // stage: a tulle pink skirt
+  choli: 0xf07ba2,
+  sleeve: 0xfff0f5,    // stage sleeves and dupatta: white, so arms read against the pink
+  calm: 0xffc4d7,      // mornings: blush
+  pants: 0xe894b0,
+  shorts: 0xffffff,
+  shoe: 0xffffff,
+  pack: 0xee86a8,
+  ball: 0xffa3c0,
+  wood: 0xfff6f9,
 };
 
-/* Three flat bands of light: the cheapest route to a drawn look. */
+/* Five soft bands of light: the cheapest route to a drawn look. */
 const gradient = (() => {
-  const data = new Uint8Array([84, 170, 255]);
+  const data = new Uint8Array([150, 196, 228, 248, 255]);
   const tex = new THREE.DataTexture(data, data.length, 1, THREE.RedFormat);
   tex.minFilter = tex.magFilter = THREE.NearestFilter;
   tex.needsUpdate = true;
@@ -57,7 +57,7 @@ function piece(parent, geo, mat, x = 0, y = 0, z = 0, { line = 0, shadow = true 
   parent.add(m);
   if (line) {
     const o = new THREE.Mesh(geo, outlineMat);
-    o.scale.setScalar(line);
+    o.scale.setScalar(1 + (line - 1) * 0.62);        // a fine line
     o.castShadow = false;
     m.add(o);
   }
@@ -91,8 +91,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xdccbf5, 1.55));
-  const key = new THREE.DirectionalLight(0xffffff, 1.9);
+  scene.add(new THREE.HemisphereLight(0xffcddd, 0xffbcd2, 1.9));
+  const key = new THREE.DirectionalLight(0xffffff, 1.8);
   key.position.set(3.4, 8, 5.6);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -101,21 +101,35 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   key.shadow.camera.top = 8; key.shadow.camera.bottom = -4;
   key.shadow.bias = -0.0017;
   scene.add(key);
-  const rimA = new THREE.PointLight(0xff2e88, 11, 16, 2);
+  const rimA = new THREE.PointLight(0xffa9c4, 7, 16, 2);
   rimA.position.set(-3.6, 2.4, 2);
   scene.add(rimA);
-  const rimB = new THREE.PointLight(0x2bb9ff, 9, 16, 2);
+  const rimB = new THREE.PointLight(0xffe3ec, 6, 16, 2);
   rimB.position.set(3.6, 3.2, -1.2);
   scene.add(rimB);
 
-  // Her platform, and everything standing on it, so the lot can lean as it flies.
+  // Her cloud, and everything standing on it, so the lot can lean as it flies.
   const deck = new THREE.Group();
   scene.add(deck);
-
-  const disc = piece(deck, new THREE.CylinderGeometry(2.75, 2.85, 0.3, 64), toon(0xfffdfa), 0, -0.15, 0, { shadow: false });
-  disc.receiveShadow = true;
-  const ring = piece(deck, new THREE.TorusGeometry(2.77, 0.075, 12, 72), toon(INK), 0, 0, 0, { shadow: false });
-  ring.rotation.x = -Math.PI / 2;
+  const cloud = new THREE.Group();
+  deck.add(cloud);
+  const fluff = toon(0xffffff);
+  const top = piece(cloud, new THREE.CylinderGeometry(2.72, 2.4, 0.5, 48), fluff, 0, -0.25, 0, { shadow: false });
+  top.receiveShadow = true;
+  const puffs = [];
+  const puffGeo = new THREE.SphereGeometry(1, 20, 14);
+  const puff = (x, y, z, r, flat = 0.74) => {
+    const m = piece(cloud, puffGeo, fluff, x, y, z, { shadow: false });
+    m.scale.set(r, r * flat, r);
+    m.userData = { r, flat, seed: puffs.length * 1.7 };
+    puffs.push(m);
+  };
+  for (let i = 0; i < 18; i += 1) {
+    const a = (i / 18) * Math.PI * 2;
+    const r = 0.52 + 0.24 * Math.abs(Math.sin(i * 2.4));
+    puff(Math.cos(a) * 2.62, -0.34 - r * 0.16, Math.sin(a) * 2.62, r);
+  }
+  for (const [x, z, r] of [[-1.7, 1.5, 0.8], [0, 1.9, 0.95], [1.7, 1.5, 0.82], [-0.9, 0.6, 1.1], [1, 0.6, 1.1]]) puff(x, -0.95, z, r, 0.62);
 
   /* ================================================================ */
   /* Rig                                                               */
@@ -151,7 +165,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
 
   const torso = joint(hips, 0, 0, 0);
   const chest = piece(torso, new THREE.CapsuleGeometry(0.36, 0.42, 8, 20), topMat, 0, 0.44, 0, { line: 1.07 });
-  piece(torso, new THREE.CylinderGeometry(0.37, 0.33, 0.14, 20), toon(0x2f8f8a), 0, 0.1, 0, { line: 1.06 });
+  piece(torso, new THREE.CylinderGeometry(0.37, 0.33, 0.14, 20), toon(0xe58aa8), 0, 0.1, 0, { line: 1.06 });
 
   // the stage skirt, hidden until it is needed
   const skirt = piece(torso, new THREE.ConeGeometry(0.78, 1.1, 22, 1, true), toon(C.skirt, { side: THREE.DoubleSide }), 0, 0.02, 0, { shadow: false });
@@ -173,7 +187,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     piece(elbow, new THREE.CapsuleGeometry(0.088, 0.26, 6, 14), skinMat, 0, -0.16, 0, { line: 1.11 });
     const hand = joint(elbow, 0, -0.32, 0);
     piece(hand, new THREE.SphereGeometry(0.104, 14, 12), skinMat, 0, -0.02, 0, { line: 1.12 });
-    const bangles = piece(hand, new THREE.TorusGeometry(0.1, 0.022, 6, 14), toon(0xffd34d), 0, 0.08, 0, { shadow: false });
+    const bangles = piece(hand, new THREE.TorusGeometry(0.1, 0.022, 6, 14), toon(0xf4d6a6), 0, 0.08, 0, { shadow: false });
     bangles.rotation.x = Math.PI / 2;
     bangles.visible = false;
     arms.push({ shoulder, elbow, hand, sleeve, bangles, side });
@@ -253,7 +267,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   const specArms = new THREE.Group();
   for (const side of [1, -1]) {
     // Out at the temple and swept back, or the box surfaces through her cheek.
-    piece(specArms, new THREE.BoxGeometry(0.016, 0.016, 0.34), toon(0x4a3566), 0.432 * side, 0.45, -0.02, { shadow: false });
+    piece(specArms, new THREE.BoxGeometry(0.016, 0.016, 0.34), toon(0xb8587a), 0.432 * side, 0.45, -0.02, { shadow: false });
   }
   specArms.visible = false;
   head.add(specArms);
@@ -261,18 +275,18 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   // kit that comes and goes
   const pack = new THREE.Group();
   piece(pack, new THREE.BoxGeometry(0.56, 0.64, 0.32), toon(C.pack), 0, 0.46, -0.44, { line: 1.06 });
-  piece(pack, new THREE.BoxGeometry(0.44, 0.18, 0.18), toon(0x5d27c9), 0, 0.24, -0.54, { shadow: false });
-  for (const side of [1, -1]) piece(pack, new THREE.CapsuleGeometry(0.035, 0.42, 4, 8), toon(0x5d27c9), 0.2 * side, 0.5, -0.2, { shadow: false });
+  piece(pack, new THREE.BoxGeometry(0.44, 0.18, 0.18), toon(0xd97095), 0, 0.24, -0.54, { shadow: false });
+  for (const side of [1, -1]) piece(pack, new THREE.CapsuleGeometry(0.035, 0.42, 4, 8), toon(0xd97095), 0.2 * side, 0.5, -0.2, { shadow: false });
   pack.visible = false;
   torso.add(pack);
 
   const pole = new THREE.Group();
-  piece(pole, new THREE.CylinderGeometry(0.022, 0.016, 1.5, 8), toon(0x9a8bb5), 0, -0.6, 0, { shadow: false });
-  piece(pole, new THREE.SphereGeometry(0.05, 10, 8), toon(0x00cfa6), 0, 0.12, 0, { shadow: false });
+  piece(pole, new THREE.CylinderGeometry(0.022, 0.016, 1.5, 8), toon(0xf3b6c9), 0, -0.6, 0, { shadow: false });
+  piece(pole, new THREE.SphereGeometry(0.05, 10, 8), toon(0xf07ba2), 0, 0.12, 0, { shadow: false });
   pole.visible = false;
   armR.hand.add(pole);
 
-  const headband = piece(head, new THREE.TorusGeometry(0.47, 0.05, 8, 26), toon(0xff2e88), 0, 0.665, -0.005, { shadow: false });
+  const headband = piece(head, new THREE.TorusGeometry(0.47, 0.05, 8, 26), toon(0xf07ba2), 0, 0.665, -0.005, { shadow: false });
   headband.rotation.x = 1.42;                 // across the forehead, above the brows, lower at the back
   headband.scale.set(1.0, 1.04, 1.25);
   headband.visible = false;
@@ -296,21 +310,21 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const top = piece(g, new THREE.BoxGeometry(2.5, 0.12, 1.2), toon(C.wood), 0, 0.92, 1.15, { line: 1.03 });
     top.receiveShadow = true;
     for (const [x, z] of [[1.1, 1.55], [-1.1, 1.55], [1.1, 0.75], [-1.1, 0.75]]) {
-      piece(g, new THREE.CylinderGeometry(0.06, 0.06, 1.0, 10), toon(0x8d6b3f), x, 0.5, z, { shadow: false });
+      piece(g, new THREE.CylinderGeometry(0.06, 0.06, 1.0, 10), toon(0xf6c5d5), x, 0.5, z, { shadow: false });
     }
-    piece(g, new THREE.BoxGeometry(0.95, 0.06, 0.66), toon(0xcfd6e4), 0, 1.01, 1.0, { line: 1.04 });
+    piece(g, new THREE.BoxGeometry(0.95, 0.06, 0.66), toon(0xffe1ea), 0, 1.01, 1.0, { line: 1.04 });
     laptopLid.position.set(0, 1.01, 1.33);
-    piece(laptopLid, new THREE.BoxGeometry(0.95, 0.62, 0.05), toon(0xcfd6e4), 0, 0.31, 0, { line: 1.04 });
-    piece(laptopLid, new THREE.BoxGeometry(0.84, 0.52, 0.02), toon(0x7fe3d2, { emissive: 0x2a8f82, emissiveIntensity: 0.5 }), 0, 0.31, 0.035, { shadow: false });
+    piece(laptopLid, new THREE.BoxGeometry(0.95, 0.62, 0.05), toon(0xffe1ea), 0, 0.31, 0, { line: 1.04 });
+    piece(laptopLid, new THREE.BoxGeometry(0.84, 0.52, 0.02), toon(0xffffff, { emissive: 0xffc6d8, emissiveIntensity: 0.35 }), 0, 0.31, 0.035, { shadow: false });
     laptopLid.rotation.x = 0.3;
     g.add(laptopLid);
-    piece(g, new THREE.CylinderGeometry(0.13, 0.11, 0.24, 14), toon(0xff2e88), 0.95, 1.1, 0.95, { line: 1.06 });
-    piece(g, new THREE.TorusGeometry(0.08, 0.022, 6, 14), toon(0xff2e88), 1.1, 1.1, 0.95, { shadow: false }).rotation.y = Math.PI / 2;
+    piece(g, new THREE.CylinderGeometry(0.13, 0.11, 0.24, 14), toon(0xf07ba2), 0.95, 1.1, 0.95, { line: 1.06 });
+    piece(g, new THREE.TorusGeometry(0.08, 0.022, 6, 14), toon(0xf07ba2), 1.1, 1.1, 0.95, { shadow: false }).rotation.y = Math.PI / 2;
     // chair, behind her
-    piece(g, new THREE.BoxGeometry(0.82, 0.12, 0.8), toon(0x4b3a66), 0, 0.56, -0.05, { line: 1.04 });
-    piece(g, new THREE.BoxGeometry(0.82, 0.95, 0.12), toon(0x4b3a66), 0, 1.05, -0.42, { line: 1.04 });
-    piece(g, new THREE.CylinderGeometry(0.07, 0.07, 0.5, 10), toon(0x3b2b63), 0, 0.3, -0.05, { shadow: false });
-    piece(g, new THREE.CylinderGeometry(0.42, 0.42, 0.07, 16), toon(0x3b2b63), 0, 0.06, -0.05, { shadow: false });
+    piece(g, new THREE.BoxGeometry(0.82, 0.12, 0.8), toon(0xf6b8cb), 0, 0.56, -0.05, { line: 1.04 });
+    piece(g, new THREE.BoxGeometry(0.82, 0.95, 0.12), toon(0xf6b8cb), 0, 1.05, -0.42, { line: 1.04 });
+    piece(g, new THREE.CylinderGeometry(0.07, 0.07, 0.5, 10), toon(0xe79ab4), 0, 0.3, -0.05, { shadow: false });
+    piece(g, new THREE.CylinderGeometry(0.42, 0.42, 0.07, 16), toon(0xe79ab4), 0, 0.06, -0.05, { shadow: false });
     g.position.set(0, 0, 0);
     addSet('work', g, (t) => { laptopLid.rotation.x = 0.3 + Math.sin(t * 0.5) * 0.015; });
   }
@@ -318,7 +332,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   // --- the mountains ---
   {
     const g = new THREE.Group();
-    for (const [x, h, c] of [[-4.6, 2.6, 0x7cd0ff], [-2.4, 3.6, 0x46b6f7], [-0.1, 2.3, 0x93dcff], [2.5, 3.1, 0x59bffb], [4.7, 2.2, 0x93dcff]]) {
+    for (const [x, h, c] of [[-4.6, 2.6, 0xffc9da], [-2.4, 3.6, 0xffb0c9], [-0.1, 2.3, 0xffd6e3], [2.5, 3.1, 0xffbbd0], [4.7, 2.2, 0xffd6e3]]) {
       const m = piece(g, new THREE.ConeGeometry(h * 0.72, h, 4), toon(c), x, h / 2 - 0.1, -5.4, { shadow: false });
       m.rotation.y = Math.PI / 4;
       const snow = piece(g, new THREE.ConeGeometry(h * 0.26, h * 0.34, 4), toon(0xffffff), x, h - h * 0.17 - 0.1, -5.4, { shadow: false });
@@ -349,10 +363,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   deck.add(ball);
   {
     const g = new THREE.Group();
-    piece(g, new THREE.CylinderGeometry(0.09, 0.12, 4.2, 12), toon(0x6b5b86), 0, 2.1, 0, { shadow: false });
+    piece(g, new THREE.CylinderGeometry(0.09, 0.12, 4.2, 12), toon(0xf3b1c6), 0, 2.1, 0, { shadow: false });
     piece(g, new THREE.BoxGeometry(1.75, 1.14, 0.09), toon(0xffffff), 0, 3.7, 0.33, { line: 1.03, shadow: false });
-    piece(g, new THREE.BoxGeometry(0.64, 0.48, 0.03), toon(0xff2e88), 0, 3.52, 0.39, { shadow: false });
-    const rim = piece(g, new THREE.TorusGeometry(0.42, 0.045, 10, 28), toon(0xff5a1f), 0, 3.3, 0.88, { shadow: false });
+    piece(g, new THREE.BoxGeometry(0.64, 0.48, 0.03), toon(0xff94b6), 0, 3.52, 0.39, { shadow: false });
+    const rim = piece(g, new THREE.TorusGeometry(0.42, 0.045, 10, 28), toon(0xe8708f), 0, 3.3, 0.88, { shadow: false });
     rim.rotation.x = Math.PI / 2;
     piece(g, new THREE.CylinderGeometry(0.4, 0.26, 0.6, 14, 3, true),
       new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.8 }), 0, 3.0, 0.88, { shadow: false });
@@ -366,7 +380,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const g = new THREE.Group();
     for (let i = 0; i < 9; i++) {
       const n = new THREE.Group();
-      const col = [0xff2e88, 0x7a3bff, 0xff9f1c][i % 3];
+      const col = [0xff94b6, 0xf07ba2, 0xffb9cf][i % 3];
       piece(n, new THREE.SphereGeometry(0.15, 14, 12), toon(col), 0, 0, 0, { shadow: false });
       piece(n, new THREE.BoxGeometry(0.045, 0.46, 0.045), toon(col), 0.13, 0.26, 0, { shadow: false });
       n.userData.seed = Math.random() * 6.3;
@@ -387,10 +401,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   // --- the morning mat ---
   {
     const g = new THREE.Group();
-    const mat = piece(g, new THREE.BoxGeometry(2.3, 0.06, 1.35), toon(0xff2e88), 0, 0.03, 0.2, { line: 1.03, shadow: false });
+    const mat = piece(g, new THREE.BoxGeometry(2.3, 0.06, 1.35), toon(0xf07ba2), 0, 0.03, 0.2, { line: 1.03, shadow: false });
     mat.receiveShadow = true;
-    const sun = new THREE.Mesh(new THREE.CircleGeometry(1.55, 48), new THREE.MeshBasicMaterial({ color: 0xffb547 }));
-    const halo = new THREE.Mesh(new THREE.RingGeometry(1.72, 1.8, 48), new THREE.MeshBasicMaterial({ color: 0xff9f1c }));
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(1.55, 48), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    const halo = new THREE.Mesh(new THREE.RingGeometry(1.72, 1.8, 48), new THREE.MeshBasicMaterial({ color: 0xffb3cb }));
     sun.position.set(0, 1.35, -2.4); halo.position.set(0, 1.35, -2.42);
     g.add(sun, halo);
     addSet('yoga', g, (t) => {
@@ -399,15 +413,30 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     });
   }
 
+  // --- the prize: a bow for her hair, once all the hidden ones are found ---
+  const bow = new THREE.Group();
+  for (const side of [1, -1]) {
+    const loop = piece(bow, new THREE.SphereGeometry(0.17, 18, 12), toon(0xff86ab), 0.17 * side, 0.02, 0, { line: 1.08, shadow: false });
+    loop.scale.set(1.15, 0.8, 0.5);
+    loop.rotation.z = 0.35 * side;
+    const tail = piece(bow, new THREE.CapsuleGeometry(0.045, 0.2, 4, 8), toon(0xff86ab), 0.09 * side, -0.18, 0, { shadow: false });
+    tail.rotation.z = 0.4 * side;
+  }
+  piece(bow, new THREE.SphereGeometry(0.075, 14, 10), toon(0xf06a95), 0, 0, 0.05, { shadow: false });
+  bow.position.set(0.3, 0.93, 0.22);
+  bow.rotation.set(-0.25, 0.2, -0.38);
+  bow.visible = false;
+  head.add(bow);
+
   /* ---- wardrobe ---- */
   const OUTFIT = {
-    work: { top: C.shirt, leg: C.pants, specs: true, mouth: 'line', shoe: 0x3b2b63 },
-    travel: { top: C.jacket, leg: 0x4a5d7e, mouth: 'soft', pack: true, pole: true, shoe: 0x6b4a2f },
-    hoops: { top: C.jersey, sleeve: C.skin, leg: C.shorts, shin: C.skin, mouth: 'wide', band: true, shoe: 0x00cfa6 },
-    dance: { top: C.choli, sleeve: C.sleeve, leg: C.skirt, shin: C.skin, mouth: 'wide', skirt: true, bangles: true, flower: true, shoe: 0xffd34d },
+    work: { top: C.shirt, leg: C.pants, specs: true, mouth: 'line', shoe: 0xffffff },
+    travel: { top: C.jacket, leg: 0xe894b0, mouth: 'soft', pack: true, pole: true, shoe: 0xc9738f },
+    hoops: { top: C.jersey, sleeve: C.skin, leg: C.shorts, shin: C.skin, mouth: 'wide', band: true, shoe: 0xffffff },
+    dance: { top: C.choli, sleeve: C.sleeve, leg: C.skirt, shin: C.skin, mouth: 'wide', skirt: true, bangles: true, flower: true, shoe: 0xf4a9c0 },
     yoga: { top: C.calm, sleeve: C.skin, leg: C.pants, mouth: 'soft', shoe: C.skin },
-    guide: { top: C.shirt, leg: C.pants, specs: true, mouth: 'soft', shoe: 0x3b2b63 },
-    fan: { top: C.jersey, sleeve: C.skin, leg: C.shorts, shin: C.skin, mouth: 'wide', band: true, shoe: 0x00cfa6 },
+    guide: { top: C.shirt, leg: C.pants, specs: true, mouth: 'soft', shoe: 0xffffff },
+    fan: { top: C.jersey, sleeve: C.skin, leg: C.shorts, shin: C.skin, mouth: 'wide', band: true, shoe: 0xffffff },
   };
   let baseMouth = 'soft';
   function wear(name) {
@@ -936,9 +965,13 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     }
 
     const wide = (SHOT[sceneName] || SHOT.work).deck || 1;
-    const dk = disc.scale.x + (wide - disc.scale.x) * Math.min(1, dt * 5);
-    disc.scale.set(dk, 1, dk);
-    ring.scale.set(dk, dk, 1);
+    const dk = cloud.scale.x + (wide - cloud.scale.x) * Math.min(1, dt * 5);
+    cloud.scale.set(dk, 0.4 + 0.6 * dk, dk);
+    for (const m of puffs) {
+      const { r, flat, seed } = m.userData;
+      const b = r * (1 + Math.sin(t * 1.1 + seed) * 0.035);        // the cloud breathes
+      m.scale.set(b, b * flat, b);
+    }
     aim(dt);
   }
 
@@ -999,6 +1032,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       if (reduced) settle();
     },
     hover(on) { state.hover = on ? 1 : 0; },
+    prize(on) { bow.visible = on; if (reduced) settle(); },
     point(dir) { state.point = dir; if (reduced) settle(); },
     onFrame(fn) { onFrame = fn; fn(bounds()); },
     /* Off screen means off: no frames are drawn while she is hidden. */

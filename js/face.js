@@ -11,7 +11,7 @@
 
 import * as THREE from 'three';
 
-const INK = "#241036";
+const INK = "#6b3547";
 const SKIN_SHADE = "rgba(146, 86, 52, 0.32)";
 const SCLERA = "#fffaf6";
 
@@ -159,7 +159,7 @@ export function makeFace() {
 
     // Thin lower lid, only under the outer half.
     ctx.lineWidth = px(0.009);
-    ctx.strokeStyle = "rgba(40,16,54,0.55)";
+    ctx.strokeStyle = "rgba(120,60,80,0.5)";
     ctx.beginPath();
     ctx.moveTo(cx + w * 0.1 * side, cy + h * 0.88);
     ctx.quadraticCurveTo(cx + w * 0.7 * side, cy + h * 0.80, cx + w * 1.0 * side, cy + h * 0.35);
@@ -190,8 +190,8 @@ export function makeFace() {
     const cx = px(0.5);
     const cy = px(0.700);
     ctx.save();
-    ctx.strokeStyle = "#8e4442";
-    ctx.fillStyle = "#b2635c";
+    ctx.strokeStyle = "#c0526f";
+    ctx.fillStyle = "#d9728c";
     ctx.lineCap = "round";
     ctx.lineWidth = px(0.019);
 
@@ -247,8 +247,8 @@ export function makeFace() {
       const cy = px(0.625);
       const r = px(0.090);
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-      g.addColorStop(0, "rgba(212, 110, 92, 0.34)");
-      g.addColorStop(1, "rgba(212, 110, 92, 0)");
+      g.addColorStop(0, "rgba(255, 112, 146, 0.42)");
+      g.addColorStop(1, "rgba(255, 112, 146, 0)");
       ctx.beginPath();
       ctx.ellipse(cx, cy, r, r * 0.72, 0, 0, Math.PI * 2);
       ctx.fillStyle = g;
@@ -259,7 +259,7 @@ export function makeFace() {
   function spectacles() {
     if (!state.specs) return;
     ctx.save();
-    ctx.strokeStyle = "#4a3566";
+    ctx.strokeStyle = "#c25b7f";
     ctx.lineWidth = px(0.012);
     ctx.lineJoin = "round";
     for (const side of [-1, 1]) {
