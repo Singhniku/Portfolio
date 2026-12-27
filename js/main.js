@@ -84,6 +84,8 @@ let act = 'travel';
 const say = $('say');
 let saying = '';
 let sayTimer = 0;
+/* What she says about each hobby. In the mornings she keeps quiet: she is meditating. */
+const said = (name) => (name === 'yoga' ? '' : $(`n-${name}`).textContent);
 function speak(text, ms = 0) {
   clearTimeout(sayTimer);
   if (text) say.textContent = text;
@@ -97,7 +99,9 @@ function spotFor(room) {
   const r = ROOMS[room];
   const wide = wideQuery.matches;
   const side = sideQuery.matches;
-  const spot = wide ? r.wide : side ? r.side : r.tall;
+  let spot = wide ? r.wide : side ? r.side : r.tall;
+  // a short phone has less room between her desk and her name
+  if (r === ROOMS.top && spot === r.tall && innerHeight < 720) spot = { ...spot, cy: 0.34, s: 0.35, w: 0.72 };
   if (!spot) return null;
   if (room === 'life' && side) return { ...spot, cx: clamp(SPOT_X[act], 0.27, 0.76) };
   if (room === 'life' && !wide && act === 'travel') return { ...spot, cy: 0.565, s: 0.34 };        // room above her for the windows
@@ -142,7 +146,7 @@ function goTo(room, { jump = false } = {}) {
   if (her.current() !== scene) her.play(scene);
   const focused = document.activeElement;
   if (room === 'top') speak(LINES[scene]);
-  else if (room === 'life' && focused?.matches('.spot')) speak($(`n-${act}`).textContent);     // arrived by keyboard, already asking
+  else if (room === 'life' && focused?.matches('.spot')) speak(said(act));     // arrived by keyboard, already asking
   else speak('');
   if (room === 'contact') setTimeout(() => { if (here === 'contact') { her.react('wave'); speak('Hello!', 2300); } }, 700);
 }
@@ -250,7 +254,7 @@ for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) {
 /* Hello: the name, blown up like balloons                       */
 /* ============================================================ */
 
-const PUFFS = ['#ff9dbd', '#ffb3cb', '#ff8fb3', '#ffc1d5', '#ffa6c3'];
+const PUFFS = ['#e9bbb0', '#efdcb0', '#b8c6a6', '#eddcc3', '#bcd4df'];
 {
   const art = $('name-art');
   let n = 0;
@@ -259,7 +263,7 @@ const PUFFS = ['#ff9dbd', '#ffb3cb', '#ff8fb3', '#ffc1d5', '#ffa6c3'];
     w.className = 'name__word';
     for (const ch of word) {
       const i = document.createElement('i');
-      i.textContent = ch;
+      i.append(Object.assign(document.createElement('b'), { textContent: ch }));
       i.dataset.n = n;
       i.style.color = PUFFS[n % PUFFS.length];
       n += 1;
@@ -343,7 +347,7 @@ function doing(name, text) {
 }
 for (const s of spots) {
   s.setAttribute('aria-pressed', String(s.dataset.act === act));
-  const text = $(`n-${s.dataset.act}`).textContent;
+  const text = said(s.dataset.act);
   let hushed = false;
   const on = () => { if (!hushed) { doing(s.dataset.act, text); } };
   const off = () => { hushed = false; if (saying === text) speak(''); };

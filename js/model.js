@@ -67,7 +67,10 @@ function paint(map, colour = 0xffffff, shade = [0.86, 0.76, 0.76], side = THREE.
     s.vertexShader = `varying vec3 vTurn;\n${s.vertexShader}`.replace('#include <project_vertex>', 'vTurn = transformedNormal;\n#include <project_vertex>');
     s.fragmentShader = `varying vec3 vTurn;\nuniform vec3 uShade;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
       float turn = dot(normalize(vTurn), normalize(vec3(0.34, 0.42, 0.84)));
-      diffuseColor.rgb *= mix(uShade, vec3(1.0), smoothstep(-0.12, 0.2, turn));`);
+      // a broad soft shadow, a smaller deeper one inside it, and light along the edge
+      diffuseColor.rgb *= mix(uShade, vec3(1.0), smoothstep(-0.25, 0.42, turn)) * mix(vec3(0.95, 0.93, 0.93), vec3(1.0), smoothstep(-0.55, -0.2, turn));
+      float rim = pow(1.0 - clamp(normalize(vTurn).z, 0.0, 1.0), 3.0) * smoothstep(-0.1, 0.6, normalize(vTurn).x * 0.5 + normalize(vTurn).y * 0.6 + 0.2);
+      diffuseColor.rgb += (1.0 - diffuseColor.rgb) * rim * 0.32;`);
   };
   return m;
 }
@@ -84,9 +87,12 @@ function ink(colour) {
   inks.set(colour, m);
   return m;
 }
-export const LINE = { value: 0.0055 };
+export const LINE = { value: 0.006 };
 
-const SHADE = { hair: [0.74, 0.68, 0.7], shirt: [0.72, 0.7, 0.76], skin: [0.92, 0.8, 0.76], face: [0.92, 0.8, 0.76], pants: [0.93, 0.83, 0.87] };
+/* How far each cloth darkens as it turns from the light. */
+const SHADE = { hair: [0.74, 0.68, 0.7], blouse: [0.7, 0.68, 0.76], skin: [0.92, 0.79, 0.74], face: [0.93, 0.82, 0.77] };
+const CLOTH = [0.84, 0.78, 0.74];
+const PAINT = ['hair', 'skin', 'blouse', 'sweater', 'tee', 'kurti', 'henley', 'wide', 'jeans', 'jogger', 'skirt'];
 
 export async function loadNikita() {
   const tex = async (name) => {
@@ -95,10 +101,10 @@ export async function loadNikita() {
     t.anisotropy = 8;
     return t;
   };
-  const [file, hair, shirt, skin, pants, face] = await Promise.all([
-    unpack(new URL('her.bin', HERE)), tex('hair'), tex('shirt'), tex('skin'), tex('pants'), makeFace(new URL('face.webp', HERE).href),
+  const [file, face, ...cloth] = await Promise.all([
+    unpack(new URL('her.bin', HERE)), makeFace(new URL('face.webp', HERE).href), ...PAINT.map(tex),
   ]);
-  const maps = { hair, shirt, skin, pants, face: face.texture };
+  const maps = { face: face.texture, ...Object.fromEntries(PAINT.map((n, i) => [n, cloth[i]])) };
 
   const bones = file.bones.map(([name]) => { const b = new THREE.Bone(); b.name = name; b.target = new THREE.Euler(); return b; });
   file.bones.forEach(([, parent, p], i) => {
@@ -115,7 +121,7 @@ export async function loadNikita() {
   const parts = {};
   for (const m of file.meshes) {
     const flat = m.tex.startsWith('#');
-    const mat = paint(flat ? null : maps[m.tex], flat ? m.tex : 0xffffff, flat ? SHADE.pants : SHADE[m.tex], m.tex === 'hair' || m.name === 'shorts' ? THREE.DoubleSide : THREE.FrontSide);
+    const mat = paint(flat ? null : maps[m.tex], flat ? m.tex : 0xffffff, SHADE[m.tex] || CLOTH, m.tex === 'hair' ? THREE.DoubleSide : THREE.FrontSide);
     const mesh = new THREE.SkinnedMesh(m.geometry, mat);
     mesh.bind(skeleton, new THREE.Matrix4());
     mesh.frustumCulled = false;

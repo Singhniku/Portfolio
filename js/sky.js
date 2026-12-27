@@ -7,7 +7,7 @@
    and none of it runs when reduced motion has been asked for. */
 
 const TAU = Math.PI * 2;
-const PINKS = ['#ff9dbd', '#ffb9cf', '#ffd3e1', '#ffffff', '#f285a8'];
+const PINKS = ['#f0c4bb', '#f6d9d0', '#fbe9e2', '#ffffff', '#e6aaa4'];
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -17,11 +17,11 @@ const DRAW = {
   petal(c) { c.beginPath(); c.moveTo(0, 0.46); c.bezierCurveTo(-0.5, 0.2, -0.36, -0.42, -0.1, -0.44); c.lineTo(0, -0.34); c.lineTo(0.1, -0.44); c.bezierCurveTo(0.36, -0.42, 0.5, 0.2, 0, 0.46); c.fill(); },
   heart(c) { c.beginPath(); c.moveTo(0, 0.42); c.bezierCurveTo(-0.72, -0.06, -0.4, -0.52, 0, -0.18); c.bezierCurveTo(0.4, -0.52, 0.72, -0.06, 0, 0.42); c.fill(); },
   star(c) { c.beginPath(); for (let i = 0; i < 8; i += 1) { const r = i % 2 ? 0.13 : 0.48; c.lineTo(Math.cos((i / 8) * TAU) * r, Math.sin((i / 8) * TAU) * r); } c.closePath(); c.fill(); },
-  bow(c) { for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(0.16 * s, -0.4, 0.5 * s, -0.4, 0.46 * s, 0); c.bezierCurveTo(0.5 * s, 0.34, 0.16 * s, 0.26, 0, 0); c.fill(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0.26 * s, 0.46); c.lineTo(0.1 * s, 0.42); c.fill(); } c.beginPath(); c.arc(0, 0, 0.1, 0, TAU); c.fillStyle = '#e8708f'; c.fill(); },
+  bow(c) { for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(0.16 * s, -0.4, 0.5 * s, -0.4, 0.46 * s, 0); c.bezierCurveTo(0.5 * s, 0.34, 0.16 * s, 0.26, 0, 0); c.fill(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0.26 * s, 0.46); c.lineTo(0.1 * s, 0.42); c.fill(); } c.beginPath(); c.arc(0, 0, 0.1, 0, TAU); c.fillStyle = '#dc9584'; c.fill(); },
   bloom(c, colour) {
     for (let i = 0; i < 5; i += 1) { c.save(); c.rotate((i / 5) * TAU); c.translate(0, -0.25); c.scale(0.62, 0.56); c.rotate(Math.PI); c.fillStyle = colour; DRAW.petal(c); c.restore(); }
-    c.fillStyle = '#f285a8'; c.beginPath(); c.arc(0, 0, 0.075, 0, TAU); c.fill();
-    c.strokeStyle = '#f285a8'; c.lineWidth = 0.018; for (let i = 0; i < 5; i += 1) { const a = (i / 5) * TAU + 0.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 0.19, Math.sin(a) * 0.19); c.stroke(); }
+    c.fillStyle = '#e6aaa4'; c.beginPath(); c.arc(0, 0, 0.075, 0, TAU); c.fill();
+    c.strokeStyle = '#e6aaa4'; c.lineWidth = 0.018; for (let i = 0; i < 5; i += 1) { const a = (i / 5) * TAU + 0.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 0.19, Math.sin(a) * 0.19); c.stroke(); }
   },
 };
 const sprites = new Map();
@@ -54,7 +54,7 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
   const wind = { x: -999, y: -999, vx: 0, vy: 0 };
 
   function petal(anywhere) {
-    return { k: sprite('petal', pick(['#ffb9cf', '#ffd3e1', '#ffc4d7', '#ffffff'])), x: rand(-40, W + 60), y: anywhere ? rand(-20, H) : -24, vx: 0, vy: rand(20, 44), drift: rand(-16, 6), rot: rand(0, TAU), vr: rand(-1, 1), size: rand(10, 20), seed: rand(0, 9), ambient: true };
+    return { k: sprite('petal', pick(['#f6d9d0', '#fbe9e2', '#fbe8e1', '#ffffff'])), x: rand(-40, W + 60), y: anywhere ? rand(-20, H) : -24, vx: 0, vy: rand(20, 44), drift: rand(-16, 6), rot: rand(0, TAU), vr: rand(-1, 1), size: rand(10, 20), seed: rand(0, 9), ambient: true };
   }
   function resize() {
     W = innerWidth; H = innerHeight;
@@ -81,7 +81,7 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
   }
   function bloom(x, y) {
     if (bits.filter((b) => b.bloom).length > 26) bits.splice(bits.findIndex((b) => b.bloom), 1);
-    bits.push({ k: sprite('bloom', pick(['#ff9dbd', '#ffb3cb', '#ffc4d7'])), x, y, vx: 0, vy: 0, rot: rand(0, TAU), vr: 0.12, size: rand(46, 74), life: 7, age: 0, bloom: true });
+    bits.push({ k: sprite('bloom', pick(['#f0c4bb', '#f7dfa6', '#fbe8e1'])), x, y, vx: 0, vy: 0, rot: rand(0, TAU), vr: 0.12, size: rand(46, 74), life: 7, age: 0, bloom: true });
     burst(x, y, 5, ['petal']);
   }
 
@@ -140,7 +140,7 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
     wind.vx = e.movementX * 9; wind.vy = e.movementY * 9; wind.x = e.clientX; wind.y = e.clientY;
     if (e.pointerType !== 'mouse' || Math.hypot(e.clientX - trail.x, e.clientY - trail.y) < 34) return;
     trail = { x: e.clientX, y: e.clientY };
-    bits.push({ k: sprite(Math.random() < 0.25 ? 'heart' : 'star', pick(['#ffb9cf', '#ffffff', '#ff9dbd'])), x: e.clientX + rand(-6, 6), y: e.clientY + rand(2, 14), vx: rand(-12, 12), vy: rand(8, 30), rot: rand(0, 1), vr: rand(-2, 2), size: rand(9, 16), life: 0.75, age: 0 });
+    bits.push({ k: sprite(Math.random() < 0.25 ? 'heart' : 'star', pick(['#f6d9d0', '#ffffff', '#f0c4bb'])), x: e.clientX + rand(-6, 6), y: e.clientY + rand(2, 14), vx: rand(-12, 12), vy: rand(8, 30), rot: rand(0, 1), vr: rand(-2, 2), size: rand(9, 16), life: 0.75, age: 0 });
   }, { passive: true });
 
   /* ---------------- the sky itself ---------------- */
@@ -168,7 +168,7 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
   /* A branch in the corner. Blossoms are placed along it; press it and it lets go. */
   const branch = document.getElementById('branch');
   const spots = [[322, 26, 15], [300, 58, 19], [276, 36, 13], [262, 78, 21], [236, 60, 15], [226, 96, 18], [204, 78, 12], [186, 112, 20], [160, 96, 13], [146, 126, 17], [120, 118, 12], [104, 142, 16], [78, 136, 11], [60, 156, 14], [286, 104, 14], [270, 132, 17], [252, 152, 12], [330, 88, 17], [344, 124, 13], [205, 140, 12]];
-  branch.innerHTML = `<svg viewBox="0 0 380 190"><g fill="none" stroke="#d99bb0" stroke-linecap="round"><path stroke-width="9" d="M384 22C330 40 300 66 246 84"/><path stroke-width="6" d="M250 82C200 104 150 112 58 156"/><path stroke-width="4.5" d="M312 52c-16 34-30 66-62 100M352 32c2 34 0 62-10 92M196 104c10 14 10 24 8 36"/></g>${spots.map(([x, y, r], i) => `<g class="blossom" style="--d:${(i % 5) * 0.4}s" transform="translate(${x} ${y})"><g>${[0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a + i * 17})" d="M0 0C${-r * 0.75} ${-r * 0.4} ${-r * 0.55} ${-r * 1.15} ${-r * 0.12} ${-r}L0 ${-r * 0.84}L${r * 0.12} ${-r}C${r * 0.55} ${-r * 1.15} ${r * 0.75} ${-r * 0.4} 0 0z" fill="${['#ffd3e1', '#ffe4ec', '#ffc4d7', '#fff'][i % 4]}" stroke="#f7b3c8" stroke-width="1"/>`).join('')}<circle r="${r * 0.2}" fill="#f285a8"/></g></g>`).join('')}</svg>`;
+  branch.innerHTML = `<svg viewBox="0 0 380 190"><g fill="none" stroke="#b39c86" stroke-linecap="round"><path stroke-width="9" d="M384 22C330 40 300 66 246 84"/><path stroke-width="6" d="M250 82C200 104 150 112 58 156"/><path stroke-width="4.5" d="M312 52c-16 34-30 66-62 100M352 32c2 34 0 62-10 92M196 104c10 14 10 24 8 36"/></g>${spots.map(([x, y, r], i) => `<g class="blossom" style="--d:${(i % 5) * 0.4}s" transform="translate(${x} ${y})"><g>${[0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a + i * 17})" d="M0 0C${-r * 0.75} ${-r * 0.4} ${-r * 0.55} ${-r * 1.15} ${-r * 0.12} ${-r}L0 ${-r * 0.84}L${r * 0.12} ${-r}C${r * 0.55} ${-r * 1.15} ${r * 0.75} ${-r * 0.4} 0 0z" fill="${['#fbe9e2', '#fdf3ec', '#fbe8e1', '#fff'][i % 4]}" stroke="#cfc7e0" stroke-width="1"/>`).join('')}<circle r="${r * 0.2}" fill="#e6aaa4"/></g></g>`).join('')}</svg>`;
   branch.addEventListener('click', () => {
     rain(branch.getBoundingClientRect(), 22, ['petal', 'petal', 'bloom']);
     gsap.fromTo(branch.firstElementChild, { rotate: -5 }, { rotate: 0, duration: 1.8, ease: 'elastic.out(1.3, 0.25)', transformOrigin: '100% 10%' });
@@ -179,7 +179,7 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
     const el = document.createElement('div');
     el.className = 'fly';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<svg viewBox="0 0 60 50"><g class="fly__l"><path d="M30 26C22 4 4 2 3 14s12 16 27 14z" fill="#ffb9cf" stroke="#e8708f" stroke-width="2"/><path d="M30 28C18 30 8 36 12 44s16 0 18-14z" fill="#ffd3e1" stroke="#e8708f" stroke-width="2"/></g><g class="fly__r"><path d="M30 26C38 4 56 2 57 14s-12 16-27 14z" fill="#ffb9cf" stroke="#e8708f" stroke-width="2"/><path d="M30 28c12 2 22 8 18 16s-16 0-18-14z" fill="#ffd3e1" stroke="#e8708f" stroke-width="2"/></g><path d="M30 17v20M30 17c-1-4-3-6-6-7M30 17c1-4 3-6 6-7" fill="none" stroke="#b4587a" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    el.innerHTML = '<svg viewBox="0 0 60 50"><g class="fly__l"><path d="M30 26C22 4 4 2 3 14s12 16 27 14z" fill="#f6d9d0" stroke="#dc9584" stroke-width="2"/><path d="M30 28C18 30 8 36 12 44s16 0 18-14z" fill="#fbe9e2" stroke="#dc9584" stroke-width="2"/></g><g class="fly__r"><path d="M30 26C38 4 56 2 57 14s-12 16-27 14z" fill="#f6d9d0" stroke="#dc9584" stroke-width="2"/><path d="M30 28c12 2 22 8 18 16s-16 0-18-14z" fill="#fbe9e2" stroke="#dc9584" stroke-width="2"/></g><path d="M30 17v20M30 17c-1-4-3-6-6-7M30 17c1-4 3-6 6-7" fill="none" stroke="#8a6a55" stroke-width="2.4" stroke-linecap="round"/></svg>';
     document.body.append(el);
     const f = { el, x: rand(0.2, 0.9) * innerWidth, y: rand(0.15, 0.5) * innerHeight, tx: 0, ty: 0, vx: 0, vy: 0, hurry: 0, rest: 0, next: 0, i };
     el.addEventListener('pointerdown', (e) => {

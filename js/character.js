@@ -16,9 +16,10 @@
 import * as THREE from 'three';
 import { loadNikita, LINE } from './model.js';
 
-const INK = 0xb06a86;          // a rose pencil line, never black
+const INK = 0x9b8069;          // a brown pencil line, never black
 
-const C = { pack: 0xee86a8, ball: 0xffa3c0, wood: 0xfff6f9 };
+/* Oat, light wood, sage and butter, with blush for company. */
+const C = { ball: 0xe2b08c, wood: 0xecdcc4, woodDark: 0xd9c4a4, sage: 0xb7c2aa, leaf: 0xa3b396, butter: 0xf0e2bf, blush: 0xecd0c8, clay: 0xd6a58d };
 
 /* Five soft bands of light: the cheapest route to a drawn look. */
 const gradient = (() => {
@@ -67,8 +68,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
 
-  scene.add(new THREE.HemisphereLight(0xffcddd, 0xffbcd2, 1.9));
-  const key = new THREE.DirectionalLight(0xffffff, 1.8);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xf4ece2, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 1.55);
   key.position.set(3.4, 8, 5.6);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -77,10 +78,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   key.shadow.camera.top = 8; key.shadow.camera.bottom = -4;
   key.shadow.bias = -0.0017;
   scene.add(key);
-  const rimA = new THREE.PointLight(0xffa9c4, 7, 16, 2);
+  const rimA = new THREE.PointLight(0xfff2e2, 3.5, 16, 2);
   rimA.position.set(-3.6, 2.4, 2);
   scene.add(rimA);
-  const rimB = new THREE.PointLight(0xffe3ec, 6, 16, 2);
+  const rimB = new THREE.PointLight(0xf2f6f8, 2, 16, 2);
   rimB.position.set(3.6, 3.2, -1.2);
   scene.add(rimB);
 
@@ -123,36 +124,31 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   const [armL, armR] = arms;            // armL is on the viewer's right, toward the hoop
   for (const a of arms) {
     a.bangles = new THREE.Group();
-    for (let i = 0; i < 3; i += 1) piece(a.bangles, new THREE.TorusGeometry(0.047, 0.009, 6, 18), toon([0xf4c98a, 0xffffff, 0xf4c98a][i]), 0, 0.03 + i * 0.022, 0, { shadow: false }).rotation.x = Math.PI / 2;
+    for (let i = 0; i < 3; i += 1) piece(a.bangles, new THREE.TorusGeometry(0.052, 0.01, 6, 18), toon([0xe2b765, 0xc57c84, 0xe2b765][i]), 0, 0.02 + i * 0.024, 0, { shadow: false }).rotation.x = Math.PI / 2;
     a.bangles.visible = false;
     a.hand.add(a.bangles);
   }
 
   const flower = new THREE.Group();
   for (let i = 0; i < 5; i += 1) {
-    const p = piece(flower, new THREE.SphereGeometry(0.052, 12, 10), toon(0xffffff), Math.cos(i * 1.257) * 0.055, Math.sin(i * 1.257) * 0.055, 0, { line: 1.08, shadow: false });
+    const p = piece(flower, new THREE.SphereGeometry(0.044, 12, 10), toon(0xfbe9e4), Math.cos(i * 1.257) * 0.062, Math.sin(i * 1.257) * 0.062, 0, { line: 1.08, shadow: false });
     p.scale.z = 0.5;
   }
-  piece(flower, new THREE.SphereGeometry(0.03, 10, 8), toon(0xf6c667), 0, 0, 0.025, { shadow: false });
-  flower.position.set(0.3, 0.31, 0.1);
+  piece(flower, new THREE.SphereGeometry(0.024, 10, 8), toon(0xe0b566), 0, 0, 0.025, { shadow: false });
+  flower.position.set(0.4, 0.4, 0.13);
+  flower.scale.setScalar(1.25);
   flower.rotation.y = 0.9;
   flower.visible = false;
   head.add(flower);
 
   // kit that comes and goes
-  const pack = new THREE.Group();
-  piece(pack, new THREE.BoxGeometry(0.56, 0.6, 0.26), toon(C.pack), 0, 0.34, -0.42, { line: 1.06 });
-  piece(pack, new THREE.BoxGeometry(0.44, 0.18, 0.16), toon(0xd97095), 0, 0.14, -0.55, { shadow: false });
-  pack.visible = false;
-  torso.add(pack);
-
   const pole = new THREE.Group();
-  piece(pole, new THREE.CylinderGeometry(0.02, 0.014, 1.5, 8), toon(0xf3b6c9), 0, -0.66, 0.02, { shadow: false });
-  piece(pole, new THREE.SphereGeometry(0.045, 10, 8), toon(0xf07ba2), 0, 0.09, 0.02, { shadow: false });
+  piece(pole, new THREE.CylinderGeometry(0.02, 0.014, 1.5, 8), toon(0xcfa97c), 0, -0.6, 0.02, { shadow: false });
+  piece(pole, new THREE.SphereGeometry(0.045, 10, 8), toon(0xa87c55), 0, 0.12, 0.02, { shadow: false });
   pole.visible = false;
   armR.hand.add(pole);
 
-  const headband = piece(head, new THREE.TorusGeometry(0.3, 0.018, 8, 48), toon(0xf07ba2), 0, 0.425, -0.05, { shadow: false });
+  const headband = piece(head, new THREE.TorusGeometry(0.4, 0.024, 8, 48), toon(C.sage), 0, 0.565, -0.066, { shadow: false });
   headband.rotation.x = 1.45;                 // across her forehead, lower at the back
   headband.scale.set(1.045, 0.985, 2.3);
   headband.visible = false;
@@ -176,21 +172,34 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const top = piece(g, new THREE.BoxGeometry(2.5, 0.12, 1.2), toon(C.wood), 0, 0.92, 1.15, { line: 1.03 });
     top.receiveShadow = true;
     for (const [x, z] of [[1.1, 1.55], [-1.1, 1.55], [1.1, 0.75], [-1.1, 0.75]]) {
-      piece(g, new THREE.CylinderGeometry(0.06, 0.06, 1.0, 10), toon(0xf6c5d5), x, 0.5, z, { shadow: false });
+      piece(g, new THREE.CylinderGeometry(0.06, 0.06, 1.0, 10), toon(C.woodDark), x, 0.5, z, { shadow: false });
     }
-    piece(g, new THREE.BoxGeometry(0.8, 0.05, 0.56), toon(0xffe1ea), 0, 1.0, 1.0, { line: 1.04 });
+    piece(g, new THREE.BoxGeometry(0.8, 0.05, 0.56), toon(0xf7f4ef), 0, 1.0, 1.0, { line: 1.04 });
     laptopLid.position.set(0, 1.0, 1.28);
-    piece(laptopLid, new THREE.BoxGeometry(0.8, 0.46, 0.04), toon(0xffe1ea), 0, 0.23, 0, { line: 1.04 });
-    piece(laptopLid, new THREE.BoxGeometry(0.7, 0.37, 0.02), toon(0xffffff, { emissive: 0xffc6d8, emissiveIntensity: 0.35 }), 0, 0.23, 0.03, { shadow: false });
+    piece(laptopLid, new THREE.BoxGeometry(0.8, 0.46, 0.04), toon(0xf7f4ef), 0, 0.23, 0, { line: 1.04 });
+    piece(laptopLid, new THREE.BoxGeometry(0.7, 0.37, 0.02), toon(0xffffff, { emissive: 0xcfe2ea, emissiveIntensity: 0.4 }), 0, 0.23, 0.03, { shadow: false });
     laptopLid.rotation.x = 0.3;
     g.add(laptopLid);
-    piece(g, new THREE.CylinderGeometry(0.13, 0.11, 0.24, 14), toon(0xf07ba2), 0.95, 1.1, 0.95, { line: 1.06 });
-    piece(g, new THREE.TorusGeometry(0.08, 0.022, 6, 14), toon(0xf07ba2), 1.1, 1.1, 0.95, { shadow: false }).rotation.y = Math.PI / 2;
+    piece(g, new THREE.CylinderGeometry(0.13, 0.11, 0.24, 14), toon(C.blush), 0.86, 1.1, 1.05, { line: 1.06 });
+    piece(g, new THREE.TorusGeometry(0.08, 0.022, 6, 14), toon(C.blush), 1.01, 1.1, 1.05, { shadow: false }).rotation.y = 0;
+    // something green, a couple of books, and a rug to put her feet on
+    piece(g, new THREE.CylinderGeometry(0.15, 0.115, 0.2, 18), toon(C.clay), -0.92, 1.08, 0.86, { line: 1.06 });
+    for (let i = 0; i < 9; i += 1) {
+      const a = i * 2.4;
+      const leaf = piece(g, new THREE.SphereGeometry(0.1, 14, 10), toon(i % 3 ? C.leaf : C.sage), -0.92 + Math.cos(a) * (0.05 + i * 0.012), 1.24 + (i % 4) * 0.055 + i * 0.008, 0.86 + Math.sin(a) * (0.05 + i * 0.012), { line: 1.09 });
+      leaf.scale.set(0.62, 1.5, 0.4);
+      leaf.rotation.set(Math.sin(a) * 0.75, -a, -Math.cos(a) * 0.75);
+    }
+    for (const [y, w, c, r] of [[1.0, 0.46, 0xc7d8e2, 0.12], [1.065, 0.42, C.butter, -0.1], [1.125, 0.36, 0xf7f0e4, 0.2]]) piece(g, new THREE.BoxGeometry(w, 0.06, 0.3), toon(c), -0.5, y + 0.01, 1.38, { line: 1.04 }).rotation.y = r;
+    const rug = piece(g, new THREE.CylinderGeometry(1.5, 1.5, 0.03, 56), toon(C.butter), 0, 0.015, 0.75, { shadow: false });
+    rug.receiveShadow = true;
+    const rugRing = piece(g, new THREE.TorusGeometry(1.36, 0.02, 6, 64), toon(0xfffaf0), 0, 0.032, 0.75, { shadow: false });
+    rugRing.rotation.x = Math.PI / 2;
     // chair, behind her
-    piece(g, new THREE.BoxGeometry(0.82, 0.12, 0.8), toon(0xf6b8cb), 0, 0.56, -0.05, { line: 1.04 });
-    piece(g, new THREE.BoxGeometry(0.82, 0.95, 0.12), toon(0xf6b8cb), 0, 1.02, -0.3, { line: 1.04 });
-    piece(g, new THREE.CylinderGeometry(0.07, 0.07, 0.5, 10), toon(0xe79ab4), 0, 0.3, -0.05, { shadow: false });
-    piece(g, new THREE.CylinderGeometry(0.42, 0.42, 0.07, 16), toon(0xe79ab4), 0, 0.06, -0.05, { shadow: false });
+    piece(g, new THREE.BoxGeometry(0.82, 0.12, 0.8), toon(C.sage), 0, 0.56, -0.05, { line: 1.04 });
+    piece(g, new THREE.BoxGeometry(0.82, 0.95, 0.12), toon(C.sage), 0, 1.02, -0.3, { line: 1.04 });
+    piece(g, new THREE.CylinderGeometry(0.07, 0.07, 0.5, 10), toon(C.woodDark), 0, 0.3, -0.05, { shadow: false });
+    piece(g, new THREE.CylinderGeometry(0.42, 0.42, 0.07, 16), toon(C.woodDark), 0, 0.06, -0.05, { shadow: false });
     g.position.set(0, 0, -0.2);
     addSet('work', g, (t) => { laptopLid.rotation.x = 0.3 + Math.sin(t * 0.5) * 0.015; });
   }
@@ -198,7 +207,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   // --- the mountains ---
   {
     const g = new THREE.Group();
-    for (const [x, h, c] of [[-4.6, 2.6, 0xffc9da], [-2.4, 3.6, 0xffb0c9], [-0.1, 2.3, 0xffd6e3], [2.5, 3.1, 0xffbbd0], [4.7, 2.2, 0xffd6e3]]) {
+    for (const [x, h, c] of [[-4.6, 2.6, 0xc9d8cf], [-2.4, 3.6, 0xb3c8c6], [-0.1, 2.3, 0xd9e2d3], [2.5, 3.1, 0xbfd0c9], [4.7, 2.2, 0xdde5d8]]) {
       const m = piece(g, new THREE.ConeGeometry(h * 0.72, h, 4), toon(c), x, h / 2 - 0.1, -5.4, { shadow: false });
       m.rotation.y = Math.PI / 4;
       const snow = piece(g, new THREE.ConeGeometry(h * 0.26, h * 0.34, 4), toon(0xffffff), x, h - h * 0.17 - 0.1, -5.4, { shadow: false });
@@ -229,10 +238,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   deck.add(ball);
   {
     const g = new THREE.Group();
-    piece(g, new THREE.CylinderGeometry(0.09, 0.12, 4.2, 12), toon(0xf3b1c6), 0, 2.1, 0, { shadow: false });
+    piece(g, new THREE.CylinderGeometry(0.09, 0.12, 4.2, 12), toon(C.woodDark), 0, 2.1, 0, { shadow: false });
     piece(g, new THREE.BoxGeometry(1.75, 1.14, 0.09), toon(0xffffff), 0, 3.7, 0.33, { line: 1.03, shadow: false });
-    piece(g, new THREE.BoxGeometry(0.64, 0.48, 0.03), toon(0xff94b6), 0, 3.52, 0.39, { shadow: false });
-    const rim = piece(g, new THREE.TorusGeometry(0.42, 0.045, 10, 28), toon(0xe8708f), 0, 3.3, 0.88, { shadow: false });
+    piece(g, new THREE.BoxGeometry(0.64, 0.48, 0.03), toon(C.clay), 0, 3.52, 0.39, { shadow: false });
+    const rim = piece(g, new THREE.TorusGeometry(0.42, 0.045, 10, 28), toon(0xd88560), 0, 3.3, 0.88, { shadow: false });
     rim.rotation.x = Math.PI / 2;
     piece(g, new THREE.CylinderGeometry(0.4, 0.26, 0.6, 14, 3, true),
       new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.8 }), 0, 3.0, 0.88, { shadow: false });
@@ -246,7 +255,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const g = new THREE.Group();
     for (let i = 0; i < 9; i++) {
       const n = new THREE.Group();
-      const col = [0xff94b6, 0xf07ba2, 0xffb9cf][i % 3];
+      const col = [0xd99a94, 0xe6cd93, 0xafbf9f][i % 3];
       piece(n, new THREE.SphereGeometry(0.15, 14, 12), toon(col), 0, 0, 0, { shadow: false });
       piece(n, new THREE.BoxGeometry(0.045, 0.46, 0.045), toon(col), 0.13, 0.26, 0, { shadow: false });
       n.userData.seed = Math.random() * 6.3;
@@ -267,10 +276,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   // --- the morning mat ---
   {
     const g = new THREE.Group();
-    const mat = piece(g, new THREE.BoxGeometry(2.3, 0.06, 1.35), toon(0xf07ba2), 0, 0.03, 0.2, { line: 1.03, shadow: false });
+    const mat = piece(g, new THREE.BoxGeometry(2.3, 0.06, 1.35), toon(C.leaf), 0, 0.03, 0.2, { line: 1.03, shadow: false });
     mat.receiveShadow = true;
-    const sun = new THREE.Mesh(new THREE.CircleGeometry(1.55, 48), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    const halo = new THREE.Mesh(new THREE.RingGeometry(1.72, 1.8, 48), new THREE.MeshBasicMaterial({ color: 0xffb3cb }));
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(1.55, 48), new THREE.MeshBasicMaterial({ color: 0xfdf4e0 }));
+    const halo = new THREE.Mesh(new THREE.RingGeometry(1.72, 1.8, 48), new THREE.MeshBasicMaterial({ color: 0xecd9ae }));
     sun.position.set(0, 1.35, -2.4); halo.position.set(0, 1.35, -2.42);
     g.add(sun, halo);
     addSet('yoga', g, (t) => {
@@ -282,53 +291,42 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   // --- the prize: a bow for her hair, once all the hidden ones are found ---
   const bow = new THREE.Group();
   for (const side of [1, -1]) {
-    const loop = piece(bow, new THREE.SphereGeometry(0.17, 18, 12), toon(0xff86ab), 0.17 * side, 0.02, 0, { line: 1.08, shadow: false });
+    const loop = piece(bow, new THREE.SphereGeometry(0.17, 18, 12), toon(0xeab3ab), 0.17 * side, 0.02, 0, { line: 1.08, shadow: false });
     loop.scale.set(1.15, 0.8, 0.5);
     loop.rotation.z = 0.35 * side;
-    const tail = piece(bow, new THREE.CapsuleGeometry(0.045, 0.2, 4, 8), toon(0xff86ab), 0.09 * side, -0.18, 0, { shadow: false });
+    const tail = piece(bow, new THREE.CapsuleGeometry(0.045, 0.2, 4, 8), toon(0xeab3ab), 0.09 * side, -0.18, 0, { shadow: false });
     tail.rotation.z = 0.4 * side;
   }
-  piece(bow, new THREE.SphereGeometry(0.075, 14, 10), toon(0xf06a95), 0, 0, 0.05, { shadow: false });
-  bow.position.set(0.21, 0.66, 0.1);
-  bow.scale.setScalar(0.85);
+  piece(bow, new THREE.SphereGeometry(0.075, 14, 10), toon(0xd98f88), 0, 0, 0.05, { shadow: false });
+  bow.position.set(0.28, 0.88, 0.13);
   bow.rotation.set(-0.25, 0.2, -0.38);
   bow.visible = false;
   head.add(bow);
 
   /* ---- wardrobe ---- */
-  /* The portrait's black satin shirt is what she wears. For the court, the stage
-     and the mat she changes into something she can move in. */
-  const FORMAL = ['shirt', 'sleeves', 'collarL', 'collarR', 'collarback', 'trousers'];
-  const court = { top: 0xff94b6, shorts: 0xffffff, mouth: 'wide', band: true, shoe: 0xffffff };
-  const OUTFIT = {
-    work: { mouth: 'soft' },
-    guide: { mouth: 'soft' },
-    travel: { mouth: 'soft', pack: true, pole: true, shoe: 0xe79ab4 },
-    hoops: court, fan: court,
-    dance: { top: 0xf07ba2, skirt: 0xffd3e0, mouth: 'wide', bangles: true, flower: true, shoe: 0xffc3d6 },
-    yoga: { top: 0xffc4d7, leggings: 0xe894b0, mouth: 'soft' },
+  /* Five outfits, each cut as real garments in the model (build.py): the portrait's
+     black satin blouse with tailored trousers, a cable knit and denim for the road,
+     a tee and joggers for the court, a kurti, long skirt and dupatta for the stage,
+     and something soft for the mornings. */
+  const LOOKS = {
+    office: 'blouse blousesleeves collarL collarR collarback wide belt buckle soleL soleR sneakerL sneakerR tongueL tongueR laces',
+    trail: 'sweater sweaterneck sweatersleeves jeans cuffs bootL bootR bootsoleL bootsoleR straps bag flap',
+    court: 'tee teeneck teesleeves arms jogger ribs soleL soleR sneakerL sneakerR tongueL tongueR laces',
+    stage: 'kurti kurtineck kurtisleeves arms skirt dupatta dupattaedge legs footL footR anklets',
+    dawn: 'henley henleyneck henleysleeves jogger ribs legs footL footR',
   };
-  const bare = parts.legs.material;
-  const leggings = bare.clone();
-  leggings.onBeforeCompile = bare.onBeforeCompile;
-  leggings.map = null;
+  const ALWAYS = 'head ears studs gems bust handL handR hair lockL lockR wisps'.split(' ');
+  const OUTFIT = {
+    work: { look: 'office' }, guide: { look: 'office' }, travel: { look: 'trail', pole: true },
+    hoops: { look: 'court', band: true, mouth: 'wide' }, fan: { look: 'court', band: true, mouth: 'wide' },
+    dance: { look: 'stage', bangles: true, flower: true, mouth: 'wide' }, yoga: { look: 'dawn' },
+  };
   let baseMouth = 'soft';
   function wear(name) {
     const o = OUTFIT[name] || OUTFIT.work;
-    const formal = !o.top;
-    for (const p of FORMAL) parts[p].visible = formal;
-    parts.waist.visible = !o.skirt;
-    parts.waist.material.color.setHex(o.leggings ?? o.shorts ?? 0xffffff);
-    for (const p of ['arms', 'legs', 'tank']) parts[p].visible = !formal;
-    parts.shorts.visible = !!o.shorts;
-    parts.skirt.visible = !!o.skirt;
-    if (o.top) parts.tank.material.color.setHex(o.top);
-    if (o.skirt) parts.skirt.material.color.setHex(o.skirt);
-    if (o.leggings) leggings.color.setHex(o.leggings);
-    parts.legs.material = o.leggings ? leggings : bare;
-    for (const n of ['shoeL', 'shoeR']) { parts[n].material.color.setHex(o.shoe ?? 0xffffff); parts[n].visible = name !== 'yoga'; }   // feet tucked under
+    const on = new Set([...ALWAYS, ...LOOKS[o.look].split(' ')]);
+    for (const [n, p] of Object.entries(parts)) p.visible = on.has(n);
     baseMouth = o.mouth || 'soft';
-    pack.visible = !!o.pack;
     pole.visible = !!o.pole;
     headband.visible = !!o.band;
     flower.visible = !!o.flower;
@@ -344,6 +342,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   });
   const M = new THREE.Matrix4(), Mi = new THREE.Matrix4(), V = new THREE.Vector3(), Q = new THREE.Quaternion(), Q0 = new THREE.Quaternion(), E = new THREE.Euler();
   const was = { y: 0, x: 0, turn: 0, tilt: 0 };
+  const skirtSway = { x: 0, v: 0 };
+  let lastTurn = 0;
   function hairFalls(dt) {
     neck.updateMatrix(); head.updateMatrix();
     M.multiplyMatrices(neck.matrix, head.matrix);                   // her head, as her body sees it
@@ -354,6 +354,13 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const d = Math.max(dt, 1 / 120);
     const push = { side: Math.max(-1, Math.min(1, ((x - was.x) / d) * 0.12 + ((turn - was.turn) / d) * 0.05 + ((tilt - was.tilt) / d) * 0.12)), lift: Math.max(-1, Math.min(1, ((y - was.y) / d) * 0.1)) };
     Object.assign(was, { y, x, turn, tilt });
+    // the long skirt swings from the waist, and opens as she turns
+    const spin = Math.min(1, Math.abs((turn - lastTurn) / d) * 0.12);
+    lastTurn = turn;
+    skirtSway.v += ((-push.side * 0.7 - hips.rotation.z - skirtSway.x) * 46 - skirtSway.v * 6) * dt; skirtSway.x += skirtSway.v * dt;
+    bone.skirt.rotation.z = Math.max(-0.35, Math.min(0.35, skirtSway.x));
+    const open = bone.skirt.scale.x + (1 + spin * 0.16 - bone.skirt.scale.x) * Math.min(1, dt * 6);
+    bone.skirt.scale.set(open, 1, open);
     for (const h of hang) {
       V.copy(h.inHead).applyMatrix4(M).lerp(h.inTorso, h.hold);     // where the roots of this length want to be
       h.a.position.copy(V.applyMatrix4(Mi));
@@ -397,8 +404,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       const k = t * 9;
       for (const a of arms) {
         const off = a.side > 0 ? 0 : 1.7;
-        a.shoulder.target.set(-0.62, 0, 0.1 * a.side);
-        a.elbow.target.set(-0.72 + Math.sin(k + off) * 0.05, 0, -0.42 * a.side);
+        a.shoulder.target.set(-0.78, 0, 0.12 * a.side);
+        a.elbow.target.set(-0.72 + Math.sin(k + off) * 0.05, 0, -0.3 * a.side);
         a.hand.target.x = Math.sin(k * 1.6 + off) * 0.25;
       }
       head.target.x = 0.045 + Math.sin(t * 0.6) * 0.03;
@@ -488,7 +495,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       root.position.z = -0.1 * rise;
       state.bodyY = 0;
       for (const l of legs) { l.thigh.target.x = l.side > 0 ? -1.15 : -0.35; l.knee.target.x = l.side > 0 ? 1.5 : 0.95; l.ankle.target.x = 0.35; }
-      near.shoulder.target.set(-0.12, 0, 2.86);
+      near.shoulder.target.set(-0.3, 0, 2.3);
+      near.elbow.target.z = 0.35;
       far.shoulder.target.set(0, 0, 1.15 * far.side);
       far.elbow.target.z = 0.35 * far.side;
       head.target.x = -0.22;
@@ -496,7 +504,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       if (k < 0.62) {
         near.hand.getWorldPosition(handAt);
         deck.worldToLocal(handAt);
-        ball.position.set(handAt.x + 0.08, handAt.y + 0.36, handAt.z + 0.05);
+        ball.position.set(handAt.x + 0.08, handAt.y + 0.4, handAt.z + 0.05);
       } else {
         const d = (k - 0.62) / 0.38;
         ball.position.set(rimAt.x, rimAt.y + 0.35 - d * d * 3.3, rimAt.z);
@@ -517,7 +525,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       const k = (p - 3.85) / 0.75;
       root.position.x = 1.37 * (1 - k);
       state.bodyY = Math.abs(Math.sin(t * 9)) * 0.05;
-      near.shoulder.target.set(-0.1, 0, 2.5);
+      near.shoulder.target.set(-0.25, 0, 2.1);
       near.elbow.target.z = 0.35;
       far.shoulder.target.set(Math.sin(t * 9) * 0.5, 0, 0.2 * far.side);
       far.elbow.target.x = -0.8;
@@ -542,7 +550,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const up = Math.sin(beat) * 0.5 + 0.5;
     for (const a of arms) {
       const lift = a.side > 0 ? up : 1 - up;
-      a.shoulder.target.set(-0.22, 0, (0.62 + 2.0 * lift) * a.side);
+      a.shoulder.target.set(-0.22, 0, (0.62 + 1.42 * lift) * a.side);
       a.elbow.target.set(-0.1, 0, (0.95 - 0.35 * lift) * a.side);
       a.hand.target.z = Math.sin(beat * 4 + a.side) * 0.6;
     }
@@ -602,8 +610,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
 
   function rWave(t) {
     const k = Math.min(1, t * 4);
-    armR.shoulder.target.set(-0.1, 0, 2.25 * k * armR.side);
-    armR.elbow.target.z = (0.45 + Math.sin(t * 11) * 0.5) * armR.side;
+    armR.shoulder.target.set(-0.4 * k, 0, 1.92 * k * armR.side);      // out past her hair
+    armR.elbow.target.z = (0.3 + Math.sin(t * 11) * 0.36) * armR.side;
     armL.shoulder.target.z = 0.78 * armL.side * k;          // the other hand on her hip
     armL.elbow.target.z = -1.75 * armL.side * k;
     head.target.z = 0.12 * k;
@@ -621,7 +629,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       l.knee.target.x = crouch * 2.4 + air * 1.3;
     }
     for (const a of arms) {
-      a.shoulder.target.set(0, 0, (0.3 + 2.2 * air) * a.side);
+      a.shoulder.target.set(0, 0, (0.3 + 1.72 * air) * a.side);
       a.elbow.target.z = 0.2 * a.side;
     }
     head.target.x = -0.2 * air;
@@ -631,7 +639,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const k = Math.min(1, t * 5);
     const pump = Math.sin(t * 12) * 0.18;
     for (const a of arms) {
-      a.shoulder.target.set(0, 0, (2.35 + pump * a.side) * k * a.side);
+      a.shoulder.target.set(0, 0, (1.98 + pump * a.side) * k * a.side);
       a.elbow.target.z = 0.4 * a.side * k;
     }
     state.bodyY = Math.abs(Math.sin(t * 9)) * 0.12;
