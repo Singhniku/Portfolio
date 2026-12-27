@@ -9,6 +9,7 @@
 import { createCharacter, SCENES } from './character.js';
 import { createTips, createDisclosures } from './reveal.js';
 import { createPit } from './pit.js';
+import { createReels } from './reels.js';
 
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   || new URLSearchParams(location.search).has('still');
@@ -65,7 +66,7 @@ const LINES = {
 
 let her = null;
 let here = 'top';
-let act = 'dance';
+let act = 'travel';
 
 const say = $('say');
 let saying = '';
@@ -84,6 +85,7 @@ function spotFor(room) {
   const wide = wideQuery.matches;
   const spot = wide ? r.wide : r.tall;
   if (!spot) return null;
+  if (room === 'life' && !wide && act === 'travel') return { ...spot, cy: 0.565, s: 0.34 };        // room above her for the balloons
   if (room === 'life' && wide) return { ...spot, cx: clamp(SPOT_X[act], 0.21, 0.79) };
   return spot;
 }
@@ -319,7 +321,7 @@ function doing(name, text) {
       if (spot) her.place(spot);
     } else followHer(null);
   }
-  speak(text || '');
+  speak(text || '', text && name === 'travel' && !wideQuery.matches ? 3000 : 0);      // on a phone, then out of the balloons' way
 }
 for (const s of spots) {
   s.setAttribute('aria-pressed', String(s.dataset.act === act));
@@ -336,6 +338,17 @@ for (const s of spots) {
 }
 document.addEventListener('pointerdown', (e) => {
   if (here === 'life' && e.target instanceof Element && !e.target.closest('.spot, .her') && saying) speak('');
+});
+
+/* the balloons: pop one and its reel comes down */
+createReels({
+  gsap, still,
+  onPop(balloon) {
+    const b = balloon.getBoundingClientRect();
+    burst(b.left + b.width / 2, b.top + b.height * 0.3, 20);
+  },
+  onOpen() { tips.hide(); speak(''); lenis?.stop(); her?.setActive(false); },
+  onClose() { lenis?.start(); if (her && spotFor(here)) her.setActive(true); },
 });
 
 /* projects, the badge and the envelope */

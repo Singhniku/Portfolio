@@ -253,6 +253,47 @@ h2 {
 @keyframes bounce { from { translate: 0 0; } to { translate: 0 -22px; } }
 @keyframes jingle { from { rotate: -5deg; } to { rotate: 5deg; } }
 
+/* Balloons over the Vagabond spot, each carrying a stamp from somewhere. They sit
+   next to that spot in the markup, so the keyboard meets them in order; --x and
+   --y are their place in the window. */
+.balloon {
+  --size: clamp(92px, 17svh, 150px);
+  position: absolute; z-index: 1; width: var(--size); margin-left: calc(var(--size) / -2);
+  left: calc(50% + var(--x) - 50vw); bottom: calc(var(--y) - var(--dock) - 2svh);
+}
+.balloon--a { --x: 11vw; --y: 43svh; --wait: 0s; }
+.balloon--b { --x: 63vw; --y: 58svh; --wait: 0.12s; --size: clamp(96px, 19svh, 168px); }
+.balloon--c { --x: 84vw; --y: 40svh; --wait: 0.24s; --size: clamp(84px, 15svh, 132px); }
+.js .balloon { opacity: 0; visibility: hidden; translate: 0 70svh; transition: translate 0.45s ease-in, opacity 0.3s ease 0.15s, visibility 0s 0.45s; }
+.js [data-room="life"][data-act="travel"] .balloon { opacity: 1; visibility: visible; translate: 0 0; transition: translate 1.3s cubic-bezier(.16, 1.05, .4, 1) var(--wait), opacity 0.25s ease var(--wait), visibility 0s; }
+.balloon__air { display: block; transform-origin: 50% 30%; animation: bob 5.2s ease-in-out infinite alternate; transition: scale 0.25s cubic-bezier(.2, 1.6, .4, 1); }
+.balloon--b .balloon__air { animation-duration: 6.4s; animation-direction: alternate-reverse; }
+.balloon--c .balloon__air { animation-duration: 4.6s; }
+@keyframes bob { from { translate: 0 -7px; rotate: -2.2deg; } to { translate: 0 8px; rotate: 2.2deg; } }
+.balloon:is(:hover, :focus-visible) .balloon__air { scale: 1.09; }
+.balloon__skin { display: block; width: 100%; overflow: visible; }
+.balloon__stamp {
+  display: block; width: 80%; margin: -3% auto 0; background: #fff; border: 5px solid #fff; border-radius: 8px;
+  box-shadow: 0 0 0 var(--line) var(--ink), 4px 5px 0 var(--line) var(--ink);
+}
+.balloon.is-popped .balloon__air { scale: 0; transition-duration: 0.12s; }
+.spot:hover .orbit { animation: orbit 2.4s linear infinite; transform-origin: 50% 52%; }
+@keyframes orbit { to { rotate: 360deg; } }
+
+.reel { position: fixed; inset: 0; width: 100vw; height: 100svh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: hidden auto; overscroll-behavior: contain; }
+.reel[open] { display: grid; justify-items: center; align-items: start; }
+.reel::backdrop { background: rgba(36, 16, 54, 0.62); }
+.reel__rig { --w: min(340px, 100vw - 56px, max(262px, (100svh - 430px) / 1.25)); padding: clamp(64px, 13svh, 130px) 0 28px; transform-origin: 50% 0; }
+.reel__card { position: relative; padding: 12px; background: #fff; border: var(--line) solid var(--ink); border-radius: 24px; box-shadow: var(--pop); }
+.reel__balloon { position: absolute; z-index: -1; left: 50%; bottom: calc(100% - 4px); width: calc(var(--w) * 0.72); translate: -50% 0; overflow: visible; }
+.reel__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: var(--w); padding: 0 0 10px 6px; }
+.reel__place { margin: 0; font-size: 1.15rem; line-height: 1.2; font-weight: 600; text-shadow: none; }
+.reel__x { flex: none; width: 2.5rem; height: 2.5rem; cursor: pointer; }
+.reel__film { position: relative; width: var(--w); height: calc(var(--w) * 1.25 + 205px); border-radius: 14px; overflow: hidden; background: #a9e2ff; display: grid; place-items: center; }
+.reel__film p { font-family: var(--display); font-weight: 500; }
+.reel__film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.reel__out { display: block; width: max-content; margin: 10px auto 0; font-family: var(--display); font-weight: 500; }
+
 /* ---------------- golden hour: projects ---------------- */
 
 .works { display: grid; grid-template-columns: 1fr min(27vw, 380px) 1fr; grid-template-rows: 1fr 1fr; gap: 2.4svh 0; padding: 13svh var(--gutter) calc(var(--dock) + 1svh); align-items: center; }
@@ -439,6 +480,9 @@ h2 {
   [data-room="top"] .say { max-width: 12rem; }
   .spots { width: calc(100vw - 16px); }
   .spot { padding: 4px 0; font-size: 0.84rem; }
+  .balloon.balloon { --size: min(23vw, 10.6svh); }
+  .balloon--a { --x: 17vw; --y: 65svh; } .balloon--b { --x: 50vw; --y: 66.5svh; } .balloon--c { --x: 83vw; --y: 65svh; }
+  .balloon__stamp { border-width: 3px; border-radius: 6px; }
   .spot span { padding: 0.08em 0.5em 0.14em; border-width: 2.5px; }
 
   /* projects: one after another, each big enough to enjoy */
@@ -466,6 +510,8 @@ h2 {
 @media (max-height: 599px) and (min-width: 600px) {
   .room--hold { height: auto; } .room--hold > .room__pin { position: relative; height: auto; min-height: 560px; }
   .name { font-size: 22svh; }
+  .balloon.balloon { --size: 78px; --y: 268px; }
+  .balloon--a { --x: 13vw; } .balloon--b { --x: 72vw; } .balloon--c { --x: 88vw; }
 }
 
 /* ---------------- stillness, when it has been asked for ---------------- */
@@ -484,5 +530,6 @@ h2 {
 .no-js .room--hold { height: auto; } .no-js .room--hold > .room__pin { position: static; height: auto; }
 .no-js .spots, .no-js .pit { position: static; translate: none; display: block; padding: 6rem var(--gutter) 2rem; }
 .no-js .spot, .no-js .ball { display: inline; position: static; margin: 0; width: auto; height: auto; background: none !important; border: 0; }
+.no-js .balloon { display: inline-block; position: static; margin: 1rem 1.5rem 1rem 0; }
 .no-js .work { margin-bottom: 3rem; } .no-js .work__info { position: static; width: auto; margin: 1rem 0 0; translate: none; }
 .no-js .lanyard__note { position: static; width: auto; } .no-js #kit { background: #46217a; color: #fff; } .no-js .ball { color: #fff; }
