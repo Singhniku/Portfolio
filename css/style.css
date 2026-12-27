@@ -253,30 +253,33 @@ h2 {
 @keyframes bounce { from { translate: 0 0; } to { translate: 0 -22px; } }
 @keyframes jingle { from { rotate: -5deg; } to { rotate: 5deg; } }
 
-/* Balloons over the Vagabond spot, each carrying a stamp from somewhere. They sit
-   next to that spot in the markup, so the keyboard meets them in order; --x and
-   --y are their place in the window. */
-.balloon {
-  --size: clamp(92px, 17svh, 150px);
-  position: absolute; z-index: 1; width: var(--size); margin-left: calc(var(--size) / -2);
-  left: calc(50% + var(--x) - 50vw); bottom: calc(var(--y) - var(--dock) - 2svh);
+/* The Vagabond's windows: three of Nikita's reels at a time, and the rest a scroll
+   away, like the view from a train. They sit next to that spot in the markup, so
+   the keyboard meets them in order; .spots is what they are placed against. */
+.views { --gap: clamp(12px, 1.7vw, 24px); position: absolute; z-index: 1; left: calc(50% - 13vw); width: calc(63vw - max(var(--gutter), 34px)); bottom: calc(100% + 3.4svh); }
+.js .views { opacity: 0; visibility: hidden; translate: 60vw 0; transition: translate 0.4s ease-in, opacity 0.25s ease 0.15s, visibility 0s 0.4s; }
+.js [data-room="life"][data-act="travel"] .views { opacity: 1; visibility: visible; translate: 0 0; transition: translate 1s cubic-bezier(.16, 1.05, .4, 1), opacity 0.25s ease, visibility 0s; }
+/* the padding is room for the frames' shadows, which a scroller would cut off */
+.views__strip { display: flex; gap: var(--gap); margin: -14px -14px -12px; padding: 14px; scroll-padding: 0 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; pointer-events: auto; }
+.views__strip::-webkit-scrollbar { display: none; }
+.spots .views li { display: block; flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
+.view { display: grid; justify-items: center; text-decoration: none; }
+.view__pane {
+  --arch: 46% 46% 20px 20px / 28% 28% 20px 20px;
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; max-height: calc(100svh - 400px); overflow: hidden; border-radius: var(--arch);
+  border: 6px solid #fff; background: #a9e2ff; box-shadow: 0 0 0 var(--line) var(--ink), 5px 6px 0 var(--line) var(--ink);
+  transition: translate 0.2s cubic-bezier(.2, 1.4, .4, 1), scale 0.2s ease;
 }
-.balloon--a { --x: 11vw; --y: 43svh; --wait: 0s; }
-.balloon--b { --x: 63vw; --y: 58svh; --wait: 0.12s; --size: clamp(96px, 19svh, 168px); }
-.balloon--c { --x: 84vw; --y: 40svh; --wait: 0.24s; --size: clamp(84px, 15svh, 132px); }
-.js .balloon { opacity: 0; visibility: hidden; translate: 0 70svh; transition: translate 0.45s ease-in, opacity 0.3s ease 0.15s, visibility 0s 0.45s; }
-.js [data-room="life"][data-act="travel"] .balloon { opacity: 1; visibility: visible; translate: 0 0; transition: translate 1.3s cubic-bezier(.16, 1.05, .4, 1) var(--wait), opacity 0.25s ease var(--wait), visibility 0s; }
-.balloon__air { display: block; transform-origin: 50% 30%; animation: bob 5.2s ease-in-out infinite alternate; transition: scale 0.25s cubic-bezier(.2, 1.6, .4, 1); }
-.balloon--b .balloon__air { animation-duration: 6.4s; animation-direction: alternate-reverse; }
-.balloon--c .balloon__air { animation-duration: 4.6s; }
-@keyframes bob { from { translate: 0 -7px; rotate: -2.2deg; } to { translate: 0 8px; rotate: 2.2deg; } }
-.balloon:is(:hover, :focus-visible) .balloon__air { scale: 1.09; }
-.balloon__skin { display: block; width: 100%; overflow: visible; }
-.balloon__stamp {
-  display: block; width: 80%; margin: -3% auto 0; background: #fff; border: 5px solid #fff; border-radius: 8px;
-  box-shadow: 0 0 0 var(--line) var(--ink), 4px 5px 0 var(--line) var(--ink);
-}
-.balloon.is-popped .balloon__air { scale: 0; transition-duration: 0.12s; }
+.view__pane img { width: 100%; height: 100%; object-fit: cover; }
+.view:is(:hover, :focus-visible) .view__pane { translate: 0 -6px; }
+.view.is-popped .view__pane { scale: 0.93; }
+.view__go { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fff; border: var(--line) solid var(--ink); color: var(--ink); transition: background 0.15s ease; }
+.view__go svg { width: 1.15rem; height: 1.15rem; }
+.view:is(:hover, :focus-visible) .view__go { background: var(--mango); }
+.view__name { position: relative; margin-top: -0.35rem; max-width: 100%; padding: 0.1em 0.75em 0.18em; font-family: var(--display); font-weight: 600; font-size: clamp(0.84rem, 1.12vw, 1.05rem); line-height: 1.25; text-align: center; text-wrap: balance; background: #fff; border: var(--line) solid var(--ink); border-radius: 16px; }
+.views__btn { position: absolute; top: 42%; translate: 0 -50%; z-index: 2; }
+.views__btn:hover { translate: -2px calc(-50% - 2px); rotate: 0deg; } .views__btn:active { translate: 2px calc(-50% + 2px); }
+.views__btn--back { left: -1.6rem; } .views__btn--next { right: -1.6rem; } .views__btn[hidden] { display: none; }
 .spot:hover .orbit { animation: orbit 2.4s linear infinite; transform-origin: 50% 52%; }
 @keyframes orbit { to { rotate: 360deg; } }
 
@@ -480,9 +483,11 @@ h2 {
   [data-room="top"] .say { max-width: 12rem; }
   .spots { width: calc(100vw - 16px); }
   .spot { padding: 4px 0; font-size: 0.84rem; }
-  .balloon.balloon { --size: min(23vw, 10.6svh); }
-  .balloon--a { --x: 17vw; --y: 65svh; } .balloon--b { --x: 50vw; --y: 66.5svh; } .balloon--c { --x: 83vw; --y: 65svh; }
-  .balloon__stamp { border-width: 3px; border-radius: 6px; }
+  .views { --gap: 9px; left: 50%; margin-left: calc(var(--w) / -2); --w: min(100vw - 28px, 62svh); width: var(--w); bottom: calc(62.5svh - var(--dock) - 2svh); }
+  .view__pane { --arch: 46% 46% 12px 12px / 30% 30% 12px 12px; height: min(38vw, 16.4svh); aspect-ratio: auto; max-height: none; border-width: 4px; box-shadow: 0 0 0 2.5px var(--ink), 3px 4px 0 2.5px var(--ink); }
+  .view__go { right: 4px; bottom: 4px; width: 1.75rem; height: 1.75rem; border-width: 2.5px; } .view__go svg { width: 0.85rem; height: 0.85rem; }
+  .view__name { padding: 0.1em 0.45em 0.16em; font-size: 0.76rem; line-height: 1.15; border-width: 2.5px; border-radius: 11px; }
+  .views__btn { width: 2.2rem; height: 2.2rem; } .views__btn--back { left: -0.7rem; } .views__btn--next { right: -0.7rem; }
   .spot span { padding: 0.08em 0.5em 0.14em; border-width: 2.5px; }
 
   /* projects: one after another, each big enough to enjoy */
@@ -510,8 +515,8 @@ h2 {
 @media (max-height: 599px) and (min-width: 600px) {
   .room--hold { height: auto; } .room--hold > .room__pin { position: relative; height: auto; min-height: 560px; }
   .name { font-size: 22svh; }
-  .balloon.balloon { --size: 78px; --y: 268px; }
-  .balloon--a { --x: 13vw; } .balloon--b { --x: 72vw; } .balloon--c { --x: 88vw; }
+  .views { left: calc(50% + 12vw); margin: 0; --w: 35vw; bottom: calc(100% + 26px); }
+  .view__pane { height: 112px; }
 }
 
 /* ---------------- stillness, when it has been asked for ---------------- */
@@ -530,6 +535,6 @@ h2 {
 .no-js .room--hold { height: auto; } .no-js .room--hold > .room__pin { position: static; height: auto; }
 .no-js .spots, .no-js .pit { position: static; translate: none; display: block; padding: 6rem var(--gutter) 2rem; }
 .no-js .spot, .no-js .ball { display: inline; position: static; margin: 0; width: auto; height: auto; background: none !important; border: 0; }
-.no-js .balloon { display: inline-block; position: static; margin: 1rem 1.5rem 1rem 0; }
+.no-js .views { position: static; width: auto; margin: 1.5rem 0; } .no-js .views__btn { display: none; }
 .no-js .work { margin-bottom: 3rem; } .no-js .work__info { position: static; width: auto; margin: 1rem 0 0; translate: none; }
 .no-js .lanyard__note { position: static; width: auto; } .no-js #kit { background: #46217a; color: #fff; } .no-js .ball { color: #fff; }

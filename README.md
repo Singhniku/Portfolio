@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://singhniku.github.io"><img src="docs/tour.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with hot-air balloons, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night"></a>
+<a href="https://singhniku.github.io"><img src="docs/tour.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with windows onto her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night"></a>
 
 # Nikita Singh's portfolio
 
@@ -19,7 +19,7 @@
 
 | | |
 |:---:|:---:|
-| <img src="docs/life.webp" alt="Nikita hiking while hot-air balloons carry stamps from her travels" width="410"><br>**Off the clock**<br>Point at something and she goes and does it. Grab a balloon and a travel reel comes down | <img src="docs/projects.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
+| <img src="docs/life.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="410"><br>**Off the clock**<br>Point at something and she goes and does it. Scroll through the travel windows and press one to watch the reel | <img src="docs/projects.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
 | <img src="docs/toolkit.webp" alt="A pit of basketballs, each named after a skill" width="410"><br>**Toolkit**<br>Every skill is a ball. The hoop works | <img src="docs/contact.webp" alt="Nikita waving next to an envelope" width="410"><br>**Say hi**<br>An envelope with the ways to write |
 
 ## The projects
@@ -82,7 +82,8 @@ Then open <http://localhost:4173>. Add `?still` to the address to see the reduce
 | `css/style.css` | Colours at the top, then one block per room |
 | `js/main.js` | Rooms, sky and dock. `ROOMS` is the table to edit |
 | `js/character.js`, `js/face.js` | Her body, outfits, scenes, face and hair |
-| `js/reels.js` | The travel reels that come down on a balloon |
+| `js/reels.js` | The travel windows, and the reels that open from them |
+| `assets/reels/` | The pictures in those windows |
 | `js/reveal.js`, `js/pit.js` | Hover notes, and the ball pit's physics |
 | `lab/` | Agent Reliability Lab, with its own styles |
 | `projects/` | Full pages for projects without a home of their own |

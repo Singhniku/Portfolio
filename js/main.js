@@ -54,8 +54,9 @@ const ROOMS = {
     tall: { cx: 0.5, cy: 0.33, s: 0.38, w: 0.8 },
   },
 };
-/* In her time off she flies over whatever you point at. */
-const SPOT_X = { yoga: 0.2, travel: 0.4, hoops: 0.6, dance: 0.8 };
+/* In her time off she flies over whatever you point at, except that the Vagabond
+   stands aside for her windows. */
+const SPOT_X = { yoga: 0.2, travel: 0.18, hoops: 0.6, dance: 0.8 };
 
 const LINES = {
   work: 'Shipping services that stay up',
@@ -85,7 +86,7 @@ function spotFor(room) {
   const wide = wideQuery.matches;
   const spot = wide ? r.wide : r.tall;
   if (!spot) return null;
-  if (room === 'life' && !wide && act === 'travel') return { ...spot, cy: 0.565, s: 0.34 };        // room above her for the balloons
+  if (room === 'life' && !wide && act === 'travel') return { ...spot, cy: 0.565, s: 0.34 };        // room above her for the windows
   if (room === 'life' && wide) return { ...spot, cx: clamp(SPOT_X[act], 0.21, 0.79) };
   return spot;
 }
@@ -321,7 +322,7 @@ function doing(name, text) {
       if (spot) her.place(spot);
     } else followHer(null);
   }
-  speak(text || '', text && name === 'travel' && !wideQuery.matches ? 3000 : 0);      // on a phone, then out of the balloons' way
+  speak(text || '', text && name === 'travel' && !wideQuery.matches ? 3000 : 0);      // on a phone, then out of the windows' way
 }
 for (const s of spots) {
   s.setAttribute('aria-pressed', String(s.dataset.act === act));
@@ -340,12 +341,12 @@ document.addEventListener('pointerdown', (e) => {
   if (here === 'life' && e.target instanceof Element && !e.target.closest('.spot, .her') && saying) speak('');
 });
 
-/* the balloons: pop one and its reel comes down */
+/* the windows: press one and its reel comes down */
 createReels({
   gsap, still,
-  onPop(balloon) {
-    const b = balloon.getBoundingClientRect();
-    burst(b.left + b.width / 2, b.top + b.height * 0.3, 20);
+  onPop(view) {
+    const b = view.getBoundingClientRect();
+    burst(b.left + b.width / 2, b.top + b.height * 0.4, 20);
   },
   onOpen() { tips.hide(); speak(''); lenis?.stop(); her?.setActive(false); },
   onClose() { lenis?.start(); if (her && spotFor(here)) her.setActive(true); },

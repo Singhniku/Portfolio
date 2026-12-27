@@ -1,13 +1,15 @@
-/* The road reels.
+/* The Vagabond's reels.
 
-   Each balloon over the Vagabond spot is an ordinary link to one of Nikita's
-   reels, so it works without any of this. With it, pressing a balloon pops it
-   and the reel itself comes down hanging from a bigger one, playing in
-   Instagram's own player. Nothing is asked of Instagram until then, and closing
-   the reel takes the player away again, sound and all.
+   Each window is an ordinary link to one of Nikita's reels, so it works without
+   any of this. With it, pressing a window that carries data-reel lets the reel
+   itself down on a balloon, playing in Instagram's own player. Nothing is asked
+   of Instagram until then, and closing the reel takes the player away again,
+   sound and all. Reels set to a licensed song only play on Instagram, so their
+   windows leave data-reel out and simply open there.
 
-   To add a reel: copy a balloon in index.html, change its link and place, and
-   draw it a stamp. */
+   To add a reel: copy a window in index.html, change its link, name and picture
+   (assets/reels, 520 by 650). Give it data-reel only if
+   instagram.com/reel/<id>/embed/ plays when you are signed out. */
 
 const PLAYER = 'https://www.instagram.com';
 
@@ -21,17 +23,17 @@ export function createReels({ gsap, still, onPop = () => {}, onOpen = () => {}, 
   let player = null;
   let leaving = false;
 
-  function open(balloon) {
-    from = balloon;
+  function open(view) {
+    from = view;
     leaving = false;
-    onPop(balloon);
-    balloon.classList.add('is-popped');
-    place.textContent = balloon.dataset.place;
-    out.href = balloon.href;
-    rig.style.setProperty('--c1', balloon.style.getPropertyValue('--c1'));
-    rig.style.setProperty('--c2', balloon.style.getPropertyValue('--c2'));
+    onPop(view);
+    view.classList.add('is-popped');
+    place.textContent = view.dataset.place;
+    out.href = view.href;
+    rig.style.setProperty('--c1', view.style.getPropertyValue('--c1'));
+    rig.style.setProperty('--c2', view.style.getPropertyValue('--c2'));
     player = document.createElement('iframe');
-    Object.assign(player, { src: `${PLAYER}/reel/${balloon.dataset.reel}/embed/`, title: `Reel: ${balloon.dataset.place}`, allowFullscreen: true });
+    Object.assign(player, { src: `${PLAYER}/reel/${view.dataset.reel}/embed/`, title: `Reel: ${view.dataset.place}`, allowFullscreen: true });
     player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     film.append(player);
     box.showModal();
@@ -48,7 +50,7 @@ export function createReels({ gsap, still, onPop = () => {}, onOpen = () => {}, 
     player?.remove();
     player = null;
     film.style.height = '';
-    from?.classList.remove('is-popped');            // a fresh one floats back up
+    from?.classList.remove('is-popped');            // back in its frame
     leaving = false;
     onClose();
   }
@@ -60,7 +62,7 @@ export function createReels({ gsap, still, onPop = () => {}, onOpen = () => {}, 
     gsap.to(rig, { y: -innerHeight * 1.1, rotate: 5, duration: 0.45, ease: 'power2.in', onComplete: gone });
   }
 
-  for (const b of document.querySelectorAll('.balloon[data-reel]')) {
+  for (const b of document.querySelectorAll('.view[data-reel]')) {
     b.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || typeof box.showModal !== 'function') return;     // they want a tab of their own
       e.preventDefault();
@@ -69,6 +71,21 @@ export function createReels({ gsap, still, onPop = () => {}, onOpen = () => {}, 
   }
   box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   box.addEventListener('click', (e) => { if (e.target === box || e.target === rig || e.target.closest('.reel__x')) close(); });
+
+  // Three windows at a time; the buttons bring the next three.
+  const strip = document.getElementById('views-strip');
+  const back = document.getElementById('views-back');
+  const next = document.getElementById('views-next');
+  const move = (dir) => strip.scrollBy({ left: dir * (strip.clientWidth - 28), behavior: still ? 'auto' : 'smooth' });
+  function ends() {
+    const end = strip.scrollWidth - strip.clientWidth;
+    back.hidden = strip.scrollLeft < 8;
+    next.hidden = strip.scrollLeft > end - 8;
+  }
+  back.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  strip.addEventListener('scroll', ends, { passive: true });
+  new ResizeObserver(ends).observe(strip);
 
   // The player says how tall it is once it has drawn itself.
   window.addEventListener('message', (e) => {
