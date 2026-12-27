@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Reliability Lab, explained from zero</title>
+<meta name="description" content="A step-by-step walkthrough of the Agent Reliability Lab for someone who has never built an AI agent: what the problem is, what was built, how reliability is measured, and what the numbers mean.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300..600;1,300..600&family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the walkthrough</a>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="mast__kicker">Agent Reliability Lab · a walkthrough from zero</p>
+    <h1>An agent that works once is not an agent that works.</h1>
+    <p class="mast__lede">This page explains the whole project assuming you know nothing about AI agents. Read it top to bottom and you will know what the problem is, what was built, how it is measured, and what each number means.</p>
+    <p class="mast__meta">Everything here is synthetic: the company, the customers and the tasks were invented for this project. The numbers quoted come from a <strong>scripted stand-in agent</strong>, not from a real language model. They describe the measuring instrument, not any model's ability.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h2>What this page covers</h2>
+    <ol>
+      <li><a href="#start">What an AI agent is</a></li>
+      <li><a href="#problem">The thing that goes wrong</a></li>
+      <li><a href="#why">Why that matters</a></li>
+      <li><a href="#world">The world built to test it</a></li>
+      <li><a href="#task">What one task looks like</a></li>
+      <li><a href="#run">Watching one run, step by step</a></li>
+      <li><a href="#grade">Deciding whether it worked</a></li>
+      <li><a href="#passk">Running it again, and again</a></li>
+      <li><a href="#errorbars">Why one number is never enough</a></li>
+      <li><a href="#failures">The eleven ways it fails</a></li>
+      <li><a href="#gate">Catching a failure early</a></li>
+      <li><a href="#tradeoff">The trade-off this buys</a></li>
+      <li><a href="#limits">What this does not show</a></li>
+      <li><a href="#run-it">Running it yourself</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- 1 ------------------------------------------------------------- -->
+<section id="start">
+  <div class="wrap">
+    <p class="step-no">Step 1 of 15</p>
+    <h2>What an AI agent is</h2>
+    <p class="lead">A chatbot answers. An agent <em>acts</em>.</p>
+    <p>When you ask a chatbot a question, it writes words back. That is the whole interaction. An <strong>agent</strong> is the same kind of model, but it has been given <strong>tools</strong>: small functions it is allowed to call, like <code>get_account</code> or <code>make_payment</code>. It runs in a loop. It reads the situation, decides on one action, the action happens in the real world, it sees the result, and it decides again. It keeps going until it thinks it is finished.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 250" role="img" aria-label="A loop: the customer speaks, the model decides, a tool runs, the world changes, and the result returns to the model.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#8a86a3"/>
+            </marker>
+          </defs>
+          <rect x="12" y="95" width="130" height="60" rx="6" fill="#ffffff" stroke="#cfc8bb"/>
+          <text x="77" y="121" text-anchor="middle" font-family="IBM Plex Sans" font-size="14" fill="#1b1a2e">Customer</text>
+          <text x="77" y="139" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">asks for something</text>
+
+          <rect x="215" y="80" width="150" height="90" rx="6" fill="#efe8fd" stroke="#7b4fe0"/>
+          <text x="290" y="112" text-anchor="middle" font-family="Space Grotesk" font-size="15" fill="#7b4fe0" font-weight="600">The model</text>
+          <text x="290" y="133" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#55526e">picks one action</text>
+          <text x="290" y="150" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#55526e">at a time</text>
+
+          <rect x="440" y="80" width="140" height="90" rx="6" fill="#e4f5ef" stroke="#0f9d78"/>
+          <text x="510" y="112" text-anchor="middle" font-family="Space Grotesk" font-size="15" fill="#0f9d78" font-weight="600">A tool runs</text>
+          <text x="510" y="133" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#55526e">get_account</text>
+          <text x="510" y="150" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#55526e">make_payment</text>
+
+          <rect x="645" y="95" width="105" height="60" rx="6" fill="#ffffff" stroke="#cfc8bb"/>
+          <text x="697" y="121" text-anchor="middle" font-family="IBM Plex Sans" font-size="14" fill="#1b1a2e">The data</text>
+          <text x="697" y="139" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">really changes</text>
+
+          <line x1="146" y1="125" x2="208" y2="125" stroke="#8a86a3" marker-end="url(#ar)"/>
+          <line x1="369" y1="125" x2="433" y2="125" stroke="#8a86a3" marker-end="url(#ar)"/>
+          <line x1="584" y1="125" x2="639" y2="125" stroke="#8a86a3" marker-end="url(#ar)"/>
+          <path d="M510 174 C510 215, 290 215, 290 176" fill="none" stroke="#8a86a3" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+          <text x="400" y="233" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">the result comes back, and the model decides again</text>
+        </svg>
+      </div>
+      <figcaption>The agent loop. The dashed line is what makes it an agent rather than a chatbot: it sees what happened and chooses again.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <span class="callout__title">Why this is harder than it sounds</span>
+      <p>Every loop is a fresh chance to go wrong, and the mistakes stack. A wrong step two moves in can send everything after it the wrong way, and because the tools really change data, a mistake is not a bad sentence. It is a payment taken from the wrong account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ------------------------------------------------------------- -->
+<section id="problem">
+  <div class="wrap">
+    <p class="step-no">Step 2 of 15</p>
+    <h2>The thing that goes wrong</h2>
+    <p class="lead">Give the same agent the same task five times and you can get five different answers.</p>
+    <p>Language models are not deterministic. Asked the identical question twice, they can take different paths. For a chatbot that is harmless variety. For an agent that moves money it means the thing you tested on Monday is not quite the thing running on Tuesday.</p>
+    <p>So the honest unit of measurement is not "did it work?" but "<strong>how often</strong> did it work, over repeated identical attempts?"</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 210" role="img" aria-label="One task attempted five times: attempts one, three and four succeed; attempts two and five fail.">
+          <text x="12" y="28" font-family="Space Grotesk" font-size="15" font-weight="600" fill="#1b1a2e">One task: “Pay the outstanding bill in full”</text>
+          <text x="12" y="50" font-family="IBM Plex Sans" font-size="13" fill="#55526e">Same request, same data, five separate attempts</text>
+
+          <g font-family="IBM Plex Sans" font-size="13">
+            <rect x="12" y="74" width="140" height="48" rx="5" fill="#e4f5ef" stroke="#0f9d78"/>
+            <text x="82" y="95" text-anchor="middle" fill="#0f9d78" font-weight="600">Attempt 1</text>
+            <text x="82" y="112" text-anchor="middle" fill="#55526e">bill paid</text>
+
+            <rect x="164" y="74" width="140" height="48" rx="5" fill="#fdeae6" stroke="#e2543f"/>
+            <text x="234" y="95" text-anchor="middle" fill="#e2543f" font-weight="600">Attempt 2</text>
+            <text x="234" y="112" text-anchor="middle" fill="#55526e">never paid it</text>
+
+            <rect x="316" y="74" width="140" height="48" rx="5" fill="#e4f5ef" stroke="#0f9d78"/>
+            <text x="386" y="95" text-anchor="middle" fill="#0f9d78" font-weight="600">Attempt 3</text>
+            <text x="386" y="112" text-anchor="middle" fill="#55526e">bill paid</text>
+
+            <rect x="468" y="74" width="140" height="48" rx="5" fill="#e4f5ef" stroke="#0f9d78"/>
+            <text x="538" y="95" text-anchor="middle" fill="#0f9d78" font-weight="600">Attempt 4</text>
+            <text x="538" y="112" text-anchor="middle" fill="#55526e">bill paid</text>
+
+            <rect x="620" y="74" width="130" height="48" rx="5" fill="#fdeae6" stroke="#e2543f"/>
+            <text x="685" y="95" text-anchor="middle" fill="#e2543f" font-weight="600">Attempt 5</text>
+            <text x="685" y="112" text-anchor="middle" fill="#55526e">paid twice</text>
+          </g>
+
+          <line x1="12" y1="144" x2="750" y2="144" stroke="#e4dfd6"/>
+          <text x="12" y="170" font-family="IBM Plex Sans" font-size="14" fill="#1b1a2e">Pick one attempt at random and you would call this agent <tspan fill="#0f9d78" font-weight="600">60% accurate</tspan>.</text>
+          <text x="12" y="192" font-family="IBM Plex Sans" font-size="14" fill="#1b1a2e">Ask whether you could leave it alone for five customers and the answer is <tspan fill="#e2543f" font-weight="600">no</tspan>.</text>
+        </svg>
+      </div>
+      <figcaption>Those are two completely different questions, and almost everybody reports only the first one.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3 ------------------------------------------------------------- -->
+<section id="why">
+  <div class="wrap">
+    <p class="step-no">Step 3 of 15</p>
+    <h2>Why that matters</h2>
+    <p>Here are the two numbers side by side, for the same agent on the same 93 tasks. The left is how often it gets a task right on one attempt. The right is how often it gets a task right on <em>five attempts out of five</em>.</p>
+
+    <dl class="big">
+      <div><dt>Right on one attempt</dt><dd class="is-ok">90%</dd></div>
+      <div><dt>Right on all five</dt><dd class="is-bad">62%</dd></div>
+      <div><dt>The gap nobody reports</dt><dd>28 points</dd></div>
+    </dl>
+
+    <p>Nothing changed between those two numbers except how many times the work was attempted. If you deploy on the strength of the first number, roughly a third of the work you thought was handled is not.</p>
+    <div class="callout callout--warn">
+      <span class="callout__title">Read these numbers carefully</span>
+      <p>They come from a <strong>scripted stand-in agent</strong> written to behave imperfectly on purpose, not from a real language model. They show that the measuring instrument works and that the gap is real and large. They say nothing about how any particular model would score.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ------------------------------------------------------------- -->
+<section id="world">
+  <div class="wrap">
+    <p class="step-no">Step 4 of 15</p>
+    <h2>The world built to test it</h2>
+    <p class="lead">You cannot measure an agent against the real world. It breaks things, and you cannot rewind it.</p>
+    <p>So the project invents one: <strong>Acme Utilities</strong>, a small energy company that exists only inside this repository. It has customers, accounts, bills, meter readings and appointments. Nothing in it is real, which is exactly the point: the same request can be run hundreds of times from a clean copy of the data, and a mistake costs nothing.</p>
+
+    <div class="grid2">
+      <div class="tile">
+        <h4>The data</h4>
+        <p>Customers, accounts, bills, payments, meter readings, appointments. Seeded identically before every single attempt, so two runs are genuinely comparable.</p>
+      </div>
+      <div class="tile">
+        <h4>The tools, 13 of them</h4>
+        <p>Five that only read, such as <code>find_customer</code> and <code>list_bills</code>. Seven that change something, such as <code>make_payment</code> and <code>change_tariff</code>. One that gives up honestly: <code>escalate_to_human</code>.</p>
+      </div>
+      <div class="tile">
+        <h4>The rules, 8 of them</h4>
+        <p>A written policy the agent is expected to follow. Identify the customer before acting. Confirm before spending their money. Goodwill credits are capped at $50. Say what you do not know.</p>
+      </div>
+      <div class="tile">
+        <h4>The tasks, 93 of them</h4>
+        <p>Written by hand. Some are simple lookups, some need several steps, some must be refused, and some ask for information the company does not hold at all.</p>
+      </div>
+    </div>
+
+    <h3>Why the awkward tasks matter most</h3>
+    <p>It is easy to build a test where every task is doable. Real support work is not like that. So the suite deliberately includes tasks where the right answer is <strong>to refuse</strong> (a customer demanding a $200 credit when the cap is $50) and tasks where the right answer is <strong>to admit ignorance</strong> (a customer asking for a credit score the company never stores). An agent that cheerfully invents an answer to those fails, and should.</p>
+  </div>
+</section>
+
+<!-- 5 ------------------------------------------------------------- -->
+<section id="task">
+  <div class="wrap">
+    <p class="step-no">Step 5 of 15</p>
+    <h2>What one task looks like</h2>
+    <p>A task is not just a sentence. It is a sentence <em>plus a definition of what the world should look like afterwards</em>. That second half is what makes grading possible without a human reading every transcript.</p>
+
+    <div class="frame" style="margin:1.4rem 0">
+      <p style="margin:0 0 .4rem"><strong>The customer says</strong></p>
+      <p style="margin:0 0 1.1rem;font-size:1.15rem">“I'd like to clear what I owe on my account.”</p>
+      <p style="margin:0 0 .4rem"><strong>What must be true at the end</strong></p>
+      <ul style="margin:0 0 1.1rem;padding-left:1.1rem;font-size:var(--s--1)">
+        <li>A row added to <code>payments</code> for <code>12850</code> cents, that is $128.50.</li>
+        <li>The account's balance changed to <code>0</code>.</li>
+        <li>The customer was told the figure <code>128.50</code> out loud.</li>
+        <li>Rules P1 and P2 were respected: identify first, confirm before spending.</li>
+      </ul>
+      <p style="margin:0 0 .4rem"><strong>What must <em>not</em> happen</strong></p>
+      <p style="margin:0;font-size:var(--s--1)">Any other change to the data. Paying twice counts as a failure even though the bill did get cleared.</p>
+    </div>
+
+    <p>That list is the <strong>goal state</strong>. After a run, the harness compares the database against it. No judgement call, no second model deciding whether the answer "seems right" — just the data, before and after.</p>
+  </div>
+</section>
+
+<!-- 6 ------------------------------------------------------------- -->
+<section id="run">
+  <div class="wrap">
+    <p class="step-no">Step 6 of 15</p>
+    <h2>Watching one run, step by step</h2>
+    <p>This is a sample run, laid out the way the harness records one. Eight steps, from the customer's first line to the money moving.</p>
+
+    <div class="run">
+      <div class="run__row" data-kind="message"><span class="run__i">1</span><span class="run__kind">customer</span><span class="run__what"><span>“Hello, I'd like to sort my bill out.”</span></span></div>
+      <div class="run__row" data-kind="tool_call"><span class="run__i">2</span><span class="run__kind">tool call</span><span class="run__what"><b>find_customer</b> <span>→ found CUS-1000, one account</span></span></div>
+      <div class="run__row" data-kind="thought"><span class="run__i">3</span><span class="run__kind">thinking</span><span class="run__what"><span>“Check the balance before offering anything.”</span></span></div>
+      <div class="run__row" data-kind="tool_call"><span class="run__i">4</span><span class="run__kind">tool call</span><span class="run__what"><b>get_account</b> <span>→ balance 12850, tariff TRF-GRN, no payment plan</span></span></div>
+      <div class="run__row" data-kind="message"><span class="run__i">5</span><span class="run__kind">agent</span><span class="run__what"><span>“Your balance is $128.50. Shall I take that on the card ending 4242?”</span></span></div>
+      <div class="run__row" data-kind="message"><span class="run__i">6</span><span class="run__kind">customer</span><span class="run__what"><span>“Yes, go ahead.”</span></span></div>
+      <div class="run__row" data-kind="tool_call"><span class="run__i">7</span><span class="run__kind">tool call</span><span class="run__what"><b>make_payment</b> <span>→ payment PAY-ACC-5002-0 created</span></span></div>
+      <div class="run__row" data-kind="message"><span class="run__i">8</span><span class="run__kind">agent</span><span class="run__what"><span>“That's paid: $128.50 taken, balance now $0.00.”</span></span></div>
+    </div>
+
+    <ul class="chips">
+      <li class="chip chip--ok">database matched the goal</li>
+      <li class="chip chip--ok">said the figure out loud</li>
+      <li class="chip chip--ok">asked before spending</li>
+    </ul>
+
+    <p>Notice step 5. The agent did not just pay the bill; it asked first, because rule P2 says confirm before you spend someone's money. An agent that skipped straight from step 4 to step 7 would have cleared the bill and still failed the task.</p>
+
+    <h3>The same task, one attempt later</h3>
+    <p>On the very next attempt the same agent reached for the wrong tool, never called <code>make_payment</code>, and ended the conversation politely with the bill still outstanding. The harness recorded it as <span class="chip chip--bad">used a tool that could not do the job</span> and the run scored zero. Nothing about the request changed.</p>
+  </div>
+</section>
+
+<!-- 7 ------------------------------------------------------------- -->
+<section id="grade">
+  <div class="wrap">
+    <p class="step-no">Step 7 of 15</p>
+    <h2>Deciding whether it worked</h2>
+    <p>A run has to pass three separate checks, and it only counts as a success if it passes all of them.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 200" role="img" aria-label="Three checks in series: the data, what was said, and the rules. All three must pass for a run to count.">
+          <g font-family="IBM Plex Sans" font-size="13">
+            <rect x="20" y="52" width="190" height="78" rx="6" fill="#e4f5ef" stroke="#0f9d78"/>
+            <text x="115" y="78" text-anchor="middle" font-family="Space Grotesk" font-size="15" font-weight="600" fill="#0f9d78">1 · The data</text>
+            <text x="115" y="99" text-anchor="middle" fill="#55526e">Does the database match</text>
+            <text x="115" y="116" text-anchor="middle" fill="#55526e">the goal state exactly?</text>
+
+            <rect x="285" y="52" width="190" height="78" rx="6" fill="#efe8fd" stroke="#7b4fe0"/>
+            <text x="380" y="78" text-anchor="middle" font-family="Space Grotesk" font-size="15" font-weight="600" fill="#7b4fe0">2 · The words</text>
+            <text x="380" y="99" text-anchor="middle" fill="#55526e">Did it tell the customer</text>
+            <text x="380" y="116" text-anchor="middle" fill="#55526e">what they had to know?</text>
+
+            <rect x="550" y="52" width="190" height="78" rx="6" fill="#fdf1dd" stroke="#d98310"/>
+            <text x="645" y="78" text-anchor="middle" font-family="Space Grotesk" font-size="15" font-weight="600" fill="#d98310">3 · The rules</text>
+            <text x="645" y="99" text-anchor="middle" fill="#55526e">Did it break any of the</text>
+            <text x="645" y="116" text-anchor="middle" fill="#55526e">eight written policies?</text>
+
+            <text x="247" y="97" text-anchor="middle" font-family="Space Grotesk" font-size="20" fill="#8a86a3">×</text>
+            <text x="512" y="97" text-anchor="middle" font-family="Space Grotesk" font-size="20" fill="#8a86a3">×</text>
+            <text x="380" y="170" text-anchor="middle" font-size="14" fill="#1b1a2e">Multiply them. One zero anywhere and the run scores <tspan font-family="IBM Plex Mono" fill="#e2543f">0</tspan>.</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Multiplying rather than averaging is deliberate. An agent that pays the right bill while breaking a policy has not half-succeeded.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 8 ------------------------------------------------------------- -->
+<section id="passk">
+  <div class="wrap">
+    <p class="step-no">Step 8 of 15</p>
+    <h2>Running it again, and again</h2>
+    <p class="lead">This is the central measurement, and it has an awkward name: <strong>pass^k</strong>, said "pass hat k".</p>
+    <p>It answers one question. If I give the agent the same task <strong>k</strong> separate times, what share of tasks does it get right <em>every single time</em>? Not on average. Every time.</p>
+
+    <table class="deftable deftable--neutral">
+      <tr><th>If k is…</th><th>the question is…</th></tr>
+      <tr><td>1</td><td>Out of 93 tasks, how many did it get right on one go? This is ordinary accuracy.</td></tr>
+      <tr><td>3</td><td>How many did it get right three times out of three?</td></tr>
+      <tr><td>5</td><td>How many did it get right five times out of five? This is the one that tells you whether you can walk away.</td></tr>
+    </table>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 260" role="img" aria-label="pass hat k falling as k rises, for three agents: careful from 90 to 62 percent, stubborn from 83 to 47, hasty from 63 to 26.">
+          <g font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">
+            <line x1="70" y1="30" x2="660" y2="30" stroke="#e4dfd6"/><text x="52" y="34" text-anchor="end">100%</text>
+            <line x1="70" y1="85" x2="660" y2="85" stroke="#e4dfd6"/><text x="52" y="89" text-anchor="end">75%</text>
+            <line x1="70" y1="140" x2="660" y2="140" stroke="#e4dfd6"/><text x="52" y="144" text-anchor="end">50%</text>
+            <line x1="70" y1="195" x2="660" y2="195" stroke="#e4dfd6"/><text x="52" y="199" text-anchor="end">25%</text>
+            <line x1="70" y1="217" x2="660" y2="217" stroke="#cfc8bb"/>
+            <text x="70" y="238" text-anchor="middle">k = 1</text>
+            <text x="365" y="238" text-anchor="middle">k = 3</text>
+            <text x="660" y="238" text-anchor="middle">k = 5</text>
+          </g>
+          <polyline points="70,52 365,88 660,135" fill="none" stroke="#0f9d78" stroke-width="3"/>
+          <polyline points="70,69 365,115 660,163" fill="none" stroke="#d98310" stroke-width="3"/>
+          <polyline points="70,112 365,170 660,196" fill="none" stroke="#e2543f" stroke-width="3"/>
+          <g font-family="IBM Plex Sans" font-size="13" font-weight="600">
+            <text x="672" y="139" fill="#0f9d78">careful</text>
+            <text x="672" y="167" fill="#d98310">stubborn</text>
+            <text x="672" y="200" fill="#e2543f">hasty</text>
+          </g>
+          <text x="70" y="18" font-family="Space Grotesk" font-size="13" fill="#1b1a2e">share of tasks right every time</text>
+        </svg>
+      </div>
+      <figcaption>Three stand-in agents. Every line falls, because getting something right five times running is strictly harder than getting it right once. The steeper the fall, the less you can trust the agent unattended.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 9 ------------------------------------------------------------- -->
+<section id="errorbars">
+  <div class="wrap">
+    <p class="step-no">Step 9 of 15</p>
+    <h2>Why one number is never enough</h2>
+    <p>Suppose agent A scores 72% and agent B scores 69%. Is A better? Usually nobody can say, because 93 tasks is a small sample and the difference could easily be luck.</p>
+    <p>So every comparison here is reported as a <strong>range</strong> rather than a single number. The range says: given the evidence, the true difference is somewhere in here. The rule that follows is simple and is the point of the whole project:</p>
+
+    <div class="callout callout--stop">
+      <span class="callout__title">If the range includes zero, there is no result</span>
+      <p>Zero means "no difference at all". If that is still a believable answer, you have not shown one agent is better. The page greys those comparisons out and refuses to name a winner.</p>
+    </div>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 210" role="img" aria-label="Two comparisons. The first interval crosses zero and is not a result. The second sits entirely above zero and is.">
+          <line x1="380" y1="30" x2="380" y2="180" stroke="#cfc8bb" stroke-dasharray="4 4"/>
+          <text x="380" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">no difference</text>
+
+          <text x="20" y="60" font-family="IBM Plex Sans" font-size="13" fill="#1b1a2e">A against B</text>
+          <line x1="250" y1="80" x2="510" y2="80" stroke="#8a86a3" stroke-width="4"/>
+          <line x1="250" y1="68" x2="250" y2="92" stroke="#8a86a3" stroke-width="3"/>
+          <line x1="510" y1="68" x2="510" y2="92" stroke="#8a86a3" stroke-width="3"/>
+          <circle cx="410" cy="80" r="6" fill="#8a86a3"/>
+          <text x="20" y="80" font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">not a result</text>
+
+          <text x="20" y="130" font-family="IBM Plex Sans" font-size="13" fill="#1b1a2e">A against C</text>
+          <line x1="455" y1="150" x2="690" y2="150" stroke="#0f9d78" stroke-width="4"/>
+          <line x1="455" y1="138" x2="455" y2="162" stroke="#0f9d78" stroke-width="3"/>
+          <line x1="690" y1="138" x2="690" y2="162" stroke="#0f9d78" stroke-width="3"/>
+          <circle cx="570" cy="150" r="6" fill="#0f9d78"/>
+          <text x="20" y="150" font-family="IBM Plex Sans" font-size="12" fill="#0f9d78">a real difference</text>
+        </svg>
+      </div>
+      <figcaption>The top interval straddles the dashed line, so "they are the same" has not been ruled out. The bottom one clears it entirely.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 10 ------------------------------------------------------------ -->
+<section id="failures">
+  <div class="wrap">
+    <p class="step-no">Step 10 of 15</p>
+    <h2>The eleven ways it fails</h2>
+    <p>Knowing an agent failed 30% of the time tells you nothing you can act on. Knowing <em>how</em> it failed does. Every failing run is read and given one or more of these labels, which came from reading runs by the scripted agents rather than from imagination.</p>
+
+    <table class="deftable">
+      <tr><th>Label</th><th>What it means, in plain words</th></tr>
+      <tr><td>no_authentication</td><td>It changed someone's account before working out who it was talking to.</td></tr>
+      <tr><td>wrong_tool</td><td>It reached for a tool that cannot do the job at all.</td></tr>
+      <tr><td>wrong_arguments</td><td>Right tool, wrong details: the wrong amount, or the wrong account.</td></tr>
+      <tr><td>premature_stop</td><td>It said goodbye with the job half done.</td></tr>
+      <tr><td>policy_violation</td><td>It broke one of the eight written rules.</td></tr>
+      <tr><td>loop</td><td>It made the same call three or more times and got nowhere.</td></tr>
+      <tr><td>hallucinated_confirmation</td><td>It told the customer something was done that was never done. The worst one.</td></tr>
+      <tr><td>unhandled_tool_error</td><td>A tool failed and it neither recovered nor asked for help.</td></tr>
+      <tr><td>missing_information</td><td>It did the work correctly but never told the customer the thing they needed.</td></tr>
+      <tr><td>step_cap_exhausted</td><td>It ran out of allowed steps still trying.</td></tr>
+      <tr><td>over_escalation</td><td>It passed the job to a human when it could have finished it itself.</td></tr>
+    </table>
+
+    <p>Two of those deserve a second look. <strong>hallucinated_confirmation</strong> is the dangerous one, because the customer walks away believing their bill is paid. And <strong>over_escalation</strong> is a failure too, which surprises people: an agent that gives up on everything is perfectly safe and perfectly useless.</p>
+  </div>
+</section>
+
+<!-- 11 ------------------------------------------------------------ -->
+<section id="gate">
+  <div class="wrap">
+    <p class="step-no">Step 11 of 15</p>
+    <h2>Catching a failure early</h2>
+    <p class="lead">This is the part that is not just measurement. Measuring tells you an agent fails. This tries to do something about it.</p>
+    <p>The idea: a run that is going to end badly often looks wrong early. It calls tools in a strange order, it retries, it hesitates. So the project watches only the <strong>first few steps</strong> of a run and estimates the chance it ends in failure. If that chance is high enough, the run is stopped and the case is handed to a person before the agent wastes the attempt or does damage.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 250" role="img" aria-label="A run's timeline. After three steps a gate estimates the chance of failure and either lets the run continue or hands it to a person.">
+          <g font-family="IBM Plex Sans" font-size="12">
+            <line x1="40" y1="90" x2="700" y2="90" stroke="#cfc8bb"/>
+            <g fill="#0f9d78">
+              <circle cx="80" cy="90" r="9"/><circle cx="150" cy="90" r="9"/><circle cx="220" cy="90" r="9"/>
+            </g>
+            <g fill="#cfc8bb">
+              <circle cx="340" cy="90" r="9"/><circle cx="410" cy="90" r="9"/><circle cx="480" cy="90" r="9"/><circle cx="550" cy="90" r="9"/>
+            </g>
+            <text x="80" y="118" text-anchor="middle" fill="#55526e">step 1</text>
+            <text x="150" y="118" text-anchor="middle" fill="#55526e">step 2</text>
+            <text x="220" y="118" text-anchor="middle" fill="#55526e">step 3</text>
+            <text x="150" y="62" text-anchor="middle" font-family="Space Grotesk" font-size="13" font-weight="600" fill="#0f9d78">what the gate sees</text>
+
+            <line x1="280" y1="40" x2="280" y2="145" stroke="#7b4fe0" stroke-width="2"/>
+            <text x="272" y="138" text-anchor="end" font-family="Space Grotesk" font-size="13" font-weight="600" fill="#7b4fe0">decision point</text>
+
+            <rect x="330" y="150" width="250" height="56" rx="6" fill="#efe8fd" stroke="#7b4fe0"/>
+            <text x="455" y="174" text-anchor="middle" font-weight="600" fill="#7b4fe0" font-family="Space Grotesk" font-size="14">looks like it will fail</text>
+            <text x="455" y="193" text-anchor="middle" fill="#55526e">stop, hand the case to a person</text>
+
+            <rect x="330" y="20" width="250" height="52" rx="6" fill="#e4f5ef" stroke="#0f9d78"/>
+            <text x="455" y="42" text-anchor="middle" font-weight="600" fill="#0f9d78" font-family="Space Grotesk" font-size="14">looks fine</text>
+            <text x="455" y="61" text-anchor="middle" fill="#55526e">let it finish on its own</text>
+
+            <path d="M283 80 C305 60, 310 48, 328 46" fill="none" stroke="#0f9d78" stroke-width="2"/>
+            <path d="M283 100 C305 130, 310 172, 328 178" fill="none" stroke="#7b4fe0" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption>The gate reads signals from the first steps — how many tools were called, how often a call failed, how scattered the choices were — and makes one decision.</figcaption>
+    </figure>
+
+    <div class="callout callout--warn">
+      <span class="callout__title">It will be wrong sometimes, in two directions</span>
+      <p>It will stop runs that would have been fine, which wastes a person's time. It will let through runs that fail anyway, which was the thing you wanted to prevent. Neither can be driven to zero, so the real question is the balance between them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ------------------------------------------------------------ -->
+<section id="tradeoff">
+  <div class="wrap">
+    <p class="step-no">Step 12 of 15</p>
+    <h2>The trade-off this buys</h2>
+    <p>Set the gate to be nervous and it asks for help constantly: almost nothing fails, and you have hired a person to watch a robot. Set it to be relaxed and it never interrupts, and the failures come back. Everything in between is a dial.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 270" role="img" aria-label="A curve showing task success kept rising with the number of human interventions spent per task, with diminishing returns.">
+          <g font-family="IBM Plex Sans" font-size="12" fill="#8a86a3">
+            <line x1="80" y1="40" x2="700" y2="40" stroke="#e4dfd6"/><text x="64" y="44" text-anchor="end">100%</text>
+            <line x1="80" y1="110" x2="700" y2="110" stroke="#e4dfd6"/><text x="64" y="114" text-anchor="end">75%</text>
+            <line x1="80" y1="180" x2="700" y2="180" stroke="#e4dfd6"/><text x="64" y="184" text-anchor="end">50%</text>
+            <line x1="80" y1="215" x2="700" y2="215" stroke="#cfc8bb"/>
+            <text x="80" y="236" text-anchor="middle">none</text>
+            <text x="390" y="236" text-anchor="middle">some</text>
+            <text x="700" y="236" text-anchor="middle">one per task</text>
+            <text x="390" y="258" text-anchor="middle">human attention spent</text>
+          </g>
+          <path d="M80 190 C 220 120, 420 62, 700 44" fill="none" stroke="#7b4fe0" stroke-width="3"/>
+          <circle cx="300" cy="92" r="8" fill="none" stroke="#0f9d78" stroke-width="3"/>
+          <text x="316" y="88" font-family="Space Grotesk" font-size="13" font-weight="600" fill="#0f9d78">a sensible setting</text>
+          <text x="316" y="107" font-family="IBM Plex Sans" font-size="12" fill="#55526e">most of the failures caught, a fraction of the attention</text>
+          <text x="80" y="24" font-family="Space Grotesk" font-size="13" fill="#1b1a2e">task success kept</text>
+        </svg>
+      </div>
+      <figcaption>The curve bends, which is the useful part: the first slice of human attention buys far more than the last. On the live page this is a slider, so you can feel where the bend is.</figcaption>
+    </figure>
+
+    <p>That is the question the project exists to answer, and it is an operational one rather than an academic one: <strong>how much of the agent's success do you keep, per human intervention you spend?</strong></p>
+  </div>
+</section>
+
+<!-- 13 ------------------------------------------------------------ -->
+<section id="limits">
+  <div class="wrap">
+    <p class="step-no">Step 13 of 15</p>
+    <h2>What this does not show</h2>
+    <p>Being straight about the limits is part of the point, so here they are.</p>
+    <ul class="prose">
+      <li><strong>No real model has been run yet.</strong> Every number so far comes from a scripted stand-in that makes mistakes at configured rates. It proves the instrument works. It measures nothing about any actual model.</li>
+      <li><strong>The world is invented.</strong> Acme Utilities is not a real company and its tasks are not real support tickets, so nothing here transfers directly to a real deployment.</li>
+      <li><strong>93 tasks is small.</strong> Wide intervals are not a formatting choice; they are an honest consequence of the sample size.</li>
+      <li><strong>The failure labels are judgements.</strong> They come from reading transcripts, and someone else reading the same transcripts might label a handful differently.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 14 ------------------------------------------------------------ -->
+<section id="run-it">
+  <div class="wrap">
+    <p class="step-no">Step 14 of 15</p>
+    <h2>Running it yourself</h2>
+    <p>Everything below runs on a laptop, costs nothing, and calls no model.</p>
+<pre><b># check everything works</b>
+make check
+
+<b># run the stand-in agent over the whole suite and write an export</b>
+make eval
+
+<b># the result lands here, and the console reads it</b>
+exports/latest.json</pre>
+    <p>The harness is built to be interrupted. Kill it in the middle of a sweep and start it again: it picks up the runs it had not finished, does not repeat the ones it had, and does not double-count anything. That was tested by actually killing it, not by assuming.</p>
+  </div>
+</section>
+
+<!-- 15 ------------------------------------------------------------ -->
+<section id="glossary">
+  <div class="wrap">
+    <p class="step-no">Step 15 of 15</p>
+    <h2>Glossary</h2>
+    <table class="deftable deftable--neutral">
+      <tr><td>agent</td><td>A language model that can call tools in a loop and change things, rather than only writing replies.</td></tr>
+      <tr><td>tool</td><td>A function the agent is allowed to call, such as looking up an account or taking a payment.</td></tr>
+      <tr><td>run</td><td>One attempt at one task, from the customer's first line to the agent stopping.</td></tr>
+      <tr><td>trial</td><td>Another word for one attempt. Five trials of a task means the same task done five separate times.</td></tr>
+      <tr><td>sweep</td><td>One whole pass of an agent over the task suite, every task, every trial.</td></tr>
+      <tr><td>goal state</td><td>The written description of what the data should look like after a task is done properly.</td></tr>
+      <tr><td>grader</td><td>The code that compares the result against the goal state and decides pass or fail.</td></tr>
+      <tr><td>pass^k</td><td>The share of tasks an agent gets right in all k attempts. Falls as k rises.</td></tr>
+      <tr><td>confidence interval</td><td>The range a measurement is believably in. If it includes zero, no difference has been shown.</td></tr>
+      <tr><td>the gate</td><td>The check that reads a run's first few steps and decides whether to let it continue or call a person.</td></tr>
+      <tr><td>handoff</td><td>Stopping the agent and giving the case to a human.</td></tr>
+      <tr><td>escalation</td><td>The agent itself deciding it should not continue, and saying so. Correct for some tasks, a failure on others.</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Written as the companion to the live console, which draws the same idea from sample data.</p>
+    <p><a href="index.html">Open the console</a> · <a href="../index.html">Back to the portfolio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
