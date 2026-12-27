@@ -35,7 +35,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
   /* ---------------- heart catcher ---------------- */
 
   const me = new Image();
-  me.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 120 120">${document.getElementById('nikita').innerHTML}</svg>`)}`;
+  me.src = new URL('../assets/her/badge.webp', import.meta.url).href;
   let x = W / 2;
   let want = W / 2;
   let push = 0;

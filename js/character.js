@@ -1,42 +1,24 @@
-/* Nikita, as a small cartoon.
+/* Nikita, moving about.
 
-   Built from primitives and cel-shaded, so there is no model to licence and
-   every joint can be posed in code. She does not live in a box: her canvas is
+   Her shape, paint and skeleton come from the portrait-true model (model.js).
+   This file is what she does with them: the props around her, what she wears
+   for each scene, and how she moves. She does not live in a box: her canvas is
    the whole viewport, and the page tells her where to stand (`place`) and what
    to be doing (`play`) as the reader moves through it.
 
-   The rig is a plain scene graph. Each joint carries a `.target` euler; every
-   frame the scene writes targets and the loop eases joints toward them, so
-   scenes blend instead of snapping.
+   Each bone carries a `.target` euler; every frame the scene writes targets and
+   the loop eases the bones toward them, so scenes blend instead of snapping.
 
    Two conventions worth knowing before posing anything:
      - an arm hangs down, so +z rotation times `side` swings it OUT and up;
      - a negative x rotation at the elbow bends it the way elbows bend. */
 
 import * as THREE from 'three';
-import { makeFace, facePatch, hairOmbre, hairShell, hairStrands } from './face.js';
+import { loadNikita, LINE } from './model.js';
 
 const INK = 0xb06a86;          // a rose pencil line, never black
 
-const C = {
-  skin: 0xf0bd97, skinDark: 0xdb9f77,
-  hair: 0x2a1a12, hairLit: 0x4a3020,
-  ink: INK,
-  white: 0xfdfbff,
-  shirt: 0xffadc7,     // desk: a baby pink shirt
-  jacket: 0xffffff,    // trail: a white shell
-  jersey: 0xff94b6,    // court: pink jersey
-  skirt: 0xffc3d6,     // stage: a tulle pink skirt
-  choli: 0xf07ba2,
-  sleeve: 0xfff0f5,    // stage sleeves and dupatta: white, so arms read against the pink
-  calm: 0xffc4d7,      // mornings: blush
-  pants: 0xe894b0,
-  shorts: 0xffffff,
-  shoe: 0xffffff,
-  pack: 0xee86a8,
-  ball: 0xffa3c0,
-  wood: 0xfff6f9,
-};
+const C = { pack: 0xee86a8, ball: 0xffa3c0, wood: 0xfff6f9 };
 
 /* Five soft bands of light: the cheapest route to a drawn look. */
 const gradient = (() => {
@@ -64,14 +46,6 @@ function piece(parent, geo, mat, x = 0, y = 0, z = 0, { line = 0, shadow = true 
   return m;
 }
 
-function joint(parent, x = 0, y = 0, z = 0) {
-  const g = new THREE.Group();
-  g.position.set(x, y, z);
-  g.target = new THREE.Euler(0, 0, 0);
-  parent.add(g);
-  return g;
-}
-
 /* The four she cycles through on her own. `yoga` and `guide` are only ever asked for. */
 export const SCENES = ['work', 'travel', 'hoops', 'dance'];
 
@@ -81,6 +55,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch { return null; }
   if (!renderer || !renderer.getContext()) return null;
+  let model;
+  try { model = await loadNikita(); } catch (e) { console.warn('She could not be loaded:', e); renderer.dispose(); return null; }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0x000000, 0);
@@ -139,156 +115,46 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   deck.add(root);
   const body = new THREE.Group();
   root.add(body);
-  const hips = joint(body, 0, 1.12, 0);
-
-  const skinMat = toon(C.skin);
-  const hairMat = toon(C.hair);
-  // Long hair carries the ombre; the crown stays at root colour.
-  const ombreMat = toon(0xffffff, { map: hairOmbre() });
-  const topMat = toon(C.shirt);       // recoloured per scene
-  const sleeveMat = toon(C.shirt);    // its own colour: an arm the same pink as the top disappears into it
-  const legMat = toon(C.pants);       // recoloured per scene
-  const shinMat = toon(C.pants);      // bare below the knee for shorts
-  const shoeMat = toon(C.shoe);
-
-  // legs
-  const legs = [];
-  for (const side of [1, -1]) {
-    const thigh = joint(hips, 0.17 * side, -0.02, 0);
-    piece(thigh, new THREE.CapsuleGeometry(0.125, 0.3, 6, 14), legMat, 0, -0.26, 0, { line: 1.09 });
-    const knee = joint(thigh, 0, -0.5, 0);
-    piece(knee, new THREE.CapsuleGeometry(0.105, 0.28, 6, 14), shinMat, 0, -0.24, 0, { line: 1.1 });
-    const ankle = joint(knee, 0, -0.46, 0);
-    piece(ankle, new THREE.BoxGeometry(0.24, 0.15, 0.44), shoeMat, 0, -0.07, 0.1, { line: 1.07 });
-    legs.push({ thigh, knee, ankle, side });
-  }
-
-  const torso = joint(hips, 0, 0, 0);
-  const chest = piece(torso, new THREE.CapsuleGeometry(0.36, 0.42, 8, 20), topMat, 0, 0.44, 0, { line: 1.07 });
-  piece(torso, new THREE.CylinderGeometry(0.37, 0.33, 0.14, 20), toon(0xe58aa8), 0, 0.1, 0, { line: 1.06 });
-
-  // the stage skirt, hidden until it is needed
-  const skirt = piece(torso, new THREE.ConeGeometry(0.78, 1.1, 22, 1, true), toon(C.skirt, { side: THREE.DoubleSide }), 0, 0.02, 0, { shadow: false });
-  skirt.visible = false;
-  const dupatta = piece(torso, new THREE.TorusGeometry(0.37, 0.07, 8, 24, Math.PI * 1.3), toon(C.sleeve), 0, 0.62, 0, { shadow: false });
-  dupatta.rotation.set(0.5, 0, 0.6);
-  dupatta.visible = false;
-
-  // arms
-  const arms = [];
-  for (const side of [1, -1]) {
-    const shoulder = joint(torso, 0.42 * side, 0.74, 0);
-    // A ball at every pivot. Without them the capsules pull apart as the arm
-    // bends and the hand reads as a blob floating near the sleeve.
-    piece(shoulder, new THREE.SphereGeometry(0.108, 12, 10), sleeveMat, 0, -0.02, 0, { line: 1.09 });
-    const sleeve = piece(shoulder, new THREE.CapsuleGeometry(0.1, 0.24, 6, 14), sleeveMat, 0, -0.16, 0, { line: 1.1 });
-    const elbow = joint(shoulder, 0, -0.36, 0);
-    piece(elbow, new THREE.SphereGeometry(0.098, 12, 10), skinMat, 0, 0, 0, { line: 1.1, shadow: false });
-    piece(elbow, new THREE.CapsuleGeometry(0.088, 0.26, 6, 14), skinMat, 0, -0.16, 0, { line: 1.11 });
-    const hand = joint(elbow, 0, -0.32, 0);
-    piece(hand, new THREE.SphereGeometry(0.104, 14, 12), skinMat, 0, -0.02, 0, { line: 1.12 });
-    const bangles = piece(hand, new THREE.TorusGeometry(0.1, 0.022, 6, 14), toon(0xf4d6a6), 0, 0.08, 0, { shadow: false });
-    bangles.rotation.x = Math.PI / 2;
-    bangles.visible = false;
-    arms.push({ shoulder, elbow, hand, sleeve, bangles, side });
-  }
+  body.add(model.group);
+  const { bone, parts, face, rest: at } = model;
+  const { hips, torso, neck, head } = bone;
+  const legs = [1, -1].map((side) => { const n = side > 0 ? 'L' : 'R'; return { side, thigh: bone[`thigh${n}`], knee: bone[`knee${n}`], ankle: bone[`ankle${n}`] }; });
+  const arms = [1, -1].map((side) => { const n = side > 0 ? 'L' : 'R'; return { side, shoulder: bone[`shoulder${n}`], elbow: bone[`elbow${n}`], hand: bone[`hand${n}`] }; });
   const [armL, armR] = arms;            // armL is on the viewer's right, toward the hoop
-
-  // head
-  const neck = joint(torso, 0, 0.92, 0);
-  piece(neck, new THREE.CylinderGeometry(0.115, 0.125, 0.14, 12), skinMat, 0, 0.04, 0);
-  const head = joint(neck, 0, 0.12, 0);
-  head.scale.setScalar(1.14);           // chibi: the head is the point
-  const skull = piece(head, new THREE.SphereGeometry(0.5, 32, 26), skinMat, 0, 0.42, 0, { line: 1.05 });
-  skull.scale.set(0.95, 1.07, 0.94);
-  // a jaw, so the profile is a face and not a ball
-  const jaw = piece(head, new THREE.SphereGeometry(0.36, 22, 18), skinMat, 0, 0.21, 0.07, { line: 1.06 });
-  jaw.scale.set(0.90, 0.76, 0.95);
-  // nose and ears: small, but they are what a side view is made of
-  // Barely a bump. On a painted face the nose's whole job is to exist in the
-  // three-quarter view; any bigger and it reads as a snout from the front.
-  const nose = piece(head, new THREE.SphereGeometry(0.030, 10, 8), skinMat, 0, 0.352, 0.452, { shadow: false });
-  nose.scale.set(0.9, 0.85, 1.1);
-  for (const side of [1, -1]) {
-    const ear = piece(head, new THREE.SphereGeometry(0.1, 12, 10), skinMat, 0.47 * side, 0.4, -0.02, { shadow: false });
-    ear.scale.set(0.45, 1, 0.75);
+  for (const a of arms) {
+    a.bangles = new THREE.Group();
+    for (let i = 0; i < 3; i += 1) piece(a.bangles, new THREE.TorusGeometry(0.047, 0.009, 6, 18), toon([0xf4c98a, 0xffffff, 0xf4c98a][i]), 0, 0.03 + i * 0.022, 0, { shadow: false }).rotation.x = Math.PI / 2;
+    a.bangles.visible = false;
+    a.hand.add(a.bangles);
   }
 
-  // Hair: a close-fitting shell cut to a centre-parted hairline, one long tapered
-  // lock each side, and the length down her back. The shell is a surface with its
-  // own edge rather than a slice of a sphere, so it follows the head instead of
-  // sitting on it like a helmet.
-  const hairParts = [];
-  const shell = piece(head, hairShell(0.475 * 1.075, 0.535 * 1.06, 0.47 * 1.12), toon(0xffffff, { map: hairStrands(), side: THREE.DoubleSide }), 0, 0.42, -0.012);
-  const shellInk = new THREE.Mesh(hairShell(0.475 * 1.115, 0.535 * 1.095, 0.47 * 1.16, 0.035), outlineMat);
-  shell.add(shellInk);
-  const lockShape = new THREE.LatheGeometry([
-    [0, -0.86], [0.05, -0.83], [0.115, -0.66], [0.155, -0.38], [0.165, -0.05], [0.155, 0.22], [0.12, 0.42], [0.06, 0.52], [0, 0.54],
-  ].map(([r, y]) => new THREE.Vector2(r, y)), 18);
-  for (const side of [1, -1]) {
-    const lock = piece(head, lockShape, ombreMat, 0.40 * side, 0.02, 0.02, { line: 1.06 });
-    lock.scale.set(0.92, 1, 0.62);
-    hairParts.push(lock);
+  const flower = new THREE.Group();
+  for (let i = 0; i < 5; i += 1) {
+    const p = piece(flower, new THREE.SphereGeometry(0.052, 12, 10), toon(0xffffff), Math.cos(i * 1.257) * 0.055, Math.sin(i * 1.257) * 0.055, 0, { line: 1.08, shadow: false });
+    p.scale.z = 0.5;
   }
-  const fallShape = new THREE.LatheGeometry([
-    [0, -0.95], [0.16, -0.93], [0.30, -0.78], [0.36, -0.45], [0.37, 0], [0.34, 0.35], [0.22, 0.6], [0, 0.68],
-  ].map(([r, y]) => new THREE.Vector2(r, y)), 24);
-  const fall = piece(head, fallShape, ombreMat, 0, 0.0, -0.26, { line: 1.04 });
-  fall.scale.set(1.12, 1, 0.5);
-  hairParts.push(fall);
-
-  // Small studs, as in the photo.
-  for (const side of [1, -1]) {
-    piece(head, new THREE.SphereGeometry(0.035, 8, 8), toon(0xf6e4c0), 0.475 * side, 0.3, 0.02, { shadow: false });
-  }
-  const flower = piece(head, new THREE.SphereGeometry(0.1, 12, 10), toon(0xffffff), 0.42, 0.62, 0.12, { shadow: false });
+  piece(flower, new THREE.SphereGeometry(0.03, 10, 8), toon(0xf6c667), 0, 0, 0.025, { shadow: false });
+  flower.position.set(0.3, 0.31, 0.1);
+  flower.rotation.y = 0.9;
   flower.visible = false;
-
-  // The face is painted, not sculpted: eyes, brows, lashes, mouth and blush all
-  // live on one canvas mapped to a patch bent onto the front of the skull, on an
-  // unlit material. Spheres and capsules stuck to a ball never read as a face at
-  // this size and fall into shadow the moment she turns; a drawing cannot.
-  const face = makeFace();
-  const faceMat = new THREE.MeshBasicMaterial({
-    map: face.texture,
-    transparent: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-    polygonOffsetUnits: -4,
-  });
-  const facePlate = new THREE.Mesh(facePatch(0.80, [0.475, 0.535, 0.47]), faceMat);
-  facePlate.position.set(0, 0.42, 0.006);
-  facePlate.renderOrder = 6;
-  head.add(facePlate);
-
-  // The temple arms of the specs still have to be geometry: they wrap around the
-  // side of the head, where a front-facing drawing cannot reach.
-  const specArms = new THREE.Group();
-  for (const side of [1, -1]) {
-    // Out at the temple and swept back, or the box surfaces through her cheek.
-    piece(specArms, new THREE.BoxGeometry(0.016, 0.016, 0.34), toon(0xb8587a), 0.432 * side, 0.45, -0.02, { shadow: false });
-  }
-  specArms.visible = false;
-  head.add(specArms);
+  head.add(flower);
 
   // kit that comes and goes
   const pack = new THREE.Group();
-  piece(pack, new THREE.BoxGeometry(0.56, 0.64, 0.32), toon(C.pack), 0, 0.46, -0.44, { line: 1.06 });
-  piece(pack, new THREE.BoxGeometry(0.44, 0.18, 0.18), toon(0xd97095), 0, 0.24, -0.54, { shadow: false });
-  for (const side of [1, -1]) piece(pack, new THREE.CapsuleGeometry(0.035, 0.42, 4, 8), toon(0xd97095), 0.2 * side, 0.5, -0.2, { shadow: false });
+  piece(pack, new THREE.BoxGeometry(0.56, 0.6, 0.26), toon(C.pack), 0, 0.34, -0.42, { line: 1.06 });
+  piece(pack, new THREE.BoxGeometry(0.44, 0.18, 0.16), toon(0xd97095), 0, 0.14, -0.55, { shadow: false });
   pack.visible = false;
   torso.add(pack);
 
   const pole = new THREE.Group();
-  piece(pole, new THREE.CylinderGeometry(0.022, 0.016, 1.5, 8), toon(0xf3b6c9), 0, -0.6, 0, { shadow: false });
-  piece(pole, new THREE.SphereGeometry(0.05, 10, 8), toon(0xf07ba2), 0, 0.12, 0, { shadow: false });
+  piece(pole, new THREE.CylinderGeometry(0.02, 0.014, 1.5, 8), toon(0xf3b6c9), 0, -0.66, 0.02, { shadow: false });
+  piece(pole, new THREE.SphereGeometry(0.045, 10, 8), toon(0xf07ba2), 0, 0.09, 0.02, { shadow: false });
   pole.visible = false;
   armR.hand.add(pole);
 
-  const headband = piece(head, new THREE.TorusGeometry(0.47, 0.05, 8, 26), toon(0xf07ba2), 0, 0.665, -0.005, { shadow: false });
-  headband.rotation.x = 1.42;                 // across the forehead, above the brows, lower at the back
-  headband.scale.set(1.0, 1.04, 1.25);
+  const headband = piece(head, new THREE.TorusGeometry(0.3, 0.018, 8, 48), toon(0xf07ba2), 0, 0.425, -0.05, { shadow: false });
+  headband.rotation.x = 1.45;                 // across her forehead, lower at the back
+  headband.scale.set(1.045, 0.985, 2.3);
   headband.visible = false;
 
   /* ================================================================ */
@@ -312,20 +178,20 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     for (const [x, z] of [[1.1, 1.55], [-1.1, 1.55], [1.1, 0.75], [-1.1, 0.75]]) {
       piece(g, new THREE.CylinderGeometry(0.06, 0.06, 1.0, 10), toon(0xf6c5d5), x, 0.5, z, { shadow: false });
     }
-    piece(g, new THREE.BoxGeometry(0.95, 0.06, 0.66), toon(0xffe1ea), 0, 1.01, 1.0, { line: 1.04 });
-    laptopLid.position.set(0, 1.01, 1.33);
-    piece(laptopLid, new THREE.BoxGeometry(0.95, 0.62, 0.05), toon(0xffe1ea), 0, 0.31, 0, { line: 1.04 });
-    piece(laptopLid, new THREE.BoxGeometry(0.84, 0.52, 0.02), toon(0xffffff, { emissive: 0xffc6d8, emissiveIntensity: 0.35 }), 0, 0.31, 0.035, { shadow: false });
+    piece(g, new THREE.BoxGeometry(0.8, 0.05, 0.56), toon(0xffe1ea), 0, 1.0, 1.0, { line: 1.04 });
+    laptopLid.position.set(0, 1.0, 1.28);
+    piece(laptopLid, new THREE.BoxGeometry(0.8, 0.46, 0.04), toon(0xffe1ea), 0, 0.23, 0, { line: 1.04 });
+    piece(laptopLid, new THREE.BoxGeometry(0.7, 0.37, 0.02), toon(0xffffff, { emissive: 0xffc6d8, emissiveIntensity: 0.35 }), 0, 0.23, 0.03, { shadow: false });
     laptopLid.rotation.x = 0.3;
     g.add(laptopLid);
     piece(g, new THREE.CylinderGeometry(0.13, 0.11, 0.24, 14), toon(0xf07ba2), 0.95, 1.1, 0.95, { line: 1.06 });
     piece(g, new THREE.TorusGeometry(0.08, 0.022, 6, 14), toon(0xf07ba2), 1.1, 1.1, 0.95, { shadow: false }).rotation.y = Math.PI / 2;
     // chair, behind her
     piece(g, new THREE.BoxGeometry(0.82, 0.12, 0.8), toon(0xf6b8cb), 0, 0.56, -0.05, { line: 1.04 });
-    piece(g, new THREE.BoxGeometry(0.82, 0.95, 0.12), toon(0xf6b8cb), 0, 1.05, -0.42, { line: 1.04 });
+    piece(g, new THREE.BoxGeometry(0.82, 0.95, 0.12), toon(0xf6b8cb), 0, 1.02, -0.3, { line: 1.04 });
     piece(g, new THREE.CylinderGeometry(0.07, 0.07, 0.5, 10), toon(0xe79ab4), 0, 0.3, -0.05, { shadow: false });
     piece(g, new THREE.CylinderGeometry(0.42, 0.42, 0.07, 16), toon(0xe79ab4), 0, 0.06, -0.05, { shadow: false });
-    g.position.set(0, 0, 0);
+    g.position.set(0, 0, -0.2);
     addSet('work', g, (t) => { laptopLid.rotation.x = 0.3 + Math.sin(t * 0.5) * 0.015; });
   }
 
@@ -423,54 +289,98 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     tail.rotation.z = 0.4 * side;
   }
   piece(bow, new THREE.SphereGeometry(0.075, 14, 10), toon(0xf06a95), 0, 0, 0.05, { shadow: false });
-  bow.position.set(0.3, 0.93, 0.22);
+  bow.position.set(0.21, 0.66, 0.1);
+  bow.scale.setScalar(0.85);
   bow.rotation.set(-0.25, 0.2, -0.38);
   bow.visible = false;
   head.add(bow);
 
   /* ---- wardrobe ---- */
+  /* The portrait's black satin shirt is what she wears. For the court, the stage
+     and the mat she changes into something she can move in. */
+  const FORMAL = ['shirt', 'sleeves', 'collarL', 'collarR', 'collarback', 'trousers'];
+  const court = { top: 0xff94b6, shorts: 0xffffff, mouth: 'wide', band: true, shoe: 0xffffff };
   const OUTFIT = {
-    work: { top: C.shirt, leg: C.pants, specs: true, mouth: 'line', shoe: 0xffffff },
-    travel: { top: C.jacket, leg: 0xe894b0, mouth: 'soft', pack: true, pole: true, shoe: 0xc9738f },
-    hoops: { top: C.jersey, sleeve: C.skin, leg: C.shorts, shin: C.skin, mouth: 'wide', band: true, shoe: 0xffffff },
-    dance: { top: C.choli, sleeve: C.sleeve, leg: C.skirt, shin: C.skin, mouth: 'wide', skirt: true, bangles: true, flower: true, shoe: 0xf4a9c0 },
-    yoga: { top: C.calm, sleeve: C.skin, leg: C.pants, mouth: 'soft', shoe: C.skin },
-    guide: { top: C.shirt, leg: C.pants, specs: true, mouth: 'soft', shoe: 0xffffff },
-    fan: { top: C.jersey, sleeve: C.skin, leg: C.shorts, shin: C.skin, mouth: 'wide', band: true, shoe: 0xffffff },
+    work: { mouth: 'soft' },
+    guide: { mouth: 'soft' },
+    travel: { mouth: 'soft', pack: true, pole: true, shoe: 0xe79ab4 },
+    hoops: court, fan: court,
+    dance: { top: 0xf07ba2, skirt: 0xffd3e0, mouth: 'wide', bangles: true, flower: true, shoe: 0xffc3d6 },
+    yoga: { top: 0xffc4d7, leggings: 0xe894b0, mouth: 'soft' },
   };
+  const bare = parts.legs.material;
+  const leggings = bare.clone();
+  leggings.onBeforeCompile = bare.onBeforeCompile;
+  leggings.map = null;
   let baseMouth = 'soft';
   function wear(name) {
     const o = OUTFIT[name] || OUTFIT.work;
-    topMat.color.setHex(o.top);
-    sleeveMat.color.setHex(o.sleeve ?? o.top);   // bare arms are skin, never missing
-    legMat.color.setHex(o.leg);
-    shinMat.color.setHex(o.shin ?? o.leg);
-    shoeMat.color.setHex(o.shoe);
-    face.state.specs = !!o.specs;
-    specArms.visible = !!o.specs;
+    const formal = !o.top;
+    for (const p of FORMAL) parts[p].visible = formal;
+    parts.waist.visible = !o.skirt;
+    parts.waist.material.color.setHex(o.leggings ?? o.shorts ?? 0xffffff);
+    for (const p of ['arms', 'legs', 'tank']) parts[p].visible = !formal;
+    parts.shorts.visible = !!o.shorts;
+    parts.skirt.visible = !!o.skirt;
+    if (o.top) parts.tank.material.color.setHex(o.top);
+    if (o.skirt) parts.skirt.material.color.setHex(o.skirt);
+    if (o.leggings) leggings.color.setHex(o.leggings);
+    parts.legs.material = o.leggings ? leggings : bare;
+    for (const n of ['shoeL', 'shoeR']) { parts[n].material.color.setHex(o.shoe ?? 0xffffff); parts[n].visible = name !== 'yoga'; }   // feet tucked under
     baseMouth = o.mouth || 'soft';
-    skirt.visible = !!o.skirt;
-    dupatta.visible = !!o.skirt;
     pack.visible = !!o.pack;
     pole.visible = !!o.pole;
     headband.visible = !!o.band;
     flower.visible = !!o.flower;
     for (const a of arms) a.bangles.visible = !!o.bangles;
-    for (const l of legs) l.ankle.visible = name !== 'yoga';   // feet tucked under
+  }
+
+  /* Her hair hangs. The lengths in front rest on her chest and the length behind on
+     her back, so when her head turns they stay with her body and only follow a
+     little, a beat late. */
+  const hang = [['lock1L', 'lock2L', 0.8], ['lock1R', 'lock2R', 0.8], ['fall1', 'fall2', 0.62]].map(([a, b, hold]) => {
+    const p = at[a], n = at.head, q = at.torso;
+    return { a: bone[a], b: bone[b], hold, inHead: new THREE.Vector3(p[0] - n[0], p[1] - n[1], p[2] - n[2]), inTorso: new THREE.Vector3(p[0] - q[0], p[1] - q[1], p[2] - q[2]), swing: new THREE.Vector2(), speed: new THREE.Vector2() };
+  });
+  const M = new THREE.Matrix4(), Mi = new THREE.Matrix4(), V = new THREE.Vector3(), Q = new THREE.Quaternion(), Q0 = new THREE.Quaternion(), E = new THREE.Euler();
+  const was = { y: 0, x: 0, turn: 0, tilt: 0 };
+  function hairFalls(dt) {
+    neck.updateMatrix(); head.updateMatrix();
+    M.multiplyMatrices(neck.matrix, head.matrix);                   // her head, as her body sees it
+    Mi.copy(M).invert();
+    Q.setFromRotationMatrix(M);
+    const turn = root.rotation.y + hips.rotation.y + torso.rotation.y + head.rotation.y;
+    const y = root.position.y + body.position.y, x = root.position.x + body.position.x, tilt = torso.rotation.z + hips.rotation.z + deck.rotation.z;
+    const d = Math.max(dt, 1 / 120);
+    const push = { side: Math.max(-1, Math.min(1, ((x - was.x) / d) * 0.12 + ((turn - was.turn) / d) * 0.05 + ((tilt - was.tilt) / d) * 0.12)), lift: Math.max(-1, Math.min(1, ((y - was.y) / d) * 0.1)) };
+    Object.assign(was, { y, x, turn, tilt });
+    for (const h of hang) {
+      V.copy(h.inHead).applyMatrix4(M).lerp(h.inTorso, h.hold);     // where the roots of this length want to be
+      h.a.position.copy(V.applyMatrix4(Mi));
+      // a soft spring, so it swings and settles
+      const wantZ = -push.side - tilt * 0.5, wantX = push.lift + state.wind;
+      h.speed.x += ((wantZ - h.swing.x) * 60 - h.speed.x * 7) * dt; h.swing.x += h.speed.x * dt;
+      h.speed.y += ((wantX - h.swing.y) * 60 - h.speed.y * 7) * dt; h.swing.y += h.speed.y * dt;
+      Q0.copy(Q).invert().slerp(new THREE.Quaternion(), 1 - h.hold);
+      const back = h.a === bone.fall1 ? 1 : -1;
+      h.a.quaternion.copy(Q0).multiply(new THREE.Quaternion().setFromEuler(E.set(Math.min(0.5, Math.abs(h.swing.y)) * -0.35 * -back, 0, Math.max(-0.5, Math.min(0.5, h.swing.x)) * 0.5)));
+      h.b.rotation.set(Math.min(0.6, Math.abs(h.swing.y)) * 0.4 * back, 0, Math.max(-0.6, Math.min(0.6, h.swing.x)) * 0.55);
+    }
   }
 
   /* ================================================================ */
   /* Scene scripts                                                     */
   /* ================================================================ */
 
-  const state = { bodyY: 0, bodyX: 0, rootY: 0, headX: 0, eye: 1, breathe: 1, spin: 0, hover: 0, gazeY: 0, point: 0 };
+  const state = { bodyY: 0, bodyX: 0, rootY: 0, headX: 0, eye: 1, breathe: 1, spin: 0, hover: 0, gazeY: 0, point: 0, wind: 0 };
 
   function rest() {
     for (const j of [hips, torso, neck, head]) j.target.set(0, 0, 0);
-    for (const a of arms) { a.shoulder.target.set(0, 0, 0.1 * a.side); a.elbow.target.set(0, 0, 0); a.hand.target.set(0, 0, 0); }
+    head.target.z = 0.055;                                   // the tilt she has in the portrait
+    for (const a of arms) { a.shoulder.target.set(0, 0, 0.02 * a.side); a.elbow.target.set(0, 0, 0); a.hand.target.set(0, 0, 0); }
     for (const l of legs) { l.thigh.target.set(0, 0, 0); l.knee.target.set(0, 0, 0); l.ankle.target.set(0, 0, 0); }
     state.bodyY = 0; state.bodyX = 0; state.rootY = 0; state.headX = 0;
-    state.eye = 1; state.breathe = 1; state.spin = 0; state.gazeY = 0;   // hover persists across frames
+    state.eye = 1; state.breathe = 1; state.spin = 0; state.gazeY = 0; state.wind = 0;   // hover persists across frames
   }
 
   function work(t) {
@@ -487,8 +397,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       const k = t * 9;
       for (const a of arms) {
         const off = a.side > 0 ? 0 : 1.7;
-        a.shoulder.target.set(-0.95, -0.22 * a.side, 0.3 * a.side);
-        a.elbow.target.set(-0.75 + Math.sin(k + off) * 0.06, 0, -0.25 * a.side);
+        a.shoulder.target.set(-0.62, 0, 0.1 * a.side);
+        a.elbow.target.set(-0.72 + Math.sin(k + off) * 0.05, 0, -0.42 * a.side);
         a.hand.target.x = Math.sin(k * 1.6 + off) * 0.25;
       }
       head.target.x = 0.045 + Math.sin(t * 0.6) * 0.03;
@@ -540,7 +450,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     head.target.x = -0.12;
     head.target.y = Math.sin(t * 0.55) * 0.35;        // taking in the view
     hips.target.y = Math.sin(w) * 0.12;
-    for (const h of hairParts) h.rotation.x = 0.05 + Math.sin(t * 2.2) * 0.05;   // wind
+    state.wind = 0.22 + Math.sin(t * 2.2) * 0.2;
   }
 
   const DUNK = 4.6;
@@ -586,7 +496,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       if (k < 0.62) {
         near.hand.getWorldPosition(handAt);
         deck.worldToLocal(handAt);
-        ball.position.set(handAt.x + 0.08, handAt.y + 0.26, handAt.z + 0.05);
+        ball.position.set(handAt.x + 0.08, handAt.y + 0.36, handAt.z + 0.05);
       } else {
         const d = (k - 0.62) / 0.38;
         ball.position.set(rimAt.x, rimAt.y + 0.35 - d * d * 3.3, rimAt.z);
@@ -643,9 +553,6 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
       l.knee.target.x = 0.24 + Math.abs(Math.sin(beat + off)) * 0.3;
       l.thigh.target.z = 0.12 * l.side;
     }
-    skirt.rotation.z = sway * 0.12;
-    skirt.scale.x = 1 + Math.abs(sway) * 0.07;
-    for (const h of hairParts) h.rotation.z = sway * 0.07;
 
     // a quarter turn and back on the eighth beat: enough to read as a turn,
     // never long enough to show the back of her head
@@ -659,8 +566,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     state.bodyY = -0.66 + breath * 0.045;
     state.breathe = 1 + breath * 0.03;
     for (const l of legs) {
-      l.thigh.target.set(-1.42 - (l.side > 0 ? 0.1 : 0), 0, 0.92 * l.side);
-      l.knee.target.set(0, 0, -2.12 * l.side);
+      l.thigh.target.set(-1.4 - (l.side > 0 ? 0.16 : 0), 0, 0.8 * l.side);
+      l.knee.target.set(0, 0, -2.2 * l.side);
     }
     for (const a of arms) {
       a.shoulder.target.set(-0.42, 0, 0.5 * a.side);
@@ -786,7 +693,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
      size, and the point the shot is centred on. `deck` shrinks her platform where
      there is no set to stand on it. */
   const SHOT = {
-    work: { w: 3.0, k: 1, x: 0, y: 1.5 },
+    work: { w: 2.75, k: 1.14, x: 0, y: 1.42 },
     travel: { w: 3.0, k: 1, x: 0, y: 1.6 },
     hoops: { w: 5.4, k: 0.78, x: 1.0, y: 2.1 },
     dance: { w: 3.4, k: 1, x: 0, y: 1.6 },
@@ -832,7 +739,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     const x = shot.cx * W + (root.position.x - shot.x) * shot.ppu;
     const top = shot.cy * H - (3.16 - shot.y + Math.min(0, body.position.y) + root.position.y) * shot.ppu;
     const foot = shot.cy * H + shot.y * shot.ppu;
-    return { x, top, foot, half: 0.72 * shot.ppu };
+    return { x, top, foot, half: 0.6 * shot.ppu };
   }
 
   let sceneName = 'work';
@@ -847,7 +754,6 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     state.point = 0;
     root.position.set(0, 0, 0);
     ball.visible = name === 'hoops';
-    for (const h of hairParts) h.rotation.set(0, 0, 0);
     wear(name);
     for (const [key, set] of Object.entries(sets)) set.wanted = key === name ? 1 : 0;
     onScene(name, auto);
@@ -939,7 +845,9 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     body.position.x += (state.bodyX - body.position.x) * k;
     root.position.y += (state.rootY - root.position.y) * k;
     head.position.x += (state.headX - head.position.x) * k;
-    chest.scale.y += (state.breathe - chest.scale.y) * k;
+    torso.scale.y += ((1 + (state.breathe - 1) * 0.5) - torso.scale.y) * k;
+
+    hairFalls(dt);
 
     look.x += (look.tx - look.x) * Math.min(1, dt * 6);
     look.y += (look.ty - look.y) * Math.min(1, dt * 6);
@@ -995,6 +903,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     }
     furniture();
     step(Math.min(0.05, dt));
+    LINE.value = Math.max(0.0042, 1.05 / shot.ppu);      // the ink line keeps its weight on screen
     renderer.render(scene, camera);
     onFrame(bounds());
   }

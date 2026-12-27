@@ -34,16 +34,7 @@
 
   <!-- shared drawings -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="nikita" viewBox="0 0 120 120">
-      <path d="M22 118V56C22 27 38 10 60 10s38 17 38 46v62z" fill="#2a1a12" stroke="#d27a9a" stroke-width="2.5"/>
-      <path d="M22 118V92h17v26zM81 118V92h17v26z" fill="#b97f48"/>
-      <path d="M36 58c0-16 10-29 24-33 14 4 24 17 24 33 0 20-10 34-24 34S36 78 36 58z" fill="#f0bd97"/>
-      <circle cx="49" cy="60" r="10.5" fill="#fff" stroke="#c25b7f" stroke-width="2.5"/><circle cx="71" cy="60" r="10.5" fill="#fff" stroke="#c25b7f" stroke-width="2.5"/>
-      <circle cx="50" cy="61" r="5" fill="#5a3518"/><circle cx="72" cy="61" r="5" fill="#5a3518"/><circle cx="48.4" cy="59" r="1.7" fill="#fff"/><circle cx="70.4" cy="59" r="1.7" fill="#fff"/>
-      <path d="M53 78q7 6 14 0" fill="none" stroke="#c0526f" stroke-width="3" stroke-linecap="round"/>
-      <path d="M41 45q7-4 14-1M65 44q7-3 14 1" fill="none" stroke="#2f1d10" stroke-width="3" stroke-linecap="round"/>
-      <path d="M34 118c2-14 12-21 26-21s24 7 26 21z" fill="#ffadc7" stroke="#d27a9a" stroke-width="2.5"/>
-    </symbol>
+    <symbol id="nikita" viewBox="0 0 120 120"><image href="assets/her/badge.webp" width="120" height="120"/></symbol>
     <symbol id="balloon" viewBox="0 0 120 142">
       <path d="M47 116 40 140M73 116l7 24" stroke="#d27a9a" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M60 4C28 4 6 27 6 56c0 26 24 42 39 62h30c15-20 39-36 39-62C114 27 92 4 60 4z" style="fill:var(--c1)"/>
@@ -100,7 +91,7 @@
   <!-- her: the canvas is the whole window; the button follows her about -->
   <div class="world" id="world" aria-hidden="true"></div>
   <button type="button" class="her" id="her" aria-label="Say hello to Nikita"></button>
-  <svg class="her-flat" aria-hidden="true"><use href="#nikita"/></svg>
+  <img class="her-flat" src="assets/her/flat.webp" alt="" loading="lazy">
   <p class="say" id="say" aria-hidden="true"></p>
   <p class="sr" id="live" role="status"></p>
 
