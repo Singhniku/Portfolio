@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://singhniku.github.io"><img src="docs/tour.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with windows onto her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night"></a>
+<a href="https://singhniku.github.io"><img src="docs/tour.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with windows onto her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night, all in soft white, oat, sage and blue"></a>
 
 # Nikita Singh's portfolio
 
@@ -8,10 +8,10 @@
 
 ### [Open the live site →](https://singhniku.github.io)
 
-![three.js](https://img.shields.io/badge/three.js-0.187-7a3bff?style=flat-square)
-![GSAP](https://img.shields.io/badge/GSAP-3.15-00cfa6?style=flat-square)
-![Build step](https://img.shields.io/badge/build_step-none-ff9f1c?style=flat-square)
-![3D model files](https://img.shields.io/badge/my_character-pure_code-ff2e88?style=flat-square)
+![three.js](https://img.shields.io/badge/three.js-0.187-7f9272?style=flat-square)
+![GSAP](https://img.shields.io/badge/GSAP-3.15-b8606d?style=flat-square)
+![Build step](https://img.shields.io/badge/build_step-none-c9a45c?style=flat-square)
+![My character](https://img.shields.io/badge/my_character-made_in_Blender-6f8ea3?style=flat-square)
 
 </div>
 
@@ -19,8 +19,10 @@
 
 | | |
 |:---:|:---:|
-| <img src="docs/life.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="410"><br>**Off the clock**<br>Point at something and she goes and does it. Scroll through the travel windows and press one to watch the reel | <img src="docs/projects.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
+| <img src="docs/life.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="410"><br>**Off the clock**<br>Point at something and she changes clothes and does it. Scroll through the travel windows and press one to watch the reel | <img src="docs/projects.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
 | <img src="docs/toolkit.webp" alt="A pit of basketballs, each named after a skill" width="410"><br>**Toolkit**<br>Every skill is a ball. The hoop works | <img src="docs/contact.webp" alt="Nikita waving next to an envelope" width="410"><br>**Say hi**<br>An envelope with the ways to write |
+
+There are also two small games, five bows hidden around the page, and a sky you can press: try the sun, the clouds and the butterflies.
 
 ## The projects
 
@@ -36,17 +38,19 @@
 ```mermaid
 flowchart LR
     scroll([You scroll]) --> main["main.js<br/>which room is this?"]
-    main --> sky["Sky<br/>sunrise to night"]
+    main --> sky["sky.js<br/>sunrise to night"]
     main --> her["character.js<br/>fly there, change clothes,<br/>start doing something"]
+    model["model.js<br/>her Blender model"] --> her
     face["face.js<br/>face painted on canvas"] --> her
     main --> pit["pit.js<br/>ball physics"]
+    main --> arcade["arcade.js<br/>two small games"]
     hover([You hover, tap or tab]) --> reveal["reveal.js<br/>show the note"]
     reveal --> her
 
-    classDef you fill:#ff2e88,color:#fff,stroke:#241036
-    classDef file fill:#efe4ff,color:#241036,stroke:#241036
+    classDef you fill:#a9625c,color:#fff,stroke:#5b4839
+    classDef file fill:#fbf4ea,color:#5b4839,stroke:#a58a74
     class scroll,hover you
-    class main,sky,her,face,pit,reveal file
+    class main,sky,her,model,face,pit,arcade,reveal file
 ```
 
 <table>
@@ -58,7 +62,7 @@ flowchart LR
 
 - Every note also opens by tap and by keyboard, and Escape closes it.
 - With reduced motion switched on, everything holds still.
-- No 3D support? A drawn portrait steps in.
+- No 3D support? A still picture of her steps in.
 - It stops drawing when the tab is hidden, and lowers its own sharpness on slower machines.
 
 </td>
@@ -81,7 +85,10 @@ Then open <http://localhost:4173>. Add `?still` to the address to see the reduce
 | `index.html` | All the words. Edit text here |
 | `css/style.css` | Colours at the top, then one block per room |
 | `js/main.js` | Rooms, sky and dock. `ROOMS` is the table to edit |
-| `js/character.js`, `js/face.js` | Her body, outfits, scenes, face and hair |
+| `js/character.js` | Her outfits, scenes, moves and props |
+| `js/model.js`, `assets/her/` | Her 3D model, made in Blender, and its painted cloth |
+| `js/face.js` | Her face, drawn live so she can blink and smile |
+| `js/sky.js`, `js/arcade.js` | The sky you can press, and the two games |
 | `js/reels.js` | The travel windows, and the reels that open from them |
 | `assets/reels/` | The pictures in those windows |
 | `js/reveal.js`, `js/pit.js` | Hover notes, and the ball pit's physics |
