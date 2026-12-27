@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://singhniku.github.io"><img src="docs/tour.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with windows onto her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night, all in soft white, oat, sage and blue"></a>
+<a href="https://singhniku.github.io/Portfolio/"><img src="docs/tour-2.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with windows onto her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night, all in soft white, oat, sage and blue"></a>
 
 # Nikita Singh's portfolio
 
 **One day, scrolled through. Hover over anything to find out what it is.**
 
-### [Open the live site →](https://singhniku.github.io)
+### [Open the live site →](https://singhniku.github.io/Portfolio/)
 
 ![three.js](https://img.shields.io/badge/three.js-0.187-7f9272?style=flat-square)
 ![GSAP](https://img.shields.io/badge/GSAP-3.15-b8606d?style=flat-square)
@@ -19,8 +19,8 @@
 
 | | |
 |:---:|:---:|
-| <img src="docs/life.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="410"><br>**Off the clock**<br>Point at something and she changes clothes and does it. Scroll through the travel windows and press one to watch the reel | <img src="docs/projects.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
-| <img src="docs/toolkit.webp" alt="A pit of basketballs, each named after a skill" width="410"><br>**Toolkit**<br>Every skill is a ball. The hoop works | <img src="docs/contact.webp" alt="Nikita waving next to an envelope" width="410"><br>**Say hi**<br>An envelope with the ways to write |
+| <img src="docs/life-2.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="410"><br>**Off the clock**<br>Point at something and she changes clothes and does it. Scroll through the travel windows and press one to watch the reel | <img src="docs/projects-2.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
+| <img src="docs/toolkit-2.webp" alt="A pit of basketballs, each named after a skill" width="410"><br>**Toolkit**<br>Every skill is a ball. The hoop works | <img src="docs/contact-2.webp" alt="Nikita waving next to an envelope" width="410"><br>**Say hi**<br>An envelope with the ways to write |
 
 There are also two small games, five bows hidden around the page, and a sky you can press: try the sun, the clouds and the butterflies.
 
@@ -29,8 +29,8 @@ There are also two small games, five bows hidden around the page, and a sky you 
 | Project | In a few words | Open |
 |---|---|---|
 | **dspy-rag** | Who grades the grader? | [Story](https://singhniku.github.io/dspy-rag/) · [Code](https://github.com/Singhniku/dspy-rag) |
-| **Agent Reliability Lab** | Does it work twice? | [Lab](https://singhniku.github.io/lab/) · [How it works](https://singhniku.github.io/lab/guide.html) *(sample data for now)* |
-| **Speech to sign** | From voice to hands | [Demo](https://singhniku.github.io/projects/speech-to-sign.html) |
+| **Agent Reliability Lab** | Does it work twice? | [Lab](https://singhniku.github.io/Portfolio/lab/) · [How it works](https://singhniku.github.io/Portfolio/lab/guide.html) *(sample data for now)* |
+| **Speech to sign** | From voice to hands | [Demo](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html) |
 | **scholar-bot** | Applies, but asks first | [Code](https://github.com/Singhniku/scholar-bot) |
 
 ## How it works
@@ -55,7 +55,7 @@ flowchart LR
 
 <table>
 <tr>
-<td width="230"><img src="docs/phone.webp" alt="The site on a phone" width="210"></td>
+<td width="230"><img src="docs/phone-2.webp" alt="The site on a phone" width="210"></td>
 <td>
 
 **Made for everyone, not just a mouse**
