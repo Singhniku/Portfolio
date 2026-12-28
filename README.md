@@ -64,8 +64,6 @@ flowchart LR
     class main,sky,her,model,face,pit,arcade,reveal file
 ```
 
-<img src="docs/phone-2.webp" alt="The site on a phone" width="210" align="right">
-
 **Made for everyone, not just a mouse**
 
 - Fits phones held upright or sideways, tablets and laptops, and stays clear of notches.
@@ -74,7 +72,7 @@ flowchart LR
 - No 3D support? A still picture of her steps in.
 - It stops drawing when the tab is hidden, and lowers its own sharpness on slower machines.
 
-<br clear="right">
+<p align="center"><img src="docs/phone-2.webp" alt="The site on a phone" width="230"></p>
 
 ## Run it
 
