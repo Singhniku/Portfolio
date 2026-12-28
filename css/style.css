@@ -29,7 +29,7 @@
   --glow: 255 255 255;               /* the halo that lifts words off the sky */
   --sheen: 255 255 255;
   --shell-a: #fff; --shell-b: #faf2e7; --shell-c: #efe2d2;      /* the games console */
-  --ledge: var(--ledge); --ledge-2: #5d4a3c;
+  --ledge: #e2cfbd; --ledge-2: #5d4a3c;
   --p0: #e9bbb0; --p1: #efdcb0; --p2: #b8c6a6; --p3: #eddcc3; --p4: #bcd4df;      /* the letters of her name */
 
   --line: 1.5px;
