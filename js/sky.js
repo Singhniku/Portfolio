@@ -53,8 +53,24 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
   const bits = [];
   const wind = { x: -999, y: -999, vx: 0, vy: 0 };
 
+  /* After dark the petals turn into fireflies. */
+  const glow = document.createElement('canvas');
+  glow.width = glow.height = 64;
+  {
+    const g = glow.getContext('2d');
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,248,214,1)'); r.addColorStop(0.16, 'rgba(255,232,160,.95)'); r.addColorStop(0.42, 'rgba(255,206,120,.26)'); r.addColorStop(1, 'rgba(255,196,110,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  }
+  let dark = document.documentElement.dataset.theme === 'dark';
+  addEventListener('themechange', (e) => {
+    if (dark === e.detail.dark) return;
+    dark = e.detail.dark;
+    for (const b of bits) if (b.ambient) Object.assign(b, petal(true), { x: b.x, y: b.y });
+  });
   function petal(anywhere) {
-    return { k: sprite('petal', pick(['#f6d9d0', '#fbe9e2', '#fbe8e1', '#ffffff'])), x: rand(-40, W + 60), y: anywhere ? rand(-20, H) : -24, vx: 0, vy: rand(20, 44), drift: rand(-16, 6), rot: rand(0, TAU), vr: rand(-1, 1), size: rand(10, 20), seed: rand(0, 9), ambient: true };
+    if (dark) return { k: glow, fly: true, x: rand(-10, W + 10), y: anywhere ? rand(H * 0.12, H) : H + 20, vx: 0, vy: 0, drift: 0, rot: 0, vr: 0, size: rand(12, 26), seed: rand(0, 9), ambient: true };
+    return { fly: false, k: sprite('petal', pick(['#f6d9d0', '#fbe9e2', '#fbe8e1', '#ffffff'])), x: rand(-40, W + 60), y: anywhere ? rand(-20, H) : -24, vx: 0, vy: rand(20, 44), drift: rand(-16, 6), rot: rand(0, TAU), vr: rand(-1, 1), size: rand(10, 20), seed: rand(0, 9), ambient: true };
   }
   function resize() {
     W = innerWidth; H = innerHeight;
@@ -101,8 +117,8 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
       if (b.ambient) {
         const d = Math.hypot(b.x - wind.x, b.y - wind.y);
         if (d < 130) { b.vx += wind.vx * 0.05 * (1 - d / 130); b.vy += wind.vy * 0.03 * (1 - d / 130); }
-        b.vx += (b.drift + Math.sin(now / 900 + b.seed) * 22 - b.vx) * dt * 1.4;
-        b.vy += (32 - b.vy) * dt * 0.8;
+        b.vx += (b.drift + Math.sin(now / (b.fly ? 1700 : 900) + b.seed) * 22 - b.vx) * dt * 1.4;
+        b.vy += ((b.fly ? Math.cos(now / 1300 + b.seed * 3) * 20 - 3 : 32) - b.vy) * dt * 0.8;
         b.y -= slid * 0.28;                    // the page moves past them a little
         if (b.y > H + 30) Object.assign(b, petal(false));
         if (b.y < -60) b.y = H + 20;
@@ -122,12 +138,13 @@ export function createSky({ gsap, still, getHer = () => null, onCatch = () => {}
         const t = Math.min(1, b.age / 0.7);
         s *= 1 - (1 - t) ** 3 * Math.cos(t * 7);          // opens with a little spring
         a = Math.min(1, (b.life - b.age) / 0.9);
-      } else if (!b.ambient) { a = Math.min(1, (b.life - b.age) / 0.45); s *= 0.7 + 0.3 * a; }
+      } else if (b.fly) a = 0.35 + 0.65 * Math.max(0, Math.sin(now / 760 + b.seed * 5));
+      else if (!b.ambient) { a = Math.min(1, (b.life - b.age) / 0.45); s *= 0.7 + 0.3 * a; }
       c.save();
       c.globalAlpha = Math.max(0, a);
       c.translate(b.x, b.y);
       c.rotate(b.rot);
-      if (b.ambient) c.scale(0.55 + 0.45 * Math.abs(Math.sin(now / 1300 + b.seed)), 1);     // turning over as it falls
+      if (b.ambient && !b.fly) c.scale(0.55 + 0.45 * Math.abs(Math.sin(now / 1300 + b.seed)), 1);     // turning over as it falls
       c.drawImage(b.k, -s / 2, -s / 2, s, s);
       c.restore();
     }

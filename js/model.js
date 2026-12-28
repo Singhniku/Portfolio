@@ -60,16 +60,20 @@ async function unpack(url) {
 
 /* Paint, not plaster: the portrait's colours exactly as drawn wherever she faces
    the light, and one soft step darker as a surface turns away. */
+/* The hour of the day, laid over all of her paint (js/character.js sets it). */
+export const TONE = { value: new THREE.Vector3(1, 1, 1) };
 function paint(map, colour = 0xffffff, shade = [0.86, 0.76, 0.76], side = THREE.FrontSide) {
   const m = new THREE.MeshBasicMaterial({ map, color: colour, side });
   m.onBeforeCompile = (s) => {
     s.uniforms.uShade = { value: new THREE.Vector3(...shade) };
+    s.uniforms.uTone = TONE;
     s.vertexShader = `varying vec3 vTurn;\n${s.vertexShader}`.replace('#include <project_vertex>', 'vTurn = transformedNormal;\n#include <project_vertex>');
-    s.fragmentShader = `varying vec3 vTurn;\nuniform vec3 uShade;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
+    s.fragmentShader = `varying vec3 vTurn;\nuniform vec3 uShade;\nuniform vec3 uTone;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
       float turn = dot(normalize(vTurn), normalize(vec3(0.34, 0.42, 0.84)));
       // a broad soft shadow, a smaller deeper one inside it, and light along the edge
       diffuseColor.rgb *= mix(uShade, vec3(1.0), smoothstep(-0.25, 0.42, turn)) * mix(vec3(0.95, 0.93, 0.93), vec3(1.0), smoothstep(-0.55, -0.2, turn));
       float rim = pow(1.0 - clamp(normalize(vTurn).z, 0.0, 1.0), 3.0) * smoothstep(-0.1, 0.6, normalize(vTurn).x * 0.5 + normalize(vTurn).y * 0.6 + 0.2);
+      diffuseColor.rgb *= uTone;
       diffuseColor.rgb += (1.0 - diffuseColor.rgb) * rim * 0.32;`);
   };
   return m;

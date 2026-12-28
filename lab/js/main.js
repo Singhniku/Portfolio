@@ -280,7 +280,8 @@ function drawLabels() {
     if (!node) return;
     const v = item.pos.clone().project(active.camera);
     // Keep a label inside the frame rather than letting it slide off the edge.
-    const left = Math.min(Math.max((v.x * 0.5 + 0.5) * rect.width, 12), rect.width - 12);
+    const half = Math.min(node.offsetWidth, rect.width - 16) / 2 + 8;
+    const left = Math.min(Math.max((v.x * 0.5 + 0.5) * rect.width, half), rect.width - half);
     const top = Math.min(Math.max((-v.y * 0.5 + 0.5) * rect.height, 10), rect.height - 10);
     node.style.left = `${left}px`;
     node.style.top = `${top}px`;

@@ -78,6 +78,7 @@ const LINES = {
 };
 
 let her = null;
+addEventListener('themechange', (e) => her?.mood(e.detail.dark, e.detail.cloud));
 let here = 'top';
 let act = 'travel';
 
@@ -111,6 +112,8 @@ function spotFor(room) {
 
 /* The button that sits over her, and her speech bubble, go where she goes. */
 const herBtn = $('her');
+const header = document.querySelector('header.top');
+const badge = document.querySelector('.lanyard');
 function followHer(b) {
   if (!b) {
     // no 3D here: keep the bubble where she would have been
@@ -121,12 +124,13 @@ function followHer(b) {
   herBtn.style.width = `${(b.half * 2).toFixed(0)}px`;
   herBtn.style.height = `${Math.max(40, b.foot - b.top).toFixed(0)}px`;
   if (!saying) return;
+  const left = here === 'top' && !wideQuery.matches ? badge.offsetLeft + badge.offsetWidth + 10 : 12;      // clear of the badge on a phone
+  const right = sideQuery.matches ? innerWidth - header.getBoundingClientRect().left + 12 : 12;      // and of the buttons, when they share her height
+  say.style.maxWidth = wideQuery.matches ? '' : `${Math.max(120, innerWidth - left - right)}px`;
   const w = say.offsetWidth;
   const h = say.offsetHeight;
-  const left = here === 'top' && !wideQuery.matches && innerWidth < 600 ? 166 : 12;      // clear of the badge on a phone
-  const right = sideQuery.matches ? 262 : 12;      // and of the buttons, when they share her height
   const x = clamp(b.x - w / 2, Math.min(left, innerWidth - w - right), innerWidth - w - right);
-  const y = Math.max(wideQuery.matches || sideQuery.matches ? 14 : 66, b.top - h - 20);
+  const y = Math.max(sideQuery.matches ? 14 : 66, b.top - h - 20);
   say.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   say.style.setProperty('--tail', `${clamp(b.x - (x + w / 2), -w / 2 + 26, w / 2 - 26).toFixed(0)}px`);
 }
@@ -174,7 +178,7 @@ let pit = null;
 let arcade = null;
 
 function rollDock(i) {
-  const x = i * 50;
+  const x = dockLinks[i].offsetLeft - dockLinks[0].offsetLeft;
   if (still) { ball.style.transform = `translateX(${x}px)`; return; }
   gsap.to(ball, { x, rotate: x * 4.8, duration: 0.6, ease: 'power2.inOut', overwrite: true });
   gsap.fromTo(ball, { y: 0 }, { y: -16, duration: 0.3, yoyo: true, repeat: 1, ease: 'power1.out' });
@@ -210,7 +214,15 @@ function onScroll() {
 }
 const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
 window.addEventListener('scroll', tick, { passive: true });
-window.addEventListener('resize', () => { tick(); hangSun(); goTo(here, { jump: true }); });
+/* A phone's address bar sliding away is a resize too, but nothing should jump for it. */
+let sized = [innerWidth, innerHeight];
+window.addEventListener('resize', () => {
+  const [w, h] = sized;
+  sized = [innerWidth, innerHeight];
+  tick(); hangSun();
+  const bar = innerWidth === w && Math.abs(innerHeight - h) < 130 && matchMedia('(pointer: coarse)').matches;
+  if (bar) sized = [w, h]; else goTo(here, { jump: true });
+});
 wideQuery.addEventListener('change', () => goTo(here, { jump: true }));
 
 /* ============================================================ */
@@ -254,7 +266,6 @@ for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) {
 /* Hello: the name, blown up like balloons                       */
 /* ============================================================ */
 
-const PUFFS = ['#e9bbb0', '#efdcb0', '#b8c6a6', '#eddcc3', '#bcd4df'];
 {
   const art = $('name-art');
   let n = 0;
@@ -265,7 +276,7 @@ const PUFFS = ['#e9bbb0', '#efdcb0', '#b8c6a6', '#eddcc3', '#bcd4df'];
       const i = document.createElement('i');
       i.append(Object.assign(document.createElement('b'), { textContent: ch }));
       i.dataset.n = n;
-      i.style.color = PUFFS[n % PUFFS.length];
+      i.style.color = `var(--p${n % 5})`;                 // the theme's five (css/style.css)
       n += 1;
       w.append(i);
     }
@@ -502,6 +513,7 @@ createCharacter($('world'), {
   if (!her) throw new Error('no WebGL');
   her.isActive = true;
   her.onFrame(followHer);
+  her.mood(window.nikitaTheme.isDark(), window.nikitaTheme.cloud());
   her.prize($('found').classList.contains('is-done'));
   goTo(here, { jump: true });
   if (here === 'top') speak('Hi! Try touching everything.', 4200);

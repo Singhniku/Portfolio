@@ -17,21 +17,32 @@
 
 ## The rooms
 
-| | |
-|:---:|:---:|
-| <img src="docs/life-2.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="410"><br>**Off the clock**<br>Point at something and she changes clothes and does it. Scroll through the travel windows and press one to watch the reel | <img src="docs/projects-2.webp" alt="Four animated project pictures around Nikita" width="410"><br>**Things I've built**<br>Little machines that act out each project |
-| <img src="docs/toolkit-2.webp" alt="A pit of basketballs, each named after a skill" width="410"><br>**Toolkit**<br>Every skill is a ball. The hoop works | <img src="docs/contact-2.webp" alt="Nikita waving next to an envelope" width="410"><br>**Say hi**<br>An envelope with the ways to write |
+<p align="center">
+<img src="docs/life-2.webp" alt="Nikita out hiking, next to three windows with pictures from her travels" width="49%">
+<img src="docs/projects-2.webp" alt="Four animated project pictures around Nikita" width="49%">
+<img src="docs/toolkit-2.webp" alt="A pit of basketballs, each named after a skill" width="49%">
+<img src="docs/contact-2.webp" alt="Nikita waving next to an envelope" width="49%">
+</p>
+
+- **Off the clock:** point at something and she changes clothes and does it. Scroll through the travel windows and press one to watch the reel.
+- **Things I've built:** little machines that act out each project.
+- **Toolkit:** every skill is a ball. The hoop works.
+- **Say hi:** an envelope with the ways to write.
 
 There are also two small games, five bows hidden around the page, and a sky you can press: try the sun, the clouds and the butterflies.
 
+## Light, dark or your own
+
+<p align="center"><img src="docs/themes-1.webp" alt="The same page by day, by moonlight, and in a custom theme with another colour and lettering" width="840"></p>
+
+It follows your device until you choose. **Dark** is the same trip at night, with a moon and fireflies. **Custom** lets you pick day or night, any colour, one of four letterings (balloon, storybook, handmade, easy to read) and the text size. Whatever colour you pick, the words stay readable.
+
 ## The projects
 
-| Project | In a few words | Open |
-|---|---|---|
-| **dspy-rag** | Who grades the grader? | [Story](https://singhniku.github.io/dspy-rag/) · [Code](https://github.com/Singhniku/dspy-rag) |
-| **Agent Reliability Lab** | Does it work twice? | [Lab](https://singhniku.github.io/Portfolio/lab/) · [How it works](https://singhniku.github.io/Portfolio/lab/guide.html) *(sample data for now)* |
-| **Speech to sign** | From voice to hands | [Demo](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html) |
-| **scholar-bot** | Applies, but asks first | [Code](https://github.com/Singhniku/scholar-bot) |
+- **dspy-rag**: who grades the grader? [Story](https://singhniku.github.io/dspy-rag/) · [Code](https://github.com/Singhniku/dspy-rag)
+- **Agent Reliability Lab**: does it work twice? [Lab](https://singhniku.github.io/Portfolio/lab/) · [How it works](https://singhniku.github.io/Portfolio/lab/guide.html) *(sample data for now)*
+- **Speech to sign**: from voice to hands. [Demo](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
+- **scholar-bot**: applies, but asks first. [Code](https://github.com/Singhniku/scholar-bot)
 
 ## How it works
 
@@ -53,21 +64,17 @@ flowchart LR
     class main,sky,her,model,face,pit,arcade,reveal file
 ```
 
-<table>
-<tr>
-<td width="230"><img src="docs/phone-2.webp" alt="The site on a phone" width="210"></td>
-<td>
+<img src="docs/phone-2.webp" alt="The site on a phone" width="210" align="right">
 
 **Made for everyone, not just a mouse**
 
+- Fits phones held upright or sideways, tablets and laptops, and stays clear of notches.
 - Every note also opens by tap and by keyboard, and Escape closes it.
 - With reduced motion switched on, everything holds still.
 - No 3D support? A still picture of her steps in.
 - It stops drawing when the tab is hidden, and lowers its own sharpness on slower machines.
 
-</td>
-</tr>
-</table>
+<br clear="right">
 
 ## Run it
 

@@ -1,0 +1,120 @@
+/* What every page shares: the lettering, and the button and panel that change it.
+   Colours belong to each page's own stylesheet; js/theme.js puts data-theme on <html>. */
+
+/* A stand-in cut to the same width as the real letters, so nothing jumps when they arrive. */
+@font-face { font-family: "Figtree stand-in"; src: local("Helvetica Neue"), local("Arial"), local("Roboto"); size-adjust: 98%; ascent-override: 97%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: "Fredoka stand-in"; src: local("Arial Rounded MT Bold"), local("Helvetica Neue"), local("Arial"), local("Roboto"); size-adjust: 96%; ascent-override: 101%; descent-override: 25%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light;
+  /* four voices. --name is her name, --script the headings, --display the labels, --body the reading */
+  --name: "DynaPuff", "Fredoka", "Fredoka stand-in", sans-serif; --name-w: 700; --name-k: 0.93; --name-gap: 0;
+  --script: "Borel", "Snell Roundhand", cursive; --script-w: 400; --script-k: 1; --script-lh: 1.5; --script-pad: 0.34em; --script-gap: 0;
+  --display: "Fredoka", "Fredoka stand-in", system-ui, sans-serif;
+  --body: "Figtree", "Figtree stand-in", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lead: 1.5;                       /* line height for reading */
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-font="story"] {
+  --name: "Caprasimo", "Young Serif", Georgia, serif; --name-w: 400; --name-k: 0.87;
+  --script: "Caprasimo", Georgia, serif; --script-k: 0.84; --script-lh: 1.25; --script-pad: 0.3em; --script-gap: -0.005em;
+  --display: "Caprasimo", Georgia, serif; --body: "Literata", Georgia, serif; --lead: 1.56;
+}
+:root[data-font="hand"] {
+  --name: "Shantell Sans", "Fredoka", sans-serif; --name-w: 800; --name-k: 0.85;
+  --script: "Shantell Sans", sans-serif; --script-w: 700; --script-k: 0.88; --script-lh: 1.25; --script-pad: 0.3em;
+  --display: "Shantell Sans", sans-serif; --body: "Shantell Sans", sans-serif;
+}
+:root[data-font="clear"] {
+  --name: "Lexend", "Fredoka", sans-serif; --name-w: 700; --name-k: 0.9; --name-gap: -0.02em;
+  --script: "Lexend", sans-serif; --script-w: 600; --script-k: 0.82; --script-lh: 1.25; --script-pad: 0.3em; --script-gap: -0.02em;
+  --display: "Lexend", sans-serif; --body: "Atkinson Hyperlegible Next", "Figtree", sans-serif; --lead: 1.58;
+}
+
+/* touch: no grey flash, no waiting to see if a second tap is coming */
+a, button, input, label, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* going from one page to another fades instead of blinking */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 0.28s; }
+.is-turning::view-transition-old(root), .is-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------------- the button ---------------- */
+
+.th__btn {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer; flex: none;
+  border: 1.5px solid var(--edge, var(--rule, #eaddcc)); border-radius: 50%; background: var(--card, #fff); color: var(--ink);
+  box-shadow: var(--pop-sm, 0 6px 16px rgb(0 0 0 / 0.08)); transition: translate 0.14s ease, rotate 0.25s ease, background 0.14s ease;
+}
+.th__btn:hover { translate: 0 -3px; rotate: 18deg; background: var(--candy, var(--card)); }
+.th__btn:active { translate: 0 1px; }
+.th__btn svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.th__btn--loose { position: absolute; z-index: 40; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
+.top__links .th__btn { width: 2.3rem; height: 2.3rem; align-self: center; }
+
+/* ---------------- the panel ---------------- */
+
+.th {
+  position: fixed; z-index: 60; top: var(--top, 70px); right: var(--right, 14px); width: min(21.5rem, calc(100vw - 20px)); max-height: calc(100dvh - var(--top, 70px) - 14px); overflow: auto; overscroll-behavior: contain;
+  padding: 0.9rem; font-family: var(--body); font-size: 0.95rem; line-height: 1.3; color: var(--ink); text-align: left;
+  background: var(--card, #fff); border: 1.5px solid var(--edge, var(--rule, #eaddcc)); border-radius: 26px; box-shadow: 0 26px 60px -18px rgb(var(--shade, 126 96 68) / 0.5), 0 2px 8px rgb(var(--shade, 126 96 68) / 0.12);
+  transform-origin: calc(100% - 24px) 0; animation: th-in 0.26s cubic-bezier(.2, 1.25, .4, 1);
+}
+.th[hidden], .th__own[hidden] { display: none; }
+@keyframes th-in { from { opacity: 0; scale: 0.9; } }
+.th fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.th legend { float: left; width: 100%; padding: 0; margin: 0 0 0.45rem; font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+.th legend + * { clear: both; }
+.th .th__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.th input[type="radio"] { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.th__o { position: relative; cursor: pointer; }
+.th b { font-family: var(--display); font-weight: 600; }
+
+.th__modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.th__o--mode { display: grid; justify-items: center; gap: 0.35rem; padding-bottom: 0.1rem; }
+.th__pic { position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; border-radius: 18px; overflow: hidden; background: center 62% / 260% auto; box-shadow: 0 0 0 1.5px var(--edge, #eaddcc); transition: box-shadow 0.16s ease, translate 0.2s cubic-bezier(.2, 1.4, .4, 1); }
+.th__pic::before { content: ""; position: absolute; left: 14%; top: 16%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgb(255 255 255 / 0.9); }
+.th__pic--light { background-image: url(../assets/sky/day.webp); }
+.th__pic--dark { background-image: url(../assets/sky/night-dark.webp); }
+.th__pic--dark::before { background: transparent; box-shadow: inset -5px -2px 0 0 #f5ecd9; rotate: -18deg; }
+.th__pic--custom { background: conic-gradient(from 210deg at 50% 60%, #f2b8ae, #f3dca6, #b8d0a4, #a9d3e6, #c3b4ec, #eeb0d0, #f2b8ae); }
+.th__pic--custom::before { left: 50%; top: 50%; width: 38%; translate: -50% -50%; box-shadow: none; opacity: 0.92; }
+.th__o--mode:hover .th__pic { translate: 0 -2px; }
+.th :checked + .th__pic { box-shadow: 0 0 0 3px var(--card, #fff), 0 0 0 5.5px var(--rose, var(--human, #a9625c)); }
+.th__o:has(:focus-visible) { outline: 3px solid var(--rose, var(--human, #a9625c)); outline-offset: 4px; border-radius: 14px; }
+
+.th__own { display: grid; gap: 0.95rem; margin-top: 1rem; animation: th-own 0.3s ease; }
+@keyframes th-own { from { opacity: 0; translate: 0 -8px; } }
+.th__row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+.th__pills { gap: 0; padding: 4px; border-radius: 99px; background: var(--mist, var(--paper, #f7f1e8)); }
+.th__pills .th__o { flex: 1; display: grid; place-items: center; min-height: 2.4rem; border-radius: 99px; }
+.th__pills b { position: relative; z-index: 1; pointer-events: none; }
+.th__pills .th__o:has(:checked) { background: var(--rose, var(--human, #a9625c)); color: var(--on-rose, #fff); }
+.th__dot { display: block; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.75), transparent 42%) var(--c); box-shadow: 0 0 0 1.5px var(--edge, #eaddcc); transition: scale 0.18s cubic-bezier(.2, 1.6, .4, 1); }
+.th__o:hover .th__dot { scale: 1.1; }
+.th :checked + .th__dot, .th__any.is-on .th__dot { box-shadow: 0 0 0 3px var(--card, #fff), 0 0 0 5.5px var(--ink); }
+.th__any .th__dot { background: conic-gradient(#f2a49a, #f3d38a, #a9cf95, #93c8e6, #b9a5ef, #ee9cc8, #f2a49a); }
+.th__any.is-on .th__dot { background: radial-gradient(circle, var(--c) 52%, transparent 54%), conic-gradient(#f2a49a, #f3d38a, #a9cf95, #93c8e6, #b9a5ef, #ee9cc8, #f2a49a); }
+.th__any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; border: 0; cursor: pointer; }
+.th__fonts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.th__o--font { display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.25rem 0.7rem; border-radius: 16px; background: var(--mist, var(--paper, #f7f1e8)); }
+.th__o--font:has(:checked) { background: var(--rose, var(--human, #a9625c)); color: var(--on-rose, #fff); }
+.th__o--font b { font-size: 0.88rem; line-height: 1.15; }
+.th__aa { font-style: normal; font-size: 1.55rem; line-height: 1; }
+.th__aa--balloon { font-family: "Fredoka", sans-serif; font-weight: 700; } .th__aa--story { font-family: "Caprasimo", Georgia, serif; } .th__aa--hand { font-family: "Shantell Sans", sans-serif; font-weight: 700; } .th__aa--clear { font-family: "Lexend", sans-serif; font-weight: 600; }
+
+/* a phone held upright: a sheet, where a thumb is */
+@media (max-width: 560px) and (min-height: 480px) {
+  .th { top: auto; right: 8px; left: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; max-height: 78dvh; padding: 1rem; border-radius: 30px; transform-origin: 50% 100%; }
+  @keyframes th-in { from { opacity: 0; translate: 0 40px; } }
+}
+/* on its side: everything beside everything */
+@media (max-height: 479px) and (min-width: 560px) {
+  .th { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); max-height: calc(100dvh - 16px); }
+  .th:has(.th__own:not([hidden])) { width: min(38rem, calc(100vw - 20px)); }
+  .th__own { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-auto-flow: dense; gap: 0.6rem 1.1rem; margin-top: 0.7rem; }
+  .th__own > :nth-child(2), .th__own > :nth-child(3) { grid-column: 2; } .th__own > :nth-child(1), .th__own > :nth-child(4) { grid-column: 1; }
+  .th__pic { aspect-ratio: auto; height: 3.4rem; } .th__pic::before { width: 16%; } .th__pic--custom::before { width: 20%; }
+  .th__dot { width: 1.95rem; height: 1.95rem; } .th__row { gap: 0.4rem; } .th__pills { gap: 0; } .th__o--font { min-height: 2.6rem; padding: 0.2rem 0.55rem; gap: 0.45rem; } .th__o--font b { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .th, .th__own { animation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

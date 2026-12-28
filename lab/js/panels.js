@@ -12,6 +12,12 @@ const el = (name, attrs = {}) => {
   return n;
 };
 
+/* A phone gets its own proportions, not a shrunken copy, so the numbers stay readable.
+   Turning the phone draws the charts again. */
+const narrow = window.matchMedia('(max-width: 640px)');
+const again = new Map();
+narrow.addEventListener('change', () => { for (const draw of again.values()) draw(); });
+
 /** Stable colour per agent: the first is teal, the second indigo, then muted. */
 function agentColours(agents) {
   const vars = ['--flow', '--hand', '--muted', '--null'];
@@ -25,6 +31,7 @@ function agentColours(agents) {
 /* ------------------------------------------------------------------ */
 
 export function drawReliability(host, db) {
+  again.set('reliability', () => drawReliability(host, db));
   host.textContent = '';
   const byAgent = db.metrics.by_agent || [];
   if (!byAgent.length) {
@@ -33,7 +40,7 @@ export function drawReliability(host, db) {
   }
   const colours = agentColours(byAgent.map((a) => a.agent_id));
 
-  const W = 720, H = 300, m = { t: 16, r: 120, b: 44, l: 52 };
+  const [W, H, m] = narrow.matches ? [350, 300, { t: 14, r: 66, b: 46, l: 44 }] : [720, 300, { t: 16, r: 120, b: 44, l: 52 }];
   const ks = [...new Set(byAgent.flatMap((a) => (a.pass_hat || []).map((p) => p.k)))].sort((x, y) => x - y);
   if (!ks.length) { host.append(note('No pass^k points in this export.')); return; }
 
@@ -117,6 +124,7 @@ export function drawReliability(host, db) {
 /* ------------------------------------------------------------------ */
 
 export function drawComparisons(host, db) {
+  again.set('comparisons', () => drawComparisons(host, db));
   host.textContent = '';
   const rows = db.metrics.comparisons || [];
   if (!rows.length) { host.append(note('No comparisons in this export.')); return; }
@@ -139,7 +147,7 @@ export function drawComparisons(host, db) {
         ? `separated: ${fmtDelta(r.delta)} [${fmtNum(r.ci_low)}, ${fmtNum(r.ci_high)}]`
         : `not separated: the interval [${fmtNum(r.ci_low)}, ${fmtNum(r.ci_high)}] contains zero`}</span>`;
 
-    const W = 520, H = 44, mid = W / 2;
+    const W = narrow.matches ? 320 : 520, H = narrow.matches ? 50 : 44, mid = W / 2;
     const sx = (v) => mid + (v / span) * (W / 2 - 16);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
       'aria-label': `${r.metric}: delta ${fmtNum(r.delta)}, interval ${fmtNum(r.ci_low)} to ${fmtNum(r.ci_high)}, ${sig ? 'separated' : 'not separated'}` });
@@ -221,7 +229,8 @@ export function gateView(chartHost, readHost, db) {
     const pts = points(agent);
     if (!pts.length) { chartHost.append(note('No gate curve for this agent yet.')); return null; }
 
-    const W = 720, H = 330, m = { t: 18, r: 24, b: 50, l: 58 };
+    again.set('gate', () => draw(agent, threshold));
+    const [W, H, m] = narrow.matches ? [350, 320, { t: 16, r: 18, b: 50, l: 60 }] : [720, 330, { t: 18, r: 24, b: 50, l: 58 }];
     const maxH = Math.max(1, ...pts.map((p) => p.handoffs_per_task || 0)) * 1.08;
     const x = (v) => m.l + (v / maxH) * (W - m.l - m.r);
     const y = (v) => m.t + (1 - Math.max(0, Math.min(1, v))) * (H - m.t - m.b);

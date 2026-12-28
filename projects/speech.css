@@ -1,20 +1,20 @@
 /* Speech to sign: one table, seven machines. Tokens and stickers come from ../css/style.css. */
 .lab { position: relative; z-index: 3; min-height: 100svh; display: grid; grid-template-rows: auto auto auto 1fr auto auto; justify-items: center; gap: 1.6svh; padding: clamp(14px, 3svh, 30px) var(--gutter) 2.4svh; }
 .back { position: absolute; left: var(--gutter); top: clamp(14px, 3svh, 30px); }
-.lab__title { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -0.02em; -webkit-text-stroke: 10px #fff; paint-order: stroke fill; }
+.lab__title { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -0.02em; -webkit-text-stroke: 10px var(--card); paint-order: stroke fill; }
 
 .says { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
 .says__b {
   padding: 0.5rem 1.1rem 0.55rem; cursor: pointer; font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.25;
-  background: #fff; border: var(--line) solid var(--ink); border-radius: 20px 20px 20px 4px; box-shadow: var(--pop-sm); transition: translate 0.14s ease, background 0.14s ease;
+  background: var(--card); border: var(--line) solid var(--ink); border-radius: 20px 20px 20px 4px; box-shadow: var(--pop-sm); transition: translate 0.14s ease, background 0.14s ease;
 }
 .says__b:hover { translate: -2px -3px; }
-.says__b[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.says__b[aria-pressed="true"] { background: var(--ink); color: var(--card); }
 
 .table { position: relative; width: min(100%, 1080px); display: grid; place-items: center; }
 .wave { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: clamp(3px, 0.6vw, 7px); height: 22svh; width: 100%; }
 .wave i { width: clamp(5px, 0.8vw, 11px); height: 100%; border-radius: 9px; background: var(--violet); border: 2px solid var(--ink); }
-.wave i.is-hush { background: #fff; }
+.wave i.is-hush { background: var(--card); }
 .tiles { grid-area: 1 / 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(7px, 1.1vw, 14px); padding: 0 6px; }
 .tile {
   display: flex; align-items: center; gap: 0.35em; padding: 0.32em 0.65em 0.38em; font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 2.7vw, 2.1rem); line-height: 1.1;
@@ -26,7 +26,7 @@
 .tile.is-letter { background: #e0d1ff; min-width: 1.75em; justify-content: center; padding: 0.5em 0.4em; }
 .tile.is-playing { background: var(--punch); color: #fff; }
 .tile svg { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
-.now { min-height: 1.5em; font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 2vw, 1.4rem); text-align: center; -webkit-text-stroke: 5px rgba(255, 255, 255, 0.8); paint-order: stroke fill; }
+.now { min-height: 1.5em; font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 2vw, 1.4rem); text-align: center; -webkit-text-stroke: 5px rgb(var(--glow) / 0.85); paint-order: stroke fill; }
 
 .line { list-style: none; margin: 0; padding: 0; position: relative; width: min(100%, 1000px); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .line::before { content: ""; position: absolute; left: 7%; right: 7%; top: clamp(20px, 3.6vw, 36px); height: 9px; border: var(--line) solid var(--ink); background: #fff; border-radius: 9px; }
@@ -45,3 +45,9 @@
   .line { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -8px; width: calc(100% + 16px); }
   .small { font-size: 0.9rem; }
 }
+
+/* stickers are paper: the same by day and by night */
+[data-theme="dark"] :is(.tile, .line svg, .line::before, .wave) { --ink: #5b4839; }
+[data-theme="dark"] .tile { color: #5b4839; }
+[data-theme="dark"] .says__b { border-color: var(--edge); }
+.sky__cloud path { fill: var(--puff-a, #fff); }

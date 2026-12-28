@@ -72,11 +72,12 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
   function paint() {
     c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#fbeadd'); g.addColorStop(1, '#f7fafa');
+    const dark = document.documentElement.dataset.theme === 'dark';
+    g.addColorStop(0, dark ? '#34315f' : '#fbeadd'); g.addColorStop(1, dark ? '#6a5682' : '#f7fafa');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.fillStyle = 'rgba(255,255,255,.8)';
+    c.fillStyle = dark ? 'rgba(178,172,216,.5)' : 'rgba(255,255,255,.8)';
     for (const [a, b, r] of [[40, 66, 16], [58, 60, 21], [78, 67, 15], [236, 44, 14], [252, 38, 19], [271, 45, 13], [150, 104, 11], [163, 100, 15], [178, 105, 11]]) { c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); }
-    c.fillStyle = '#dfeaf0'; for (let i = 0; i < 9; i += 1) { c.beginPath(); c.arc(i * 40, H + 8, 27, 0, 7); c.fill(); }
+    c.fillStyle = dark ? '#4c4878' : '#dfeaf0'; for (let i = 0; i < 9; i += 1) { c.beginPath(); c.arc(i * 40, H + 8, 27, 0, 7); c.fill(); }
     for (const t of things) { c.save(); c.translate(t.x, t.y); c.rotate(Math.sin(t.y / 26 + t.seed) * 0.22); SHOW[t.kind](t.s); c.restore(); }
     // her, and the basket she holds up
     if (me.complete && me.naturalWidth) c.drawImage(me, x - 23, H - 52, 46, 46);
@@ -84,7 +85,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
     c.beginPath(); c.moveTo(x - 27, H - 66); c.lineTo(x + 27, H - 66); c.lineTo(x + 20, H - 46); c.lineTo(x - 20, H - 46); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); for (const d of [-14, 0, 14]) { c.moveTo(x + d, H - 64); c.lineTo(x + d * 0.8, H - 48); } c.moveTo(x - 24, H - 56); c.lineTo(x + 24, H - 56); c.lineWidth = 1; c.stroke();
     c.textAlign = 'center'; c.font = '600 14px Fredoka, sans-serif';
-    for (const p of pops) { c.globalAlpha = Math.max(0, 1 - p.t); c.fillStyle = p.bad ? '#5d4a3c' : '#c7685f'; c.fillText(p.w, p.x, p.y - p.t * 26); c.globalAlpha = 1; }
+    for (const p of pops) { c.globalAlpha = Math.max(0, 1 - p.t); c.fillStyle = p.bad ? (dark ? '#cdbcc0' : '#5d4a3c') : (dark ? '#f7c3b4' : '#c7685f'); c.fillText(p.w, p.x, p.y - p.t * 26); c.globalAlpha = 1; }
   }
   function drop() {
     const r = Math.random();

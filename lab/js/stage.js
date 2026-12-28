@@ -25,10 +25,8 @@ const INK_FAINT = '#8a86a3';
 const CARD = '#ffffff';
 const EDGE = { out: '#cfc8bb', good: '#0f9d78', bad: '#e2543f', hand: '#7b4fe0' };
 
-function cssColor(name, fallback) {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  try { return new THREE.Color(raw || fallback); } catch { return new THREE.Color(fallback); }
-}
+/* The stage is lit by day in every theme, so it keeps the daylight inks. */
+const cssColor = (name, daylight) => new THREE.Color(daylight);
 
 export function palette() {
   return {
@@ -37,7 +35,7 @@ export function palette() {
     hand: cssColor('--human', '#7b4fe0'),
     muted: cssColor('--ink-soft', '#55526e'),
     rule: cssColor('--rule-strong', '#cfc8bb'),
-    paper: cssColor('--paper', '#faf7f2'),
+    paper: new THREE.Color('#faf7f2'),
   };
 }
 

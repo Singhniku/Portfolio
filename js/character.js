@@ -14,7 +14,7 @@
      - a negative x rotation at the elbow bends it the way elbows bend. */
 
 import * as THREE from 'three';
-import { loadNikita, LINE } from './model.js';
+import { loadNikita, LINE, TONE } from './model.js';
 
 const INK = 0x9b8069;          // a brown pencil line, never black
 
@@ -68,7 +68,8 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xf4ece2, 1.6));
+  const air = new THREE.HemisphereLight(0xffffff, 0xf4ece2, 1.6);
+  scene.add(air);
   const key = new THREE.DirectionalLight(0xffffff, 1.55);
   key.position.set(3.4, 8, 5.6);
   key.castShadow = true;
@@ -84,6 +85,18 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   const rimB = new THREE.PointLight(0xf2f6f8, 2, 16, 2);
   rimB.position.set(3.6, 3.2, -1.2);
   scene.add(rimB);
+
+  /* Day or night. By moonlight the air goes blue and low, and the lamp by her side warms up. */
+  function mood(dark, puffs = '#ffffff') {
+    air.color.set(dark ? 0xaab2ee : 0xffffff); air.groundColor.set(dark ? 0x5a5488 : 0xf4ece2); air.intensity = dark ? 1.05 : 1.6;
+    key.color.set(dark ? 0xdfe3ff : 0xffffff); key.intensity = dark ? 0.95 : 1.55;
+    rimA.color.set(dark ? 0xffc58a : 0xfff2e2); rimA.intensity = dark ? 9 : 3.5;
+    rimB.color.set(dark ? 0xaec4ff : 0xf2f6f8); rimB.intensity = dark ? 5 : 2;
+    outlineMat.color.set(dark ? 0x57507c : INK);
+    fluff.color.set(puffs);
+    TONE.value.set(...(dark ? [0.9, 0.88, 0.95] : [1, 1, 1]));
+    if (reduced) settle();
+  }
 
   // Her cloud, and everything standing on it, so the lot can lean as it flies.
   const deck = new THREE.Group();
@@ -783,8 +796,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   let nextBlink = 2.5;
 
   function resize() {
-    W = host.clientWidth || window.innerWidth;
-    H = host.clientHeight || window.innerHeight;
+    const w = host.clientWidth || window.innerWidth;
+    const h = host.clientHeight || window.innerHeight;
+    if (w === W && h === H) return;           // the address bar came or went; her window did not change
+    W = w; H = h;
     renderer.setSize(W, H, false);
     camera.aspect = W / Math.max(H, 1);
     snap();
@@ -935,6 +950,7 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
   start();
 
   return {
+    mood,
     play: show,
     react,
     current: () => sceneName,
