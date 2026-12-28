@@ -316,7 +316,7 @@ border: 1.5px solid #dc9584; background:
 .views__strip { display: flex; gap: var(--gap); margin: -14px -14px -12px; padding: 14px; scroll-padding: 0 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; pointer-events: auto; }
 .views__strip::-webkit-scrollbar { display: none; }
 .spots .views li { display: block; flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
-.view { display: grid; justify-items: center; text-decoration: none; }
+.view { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; justify-items: center; text-decoration: none; }      /* every window the same size, whatever its caption */
 .view__pane {
   --arch: 46% 46% 20px 20px / 28% 28% 20px 20px;
   position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; max-height: calc(100svh - 400px); overflow: hidden; border-radius: var(--arch);
@@ -655,7 +655,7 @@ li:nth-child(even) .view__pane img { animation-direction: alternate-reverse; }
   .work { grid-area: auto; width: 100%; margin: 0; }
   .work__cap { margin-top: 0.4rem; } .work__cap h3 { font-size: 1.02rem; } .work__cap p { font-size: 0.86rem; }
 
-  .court__head { top: 0; display: flex; align-items: center; gap: 1.1rem; left: var(--gutter); }
+  .court__head { top: 4px; display: flex; align-items: center; gap: 1.1rem; left: var(--gutter); }
   .court__head h2 { line-height: 1.3; }
   .legend { translate: 0 0.25rem; }
   .hoop { top: 62px; width: 96px; }

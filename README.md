@@ -91,6 +91,7 @@ Then open <http://localhost:4173>. Add `?still` to the address to see the reduce
 |---|---|
 | `index.html` | All the words. Edit text here |
 | `css/style.css` | Colours at the top, then one block per room |
+| `js/theme.js`, `css/theme.css` | Light, dark and custom, shared by every page, and the four letterings |
 | `js/main.js` | Rooms, sky and dock. `ROOMS` is the table to edit |
 | `js/character.js` | Her outfits, scenes, moves and props |
 | `js/model.js`, `assets/her/` | Her 3D model, made in Blender, and its painted cloth |
@@ -109,8 +110,9 @@ Then open <http://localhost:4173>. Add `?still` to the address to see the reduce
 <summary><b>Licences</b></summary>
 
 three.js and Lenis are MIT (`vendor/LICENSE-*.txt`). GSAP uses its
-[standard "no charge" licence](https://gsap.com/standard-license). Fredoka and Figtree come from Google
-Fonts under the SIL Open Font Licence. The robot in `lab/` is RobotExpressive by Tomás Laulhé, modified
+[standard "no charge" licence](https://gsap.com/standard-license). The lettering comes from Google
+Fonts under the SIL Open Font Licence: DynaPuff, Borel, Fredoka and Figtree, plus Caprasimo, Literata, Shantell Sans,
+Lexend and Atkinson Hyperlegible Next for the custom themes. The robot in `lab/` is RobotExpressive by Tomás Laulhé, modified
 by Don McCurdy (CC0).
 
 </details>
