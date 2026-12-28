@@ -4,7 +4,8 @@
    wrong colours. It does three things: puts the visitor's choice on <html>,
    works out a readable palette from any colour they pick, and builds the button
    and its panel. The choice is kept in this browser and shared by every page
-   under singhniku.github.io. With no choice made, the device decides. */
+   under singhniku.github.io. On Auto, and until a choice is made, the device
+   decides, and the page changes with it while it is open. */
 
 (() => {
   const root = document.documentElement;
@@ -103,7 +104,11 @@
     dispatchEvent(new CustomEvent('themechange', { detail: { dark, cloud } }));
   }
   wear();
-  night.addEventListener('change', () => { if (state.mode === 'auto') { wear(); show(); } });
+  /* The device can change its mind at sunset, or while this tab is out of sight. */
+  const follow = () => { if (state.mode === 'auto' && (root.dataset.theme === 'dark') !== night.matches) { wear(); show(); } };
+  night.addEventListener('change', follow);
+  document.addEventListener('visibilitychange', follow);
+  addEventListener('pageshow', follow);
   addEventListener('storage', (e) => {                  // another tab changed its mind
     if (e.key !== KEY) return;
     try { state = { ...START, ...JSON.parse(e.newValue || '{}') }; } catch { return; }
@@ -143,9 +148,12 @@
 
   function show() {
     if (!btn) return;
-    const mode = state.mode === 'auto' ? (isDark() ? 'dark' : 'light') : state.mode;
-    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[mode]}</svg>`;
-    btn.setAttribute('aria-label', `Theme: ${mode}. Change how this page looks`);
+    const { mode } = state;
+    const look = isDark() ? 'dark' : 'light';
+    /* a switch with a sun side and a moon side; your own colours put a palette on whichever side is up */
+    btn.innerHTML = ['light', 'dark'].map((side) => `<span class="th__side${side === look ? ' is-on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[side === look && mode === 'custom' ? 'custom' : side]}</svg></span>`).join('');
+    btn.setAttribute('aria-label', `${mode === 'auto' ? `Following your device, ${look} now` : `Theme: ${mode}`}. Choose light, dark or your own`);
+    panel.querySelector('.th__hint').textContent = mode === 'auto' ? `Following your device, which is on ${look}` : '';
     const set = (group, value) => { for (const i of panel.querySelectorAll(`[name="th-${group}"]`)) i.checked = i.value === value; };
     set('mode', mode); set('base', isDark() ? 'dark' : 'light'); set('colour', state.colour); set('font', state.font); set('size', state.size);
     panel.querySelector('.th__own').hidden = mode !== 'custom';
@@ -177,7 +185,7 @@
     btn = Object.assign(document.createElement('button'), { type: 'button', className: 'th__btn' });
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
-    btn.dataset.tip = 'Light, dark or your own';
+    btn.dataset.tip = 'Light or dark';
     if (host?.tagName === 'UL') { const li = document.createElement('li'); li.append(btn); host.prepend(li); } else if (host) host.append(btn); else { btn.classList.add('th__btn--loose'); document.body.append(btn); }
 
     panel = document.createElement('div');
@@ -187,8 +195,9 @@
     panel.setAttribute('aria-label', 'How this page looks');
     panel.innerHTML = `
       <fieldset class="th__modes"><legend class="th__sr">Theme</legend>
-        ${radio('mode', 'light', '<i class="th__pic th__pic--light"></i><b>Light</b>')}${radio('mode', 'dark', '<i class="th__pic th__pic--dark"></i><b>Dark</b>')}${radio('mode', 'custom', '<i class="th__pic th__pic--custom"></i><b>Custom</b>')}
+        ${radio('mode', 'auto', '<i class="th__pic th__pic--auto"></i><b>Auto</b>')}${radio('mode', 'light', '<i class="th__pic th__pic--light"></i><b>Light</b>')}${radio('mode', 'dark', '<i class="th__pic th__pic--dark"></i><b>Dark</b>')}${radio('mode', 'custom', '<i class="th__pic th__pic--custom"></i><b>Custom</b>')}
       </fieldset>
+      <p class="th__hint" role="status"></p>
       <div class="th__own" hidden>
         <fieldset><legend>Sky</legend><div class="th__row th__pills">${radio('base', 'light', '<b>Day</b>')}${radio('base', 'dark', '<b>Night</b>')}</div></fieldset>
         <fieldset><legend>Colour</legend><div class="th__row">${COLOURS.map(([n, c]) => radio('colour', c, `<i class="th__dot" style="--c:${c}"></i>`, n)).join('')}<label class="th__o th__any" title="Any colour"><input type="color" aria-label="Pick any colour"><i class="th__dot"></i></label></div></fieldset>

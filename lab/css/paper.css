@@ -7,17 +7,17 @@
   --card: #ffffff;
   --ink: #1b1a2e;
   --ink-soft: #55526e;
-  --ink-faint: #6e6a88;
+  --ink-faint: #67637f;
   --rule: #e4dfd6;
   --rule-strong: #cfc8bb;
 
-  --ok: #0b7f60;
+  --ok: #0a7659;
   --ok-wash: #e4f5ef;
-  --bad: #cf4330;
+  --bad: #bd3826;
   --bad-wash: #fdeae6;
-  --human: #7b4fe0;
+  --human: #7044d6;
   --human-wash: #efe8fd;
-  --retry: #d98310;
+  --retry: #955600;
   --retry-wash: #fdf1dd;
 
   /* the same voice as the rest of the site (../../css/theme.css); only data keeps its typewriter */
@@ -41,7 +41,7 @@
 /* After dark: the four meanings keep their hues, a step brighter so they still read. */
 :root[data-theme="dark"] {
   --paper: #232242; --card: #302e55;
-  --ink: #f7ecdd; --ink-soft: #d3c8cf; --ink-faint: #aca4bd;
+  --ink: #f7ecdd; --ink-soft: #d3c8cf; --ink-faint: #b8b0c9;
   --rule: #47446f; --rule-strong: #67638f;
   --ok: #6fd6b2; --ok-wash: #27464f;
   --bad: #ff9d8a; --bad-wash: #53344f;
@@ -51,13 +51,15 @@
   --shadow: 0 1px 2px rgba(8, 7, 24, 0.3), 0 10px 30px rgba(8, 7, 24, 0.34);
 }
 [data-theme="dark"] pre { background: #18172f; }
-/* the drawings were inked for daylight; at night each ink has its counterpart */
+/* the drawings name their inks one by one; each is the theme's own, readable by day and by night */
 [data-theme="dark"] :is([fill="#ffffff"], [fill="#fff"]) { fill: var(--card); }
-[data-theme="dark"] [fill="#1b1a2e"] { fill: var(--ink); } [data-theme="dark"] [fill="#55526e"] { fill: var(--ink-soft); } [data-theme="dark"] [fill="#8a86a3"] { fill: var(--ink-faint); }
-[data-theme="dark"] [fill="#0f9d78"] { fill: var(--ok); } [data-theme="dark"] [fill="#e4f5ef"] { fill: var(--ok-wash); } [data-theme="dark"] [fill="#e2543f"] { fill: var(--bad); } [data-theme="dark"] [fill="#fdeae6"] { fill: var(--bad-wash); }
-[data-theme="dark"] [fill="#7b4fe0"] { fill: var(--human); } [data-theme="dark"] [fill="#efe8fd"] { fill: var(--human-wash); } [data-theme="dark"] [fill="#d98310"] { fill: var(--retry); } [data-theme="dark"] [fill="#fdf1dd"] { fill: var(--retry-wash); } [data-theme="dark"] [fill="#cfc8bb"] { fill: var(--rule-strong); }
-[data-theme="dark"] [stroke="#0f9d78"] { stroke: var(--ok); } [data-theme="dark"] [stroke="#e2543f"] { stroke: var(--bad); } [data-theme="dark"] [stroke="#7b4fe0"] { stroke: var(--human); } [data-theme="dark"] [stroke="#d98310"] { stroke: var(--retry); }
-[data-theme="dark"] [stroke="#8a86a3"] { stroke: var(--ink-faint); } [data-theme="dark"] [stroke="#cfc8bb"] { stroke: var(--rule-strong); } [data-theme="dark"] [stroke="#e4dfd6"] { stroke: var(--rule); }
+[fill="#1b1a2e"] { fill: var(--ink); } [fill="#55526e"] { fill: var(--ink-soft); } [fill="#8a86a3"] { fill: var(--ink-faint); }
+[fill="#0f9d78"] { fill: var(--ok); } [fill="#e4f5ef"] { fill: var(--ok-wash); } [fill="#e2543f"] { fill: var(--bad); } [fill="#fdeae6"] { fill: var(--bad-wash); }
+[fill="#7b4fe0"] { fill: var(--human); } [fill="#efe8fd"] { fill: var(--human-wash); } [fill="#d98310"] { fill: var(--retry); } [fill="#fdf1dd"] { fill: var(--retry-wash); } [fill="#cfc8bb"] { fill: var(--rule-strong); }
+[stroke="#0f9d78"] { stroke: var(--ok); } [stroke="#e2543f"] { stroke: var(--bad); } [stroke="#7b4fe0"] { stroke: var(--human); } [stroke="#d98310"] { stroke: var(--retry); }
+[stroke="#8a86a3"] { stroke: var(--ink-faint); } [stroke="#cfc8bb"] { stroke: var(--rule-strong); } [stroke="#e4dfd6"] { stroke: var(--rule); }
+/* chart captions are words too */
+:root:root { --null: var(--ink-faint); }
 /* the 3D stage stays lit, like a window at night (lab/css/console.css) */
 [data-theme="dark"] .canvas-host { --ink: #1b1a2e; --ink-soft: #55526e; --ink-faint: #77738f; --rule: #e4dfd6; --paper: #faf7f2; border-color: #67638f; filter: brightness(0.9); }
 [data-theme="dark"] .synthetic { color: #ffe3b3; } [data-theme="dark"] .loadfail { color: #ffd2c8; }
@@ -95,7 +97,7 @@ code, .num { font-family: var(--font-data); font-size: 0.92em; }
 /* ---------- masthead ---------- */
 
 .mast { padding: clamp(2.5rem, 7vw, 5rem) 0 1.5rem; }
-.mast__kicker { font-family: var(--font-data); font-size: var(--s--1); color: var(--ok); margin: 0 0 0.9rem; padding-right: 3rem; }
+.mast__kicker { font-family: var(--font-data); font-size: var(--s--1); color: var(--ok); margin: 0 0 0.9rem; padding-right: 5.6rem; }
 .mast h1 { font-size: var(--s-3); letter-spacing: -0.02em; max-width: 18ch; }
 .mast__lede { font-size: var(--s-1); color: var(--ink-soft); max-width: 46ch; margin-top: 1.1rem; }
 .mast__meta { font-size: var(--s--1); color: var(--ink-faint); border-top: 1px solid var(--rule); padding-top: 0.9rem; margin-top: 2rem; }

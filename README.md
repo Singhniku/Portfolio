@@ -33,9 +33,9 @@ There are also two small games, five bows hidden around the page, and a sky you 
 
 ## Light, dark or your own
 
-<p align="center"><img src="docs/themes-1.webp" alt="The same page by day, by moonlight, and in a custom theme with another colour and lettering" width="840"></p>
+<p align="center"><img src="docs/themes-2.webp" alt="The same page by day, by moonlight, and in a custom theme with another colour and lettering" width="840"></p>
 
-It follows your device until you choose. **Dark** is the same trip at night, with a moon and fireflies. **Custom** lets you pick day or night, any colour, one of four letterings (balloon, storybook, handmade, easy to read) and the text size. Whatever colour you pick, the words stay readable.
+It follows your device: a phone or laptop set to dark gets the dark version, and the page changes with it while it is open. The sun and moon switch at the top picks one yourself, and **Auto** hands it back to the device. **Dark** is the same trip at night, with a moon and fireflies. **Custom** lets you pick day or night, any colour, one of four letterings (balloon, storybook, handmade, easy to read) and the text size. Whatever colour you pick, the words stay readable.
 
 ## The projects
 
