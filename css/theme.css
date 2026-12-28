@@ -74,8 +74,8 @@ a, button, input, label, summary { -webkit-tap-highlight-color: transparent; tou
 .th__o--mode { display: grid; justify-items: center; gap: 0.35rem; padding-bottom: 0.1rem; }
 .th__pic { position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; border-radius: 18px; overflow: hidden; background: center 62% / 260% auto; box-shadow: 0 0 0 1.5px var(--edge, #eaddcc); transition: box-shadow 0.16s ease, translate 0.2s cubic-bezier(.2, 1.4, .4, 1); }
 .th__pic::before { content: ""; position: absolute; left: 14%; top: 16%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgb(255 255 255 / 0.9); }
-.th__pic--light { background-image: url(../assets/sky/day.webp); }
-.th__pic--dark { background-image: url(../assets/sky/night-dark.webp); }
+.th__pic--light { background-color: #dcebf0; background-image: url(../assets/sky/day.webp); }
+.th__pic--dark { background-color: #242a55; background-image: url(../assets/sky/night-dark.webp); }
 .th__pic--dark::before { background: transparent; box-shadow: inset -5px -2px 0 0 #f5ecd9; rotate: -18deg; }
 .th__pic--custom { background: conic-gradient(from 210deg at 50% 60%, #f2b8ae, #f3dca6, #b8d0a4, #a9d3e6, #c3b4ec, #eeb0d0, #f2b8ae); }
 .th__pic--custom::before { left: 50%; top: 50%; width: 38%; translate: -50% -50%; box-shadow: none; opacity: 0.92; }
