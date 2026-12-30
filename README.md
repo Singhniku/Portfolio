@@ -39,10 +39,10 @@ It follows your device: a phone or laptop set to dark gets the dark version, and
 
 ## The projects
 
-- **dspy-rag**: who grades the grader? [Story](https://singhniku.github.io/dspy-rag/) · [Code](https://github.com/Singhniku/dspy-rag)
+- **dspy-rag**: who grades the grader? [Story](https://singhniku.github.io/dspy-rag/)
 - **Agent Reliability Lab**: does it work twice? [Lab](https://singhniku.github.io/Portfolio/lab/) · [How it works](https://singhniku.github.io/Portfolio/lab/guide.html) *(sample data for now)*
 - **Speech to sign**: from voice to hands. [Demo](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
-- **scholar-bot**: applies, but asks first. [Code](https://github.com/Singhniku/scholar-bot)
+- **scholar-bot**: applies, but asks first.
 
 ## How it works
 
