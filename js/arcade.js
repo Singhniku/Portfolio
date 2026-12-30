@@ -207,7 +207,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
     board.hidden = name !== 'pairs';
     $('console').dataset.game = name;
     say();
-    if (name === 'hearts') { things = []; pops = []; offer('Catch the hearts. Dodge the bugs.', 'Play'); fit(); } else { board.replaceChildren(); offer('Turn two cards. Find all six pairs.', 'Play'); }
+    if (name === 'hearts') { things = []; pops = []; offer('Catch the hearts and dodge the bugs.', 'Play'); fit(); } else { board.replaceChildren(); offer('Turn over two cards at a time and find all six pairs.', 'Play'); }
   }
   for (const b of carts) b.addEventListener('click', () => load(b.dataset.game));
   go.addEventListener('click', () => { if (game === 'hearts') startHearts(); else { deal(); board.querySelector('button').focus({ preventScroll: true }); } });

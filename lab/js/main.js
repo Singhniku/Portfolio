@@ -52,7 +52,7 @@ function fail(message) {
   const box = $('#loadfail');
   box.hidden = false;
   box.textContent = message;
-  $('#export-line').textContent = 'No export loaded.';
+  $('#export-line').textContent = 'No data loaded.';
 }
 
 /* ---------------- listeners, attached once ---------------- */
@@ -206,7 +206,7 @@ function ensureRenderer() {
     if (!renderer) {
       document.body.classList.add('no-webgl');
       for (const host of document.querySelectorAll('.canvas-host')) {
-        host.textContent = 'This view needs WebGL, which this browser did not provide. Every number is still readable in the sections below.';
+        host.textContent = 'Your browser can’t draw this 3D view. All the numbers are still in the sections below.';
       }
     }
   }
@@ -335,7 +335,7 @@ function fillGateAgents() {
 function redrawGate() {
   if (!gate) return;
   if (!gate.agents.length) {
-    $('#gate-chart').innerHTML = '<p class="detail__empty">No gate curve in this export yet. It arrives with the classifier.</p>';
+    $('#gate-chart').innerHTML = '<p class="detail__empty">There’s no curve for this data yet.</p>';
     $('#gate-read').textContent = '';
     return;
   }

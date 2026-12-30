@@ -12,20 +12,13 @@
   const KEY = 'nikita-theme';
   const night = matchMedia('(prefers-color-scheme: dark)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const START = { mode: 'auto', base: '', colour: '#a893d8', font: 'pen', size: 'm' };
+  const START = { mode: 'auto', base: '', colour: '#a893d8', size: 'm' };
   const COLOURS = [['Lavender', '#a893d8'], ['Sage', '#8fae86'], ['Sky', '#7fb0cf'], ['Honey', '#d9ab55'], ['Coral', '#e58f7d'], ['Berry', '#c46f96']];
-  const FONTS = {
-    pen: ['Pen', ''],
-    story: ['Storybook', 'family=Caprasimo&family=Literata:opsz,wght@7..72,400..700'],
-    hand: ['Marker', 'family=Shantell+Sans:wght@400..800'],
-    clear: ['Easy to read', 'family=Lexend:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@400..700'],
-  };
   const SIZES = { s: '94%', m: '', l: '114%' };
   const THEME_COLOUR = { light: '#fbf5ec', dark: '#262a50' };
 
   let state = { ...START };
   try { state = { ...START, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* a private window: fine without */ }
-  if (!FONTS[state.font]) state.font = 'pen';
 
   /* ---------------- a palette from one colour ---------------- */
 
@@ -67,13 +60,6 @@
 
   /* ---------------- putting it on ---------------- */
 
-  const asked = new Set();
-  function letters(query, id = query) {
-    if (!query || asked.has(id)) return;
-    asked.add(id);
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${query}&display=swap` });
-    document.head.append(link);
-  }
   let worn = [];
   let barColour = '';
   /* the browser's own frame around the page */
@@ -95,9 +81,6 @@
       bar = p.baby; cloud = p.cloud;
     }
     sky = cloud;
-    const font = own ? state.font : 'pen';
-    root.dataset.font = font;
-    letters(FONTS[font][1]);
     root.style.fontSize = own ? SIZES[state.size] || '' : '';
     barColour = bar;
     paintBar();
@@ -112,7 +95,6 @@
   addEventListener('storage', (e) => {                  // another tab changed its mind
     if (e.key !== KEY) return;
     try { state = { ...START, ...JSON.parse(e.newValue || '{}') }; } catch { return; }
-    if (!FONTS[state.font]) state.font = 'pen';
     wear(); show();
   });
 
@@ -156,7 +138,7 @@
     btn.setAttribute('aria-label', `${mode === 'auto' ? `Following your device, ${look} now` : `Theme: ${mode}`}. Choose light, dark or your own`);
     panel.querySelector('.th__hint').textContent = mode === 'auto' ? `Following your device, which is on ${look}` : '';
     const set = (group, value) => { for (const i of panel.querySelectorAll(`[name="th-${group}"]`)) i.checked = i.value === value; };
-    set('mode', mode); set('base', isDark() ? 'dark' : 'light'); set('colour', state.colour); set('font', state.font); set('size', state.size);
+    set('mode', mode); set('base', isDark() ? 'dark' : 'light'); set('colour', state.colour); set('size', state.size);
     panel.querySelector('.th__own').hidden = mode !== 'custom';
     const any = panel.querySelector('.th__any');
     any.style.setProperty('--c', state.colour);
@@ -168,7 +150,6 @@
     panel.hidden = !on;
     btn.setAttribute('aria-expanded', String(on));
     if (on) {
-      letters('family=Caprasimo&family=Shantell+Sans:wght@700&family=Lexend:wght@600&text=Aa', 'samples');
       place();
       panel.querySelector('[name="th-mode"]:checked')?.focus({ preventScroll: true });
     }
@@ -176,8 +157,8 @@
   /* Under the button if there is room; phones held upright get a sheet at the bottom (css/theme.css). */
   function place() {
     const r = btn.getBoundingClientRect();
-    panel.style.setProperty('--top', `${Math.round(r.bottom + 10)}px`);
-    panel.style.setProperty('--right', `${Math.round(Math.max(10, innerWidth - r.right))}px`);
+    panel.style.setProperty('--top', `${Math.round(r.bottom + 16)}px`);
+    panel.style.setProperty('--right', `${Math.round(Math.max(16, innerWidth - r.right))}px`);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -202,7 +183,6 @@
       <div class="th__own" hidden>
         <fieldset><legend>Sky</legend><div class="th__row th__pills">${radio('base', 'light', '<b>Day</b>')}${radio('base', 'dark', '<b>Night</b>')}</div></fieldset>
         <fieldset><legend>Colour</legend><div class="th__row">${COLOURS.map(([n, c]) => radio('colour', c, `<i class="th__dot" style="--c:${c}"></i>`, n)).join('')}<label class="th__o th__any" title="Any colour"><input type="color" aria-label="Pick any colour"><i class="th__dot"></i></label></div></fieldset>
-        <fieldset><legend>Letters</legend><div class="th__fonts">${Object.entries(FONTS).map(([k, [n]]) => radio('font', k, `<i class="th__aa th__aa--${k}">Aa</i><b>${n}</b>`)).join('')}</div></fieldset>
         <fieldset><legend>Text size</legend><div class="th__row th__pills">${radio('size', 's', '<b style="font-size:.85em">A</b>', 'Small')}${radio('size', 'm', '<b>A</b>', 'Normal')}${radio('size', 'l', '<b style="font-size:1.3em">A</b>', 'Large')}</div></fieldset>
       </div>`;
     document.body.append(panel);

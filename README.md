@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://singhniku.github.io/Portfolio/"><img src="docs/tour-3.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with windows onto her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night"></a>
+<a href="https://singhniku.github.io/Portfolio/"><img src="docs/tour-4.webp" width="840" alt="A small 3D Nikita flying from her desk to a mountain trail with photos from her travels, a basketball court, her projects and a pit of skill balls while the sky goes from sunrise to night"></a>
 
 # My portfolio
 
@@ -18,10 +18,10 @@ Hi, I'm Nikita. This is my website, with my projects, my travels and two small g
 ## What's in it
 
 <p align="center">
-<img src="docs/life-3.webp" alt="Nikita out hiking, next to three taped-up photos from her travels" width="49%">
-<img src="docs/projects-3.webp" alt="Four animated project pictures around Nikita" width="49%">
-<img src="docs/toolkit-3.webp" alt="A pit of basketballs, each named after a skill" width="49%">
-<img src="docs/contact-3.webp" alt="Nikita waving next to an envelope" width="49%">
+<img src="docs/life-4.webp" alt="Nikita out hiking, next to three taped-up photos from her travels" width="49%">
+<img src="docs/projects-4.webp" alt="Four animated project pictures around Nikita" width="49%">
+<img src="docs/toolkit-4.webp" alt="A pit of basketballs, each named after a skill" width="49%">
+<img src="docs/contact-4.webp" alt="Nikita waving next to an envelope" width="49%">
 </p>
 
 The little person on the page is me. Point at a hobby and she changes clothes and does it. The photos are from my travel reels, and pressing one plays the reel. Each project has a small drawing that acts it out, and every skill is a ball you can throw through the hoop.
@@ -30,16 +30,16 @@ I also hid five bows around the page. The sun, the clouds and the butterflies do
 
 ## Light, dark or your own
 
-<p align="center"><img src="docs/themes-3.webp" alt="The same page by day, by moonlight, and in a custom theme with another colour" width="840"></p>
+<p align="center"><img src="docs/themes-4.webp" alt="The same page by day, by moonlight, and in a custom theme with another colour" width="840"></p>
 
-The page follows your device, so a phone set to dark gets the night version. You can change that with the sun and moon switch at the top. Custom lets you pick your own colour, one of four letterings and the text size.
+The page follows your device, so a phone set to dark gets the night version. You can change that with the sun and moon switch at the top. Custom lets you pick your own colour and the text size.
 
 ## The projects
 
-- **dspy-rag**: does tuning a prompt really help? [What I found](https://singhniku.github.io/dspy-rag/)
-- **Agent Reliability Lab**: I gave three small AI models the same jobs, five times each. [How it works](https://singhniku.github.io/agent-reliability-lab/) · [Lab](https://singhniku.github.io/Portfolio/lab/) *(the lab shows sample data for now)*
-- **Speech to sign**: say it, then see it signed. [Try it](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
-- **scholar-bot**: fills in job forms, then asks before sending.
+- dspy-rag: I let a tool rewrite my prompts, then checked whether the answers got better. [What I found](https://singhniku.github.io/dspy-rag/)
+- Agent Reliability Lab: I gave three small AI models the same jobs, five times each. [How it works](https://singhniku.github.io/agent-reliability-lab/) · [Lab](https://singhniku.github.io/Portfolio/lab/) *(the lab shows sample data for now)*
+- Speech to sign: it turns a spoken sentence into American Sign Language signs. [Try it](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
+- scholar-bot: it fills in job application forms and asks a person before sending them.
 
 ## How it works
 
@@ -63,7 +63,7 @@ flowchart LR
 
 It works on phones held either way, and everything that opens with a mouse also opens with a tap or the keyboard. If you have reduced motion switched on, nothing moves. Without 3D support you get a still picture of her instead.
 
-<p align="center"><img src="docs/phone-3.webp" alt="The site on a phone" width="230"></p>
+<p align="center"><img src="docs/phone-4.webp" alt="The site on a phone" width="230"></p>
 
 ## Run it
 
@@ -79,7 +79,7 @@ Then open <http://localhost:4173>. Add `?still` to the address to see it without
 | Path | What it is |
 |---|---|
 | `index.html` | All the words. Edit text here |
-| `css/theme.css` | The two fonts, and the sizes, gaps and corners every page uses |
+| `css/theme.css` | The font, the text sizes, the gap and the corners every page uses |
 | `css/style.css` | Colours at the top, then one block per room |
 | `js/theme.js` | Light, dark and custom, shared by every page |
 | `js/main.js` | Rooms, sky and dock. `ROOMS` is the table to edit |
@@ -100,9 +100,8 @@ Then open <http://localhost:4173>. Add `?still` to the address to see it without
 <summary><b>Licences</b></summary>
 
 three.js and Lenis are MIT (`vendor/LICENSE-*.txt`). GSAP uses its
-[standard "no charge" licence](https://gsap.com/standard-license). The lettering comes from Google
-Fonts under the SIL Open Font Licence: Mynerve and Cabin (and Source Code Pro for code), plus Caprasimo,
-Literata, Shantell Sans, Lexend and Atkinson Hyperlegible Next for the custom themes. The robot in `lab/` is RobotExpressive by Tomás Laulhé, modified
+[standard "no charge" licence](https://gsap.com/standard-license). The font is Cabin, from Google
+Fonts, under the SIL Open Font Licence. The robot in `lab/` is RobotExpressive by Tomás Laulhé, modified
 by Don McCurdy (CC0).
 
 </details>

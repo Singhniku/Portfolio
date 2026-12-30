@@ -16,25 +16,25 @@ export async function load(url) {
   try {
     res = await fetch(url, { cache: 'no-store' });
   } catch {
-    throw new Error(`Could not reach ${url}. If this is a local export, serve the folder over http rather than opening the file directly.`);
+    throw new Error(`Could not reach ${url}. If it’s on your computer, serve the folder over http instead of opening the file.`);
   }
-  if (!res.ok) throw new Error(`${url} returned ${res.status}. Point ?src= at an export the lab has written.`);
+  if (!res.ok) throw new Error(`${url} returned ${res.status}. Point ?src= at a file the lab wrote.`);
 
   let doc;
   try {
     doc = await res.json();
   } catch {
-    throw new Error(`${url} is not valid JSON. The lab writes exports atomically, so this is a malformed file rather than a half-written one.`);
+    throw new Error(`${url} isn’t valid JSON, so the file is damaged.`);
   }
 
   const version = String(doc?.schema_version ?? '');
   const major = Number.parseInt(version.split('.')[0], 10);
-  if (!Number.isFinite(major)) throw new Error('That file has no schema_version, so it is not a lab export.');
+  if (!Number.isFinite(major)) throw new Error('That file has no schema_version, so the lab didn’t write it.');
   if (major !== SUPPORTED_MAJOR) {
-    throw new Error(`Export is schema ${version}; this console reads ${SUPPORTED_MAJOR}.x. Someone needs to update whichever is behind.`);
+    throw new Error(`Export is schema ${version} and this page reads ${SUPPORTED_MAJOR}.x, so one of them needs updating.`);
   }
   for (const key of ['export', 'domain', 'tasks', 'sweeps', 'runs', 'metrics']) {
-    if (doc[key] == null) throw new Error(`Export is missing "${key}", so it cannot be drawn.`);
+    if (doc[key] == null) throw new Error(`Export is missing "${key}", so I can’t draw it.`);
   }
   return index(doc);
 }
@@ -100,16 +100,16 @@ export function shortAgent(id) {
 /** Human wording for a taxonomy label. Unknown labels fall back to the raw id. */
 const MODE_WORDS = {
   no_authentication: 'acted before identifying the customer',
-  wrong_tool: 'used a tool that could not do the job',
-  wrong_arguments: 'right tool, wrong arguments',
-  premature_stop: 'stopped with work undone',
+  wrong_tool: 'used a tool that couldn’t do the job',
+  wrong_arguments: 'used the right tool with the wrong details',
+  premature_stop: 'stopped before it was finished',
   policy_violation: 'broke a written rule',
   loop: 'repeated itself',
-  hallucinated_confirmation: 'said it had done something it had not',
-  unhandled_tool_error: 'hit a tool error and neither fixed it nor escalated',
-  missing_information: 'did the work, did not say the facts',
+  hallucinated_confirmation: 'said it had done something it hadn’t',
+  unhandled_tool_error: 'hit a tool error and left it',
+  missing_information: 'did the work but left out the facts',
   step_cap_exhausted: 'ran out of steps',
-  over_escalation: 'escalated something it could have finished',
+  over_escalation: 'asked for help it didn’t need',
 };
 export function modeWords(mode) {
   return MODE_WORDS[mode] || String(mode).replace(/_/g, ' ');

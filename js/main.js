@@ -71,7 +71,7 @@ const ROOMS = {
 const SPOT_X = { yoga: 0.2, travel: 0.18, hoops: 0.6, dance: 0.8 };
 
 const LINES = {
-  work: 'One sec, nearly done here',
+  work: 'One sec, I’m nearly done',
   travel: 'Back on Monday!',
   hoops: 'One more game?',
   dance: 'Best part of my week',

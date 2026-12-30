@@ -35,19 +35,19 @@ export function drawReliability(host, db) {
   host.textContent = '';
   const byAgent = db.metrics.by_agent || [];
   if (!byAgent.length) {
-    host.append(note('This export carries no per-agent metrics yet.'));
+    host.append(note('There are no scores for each agent yet.'));
     return;
   }
   const colours = agentColours(byAgent.map((a) => a.agent_id));
 
   const [W, H, m] = narrow.matches ? [350, 300, { t: 14, r: 66, b: 46, l: 44 }] : [720, 300, { t: 16, r: 120, b: 44, l: 52 }];
   const ks = [...new Set(byAgent.flatMap((a) => (a.pass_hat || []).map((p) => p.k)))].sort((x, y) => x - y);
-  if (!ks.length) { host.append(note('No pass^k points in this export.')); return; }
+  if (!ks.length) { host.append(note('There’s nothing to plot yet.')); return; }
 
   const x = (k) => m.l + (ks.indexOf(k) / Math.max(ks.length - 1, 1)) * (W - m.l - m.r);
   const y = (v) => m.t + (1 - Math.max(0, Math.min(1, v))) * (H - m.t - m.b);
 
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'pass^k by agent, with confidence intervals' });
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'How often each agent gets a job right in every try, with a range' });
 
   // Grid and axes.
   for (let v = 0; v <= 1.0001; v += 0.25) {
@@ -127,7 +127,7 @@ export function drawComparisons(host, db) {
   again.set('comparisons', () => drawComparisons(host, db));
   host.textContent = '';
   const rows = db.metrics.comparisons || [];
-  if (!rows.length) { host.append(note('No comparisons in this export.')); return; }
+  if (!rows.length) { host.append(note('There’s nothing to compare yet.')); return; }
 
   const span = Math.max(0.1, ...rows.flatMap((r) => [Math.abs(r.ci_low ?? 0), Math.abs(r.ci_high ?? 0), Math.abs(r.delta ?? 0)])) * 1.15;
 
@@ -176,7 +176,7 @@ export function drawComparisons(host, db) {
 export function drawTaxonomy(host, db, onPickExample) {
   host.textContent = '';
   const dist = db.metrics.failure_distribution || [];
-  if (!dist.length) { host.append(note('No failures recorded in this export.')); return; }
+  if (!dist.length) { host.append(note('Nothing failed in this data.')); return; }
 
   const agents = [...new Set(dist.map((d) => d.agent_id))];
   const max = Math.max(...dist.map((d) => d.count || 0), 1);
@@ -227,7 +227,7 @@ export function gateView(chartHost, readHost, db) {
     chartHost.textContent = '';
     readHost.textContent = '';
     const pts = points(agent);
-    if (!pts.length) { chartHost.append(note('No gate curve for this agent yet.')); return null; }
+    if (!pts.length) { chartHost.append(note('There’s no curve for this agent yet.')); return null; }
 
     again.set('gate', () => draw(agent, threshold));
     const [W, H, m] = narrow.matches ? [350, 320, { t: 16, r: 18, b: 50, l: 60 }] : [720, 330, { t: 18, r: 24, b: 50, l: 58 }];
@@ -236,7 +236,7 @@ export function gateView(chartHost, readHost, db) {
     const y = (v) => m.t + (1 - Math.max(0, Math.min(1, v))) * (H - m.t - m.b);
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
-      'aria-label': 'Success kept against human interventions spent, as the warning threshold moves' });
+      'aria-label': 'Jobs still done right against how often a person steps in' });
 
     for (let v = 0; v <= 1.0001; v += 0.25) {
       svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--rule)' }));
