@@ -4,26 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nikita Singh, software engineer</title>
-  <meta name="description" content="Nikita Singh builds backends, tinkers with AI, dances, plays basketball and disappears up mountains. Come and poke at things.">
+  <meta name="description" content="I’m Nikita, a backend engineer at American Express. After work I build things with AI, and on days off I dance, play basketball or go hiking.">
   <meta name="color-scheme" content="light dark">
   <script src="js/theme.js"></script>
   <meta name="theme-color" content="#fbf5ec">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nikita Singh, software engineer">
-  <meta property="og:description" content="A day in my world. Hover over anything.">
+  <meta property="og:description" content="Backend engineer, side projects in AI, a lot of hiking. Most things on the page move if you poke them.">
   <meta property="og:url" content="https://singhniku.github.io/Portfolio/">
-  <meta property="og:image" content="https://singhniku.github.io/Portfolio/docs/share-2.jpg">
+  <meta property="og:image" content="https://singhniku.github.io/Portfolio/docs/share-3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A cartoon Nikita at her desk beside her name in puffy pastel letters">
+  <meta property="og:image:alt" content="A cartoon Nikita at her desk beside her name, written in pen">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- fonts arrive when they arrive; the page never waits for them -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=Figtree:wght@400..700&family=Fredoka:wght@400..700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&text=NikitaSngh&display=swap">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Borel&family=Figtree:wght@400..700&family=Fredoka:wght@400..700&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&family=Mynerve&display=swap">
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
@@ -66,16 +63,6 @@
     <defs>
       <linearGradient id="puff-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" style="stop-color:var(--puff-a, #fff)"/><stop offset="1" style="stop-color:var(--puff-b, #fdf0ea)"/></linearGradient>
       <!-- light falling on the letters of her name, so they look blown up like balloons -->
-      <filter id="jelly" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="soft"/>
-        <feDiffuseLighting in="soft" surfaceScale="7" diffuseConstant="1.14" lighting-color="#fff" result="lit"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting>
-        <feComposite in="lit" in2="SourceGraphic" operator="arithmetic" k1="1.02" k3="0.16" result="tint"/>
-        <feComposite in="tint" in2="SourceAlpha" operator="in" result="body"/>
-        <feSpecularLighting in="soft" surfaceScale="9" specularConstant="1.1" specularExponent="34" lighting-color="#fff" result="shine"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
-        <feComposite in="shine" in2="SourceAlpha" operator="in" result="gloss"/>
-        <feOffset in="SourceAlpha" dy="7" result="low"/><feGaussianBlur in="low" stdDeviation="5" result="haze"/><feFlood style="flood-color:rgb(var(--name-shade, 169 138 106));flood-opacity:var(--name-depth, 0.38)"/><feComposite in2="haze" operator="in" result="shade"/>
-        <feMerge><feMergeNode in="shade"/><feMergeNode in="body"/><feMergeNode in="gloss"/></feMerge>
-      </filter>
     </defs>
   </svg>
 
@@ -101,10 +88,10 @@
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
 
   <header class="top">
-    <button type="button" class="found" id="found" data-tip="Five bows are hidden on this page. Find them all!" aria-label="Bow hunt: 0 of 5 found"><svg viewBox="0 0 64 50" aria-hidden="true"><use href="#bow"/></svg><span id="found-n">0/5</span></button>
+    <button type="button" class="found" id="found" data-tip="I hid five bows on this page. See if you can find them." aria-label="Bow hunt: 0 of 5 found"><svg viewBox="0 0 64 50" aria-hidden="true"><use href="#bow"/></svg><span id="found-n">0/5</span></button>
     <ul class="icons">
-      <li><a class="round" href="assets/NikitaSingh_CV.pdf" target="_blank" rel="noopener" type="application/pdf" data-tip="My CV" aria-label="Open my CV (PDF, opens in a new tab)"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></a></li>
-      <li><a class="round" href="https://www.instagram.com/the.vagabond.engineer/" rel="me noopener" target="_blank" data-tip="the.vagabond.engineer" aria-label="Instagram: the.vagabond.engineer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></li>
+      <li><a class="round" href="assets/NikitaSingh_CV.pdf" target="_blank" rel="noopener" type="application/pdf" data-tip="My CV (PDF)" aria-label="Open my CV (PDF, opens in a new tab)"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></a></li>
+      <li><a class="round" href="https://www.instagram.com/the.vagabond.engineer/" rel="me noopener" target="_blank" data-tip="My travel page" aria-label="Instagram: the.vagabond.engineer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></li>
       <li><a class="round" href="https://github.com/Singhniku" rel="me noopener" target="_blank" data-tip="GitHub" aria-label="GitHub: Singhniku"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
       <li><a class="round" href="https://www.linkedin.com/in/nikitasingh98" rel="me noopener" target="_blank" data-tip="LinkedIn" aria-label="LinkedIn: Nikita Singh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
     </ul>
@@ -113,10 +100,10 @@
   <nav class="dock" aria-label="Sections">
     <span class="dock__ball" id="dock-ball" aria-hidden="true"></span>
     <a href="#top" data-tip="Hello" aria-label="Hello"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/></svg></a>
-    <a href="#life" data-tip="Off the clock" aria-label="Off the clock"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6.5-11L13 14l2.5-4L21 19z"/></svg></a>
+    <a href="#life" data-tip="When I’m not working" aria-label="When I’m not working"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6.5-11L13 14l2.5-4L21 19z"/></svg></a>
     <a href="#projects" data-tip="Things I’ve built" aria-label="Things I’ve built"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v10H5z"/><path d="M12 9V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 13.5v1M14.5 13.5v1"/></svg></a>
-    <a href="#kit" data-tip="Toolkit" aria-label="Toolkit"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/></svg></a>
-    <a href="#play" data-tip="Let’s play" aria-label="Let’s play"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.5 2.6a2.3 2.3 0 0 1-4 1.1L15 15H9l-1.9 2.2a2.3 2.3 0 0 1-4-1.1l-.5-2.6a5 5 0 0 1 4.9-6z"/><path d="M8.5 9.8v3M7 11.3h3M15.5 10.2v.1M17 12.3v.1"/></svg></a>
+    <a href="#kit" data-tip="What I work with" aria-label="What I work with"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/></svg></a>
+    <a href="#play" data-tip="Two small games" aria-label="Two small games"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.5 2.6a2.3 2.3 0 0 1-4 1.1L15 15H9l-1.9 2.2a2.3 2.3 0 0 1-4-1.1l-.5-2.6a5 5 0 0 1 4.9-6z"/><path d="M8.5 9.8v3M7 11.3h3M15.5 10.2v.1M17 12.3v.1"/></svg></a>
     <a href="#contact" data-tip="Say hi" aria-label="Say hi"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17z"/><path d="m4 7 8 6 8-6"/></svg></a>
   </nav>
 
@@ -135,12 +122,12 @@
               <span class="lanyard__when">Oct 2024 to now</span>
             </button>
           </div>
-          <p class="reveal__panel lanyard__note" id="job">I design, build and ship the services that large systems run on.</p>
+          <p class="reveal__panel lanyard__note" id="job">I build backend services here, mostly in Java, and look after them once they’re live.</p>
         </div>
         <button type="button" class="bow bow--top" data-bow="1" aria-label="A hidden bow! Press to collect it"><svg viewBox="0 0 64 50" aria-hidden="true"><use href="#bow"/></svg></button>
         <div class="hello__words">
-          <h1 class="name" id="name"><span class="sr">Nikita Singh</span><span class="name__art" id="name-art" aria-hidden="true"></span></h1>
-          <p class="hello__line">Backend engineer, AI tinkerer, happiest halfway up a mountain.</p>
+          <h1 class="name" id="name"><span class="sr">Nikita Singh</span><span class="name__art" id="name-art" aria-hidden="true"></span><svg class="swash" viewBox="0 0 400 38" aria-hidden="true"><path pathLength="1" d="M6 20C70 9 128 7 190 12s118 9 204-6c-60 6-104 12-138 20"/></svg></h1>
+          <p class="hello__line">I’m a backend engineer. After work I build things with AI, and when I get days off I go hiking.</p>
         </div>
       </div>
     </section>
@@ -148,7 +135,7 @@
     <!-- ============ day: off the clock ============ -->
     <section class="room room--hold" id="life" aria-labelledby="life-title">
       <div class="room__pin play">
-        <h2 id="life-title">Off the clock</h2>
+        <h2 id="life-title">When I’m not working</h2>
         <button type="button" class="bow bow--life" data-bow="2" aria-label="A hidden bow! Press to collect it"><svg viewBox="0 0 64 50" aria-hidden="true"><use href="#bow"/></svg></button>
         <ul class="spots" id="spots">
           <li>
@@ -156,15 +143,16 @@
               <svg viewBox="0 0 120 100" aria-hidden="true"><g class="spin-slow"><path d="M60 6v12M25 20l8 9M95 20l-8 9M10 52h12M98 52h12" stroke="#a58a74" stroke-width="3.1" stroke-linecap="round"/></g><path d="M30 66a30 30 0 0 1 60 0z" fill="#f4d795" stroke="#a58a74" stroke-width="3.1" stroke-linejoin="round"/><path d="M14 76h92a8 8 0 0 1 0 16H22a8 8 0 1 1 8-8" fill="#e6aaa4" stroke="#a58a74" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>Mornings</span>
             </button>
-            <p class="spot__note" id="n-yoga">Yoga and meditation before anything else, every day since college.</p>
+            <p class="spot__note" id="n-yoga">Yoga and meditation, first thing. I’ve kept it up since college.</p>
           </li>
           <li>
             <button type="button" class="spot" data-act="travel" aria-describedby="n-travel">
               <svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="52" r="37" fill="#c0d8e4" stroke="#a58a74" stroke-width="3.1"/><g fill="#b5c4a5" stroke="#a58a74" stroke-width="2.2" stroke-linejoin="round"><path d="M34 32c7-9 18-13 25-11 6 2 5 8 0 11s-2 9-8 12-5 12-12 11-12-13-5-23z"/><path d="M66 46c6-6 17-6 22 0s4 17-3 24-14 11-17 4 2-10-2-14-5-9 0-14z"/></g><g class="orbit"><path d="M14 40A47 47 0 0 1 84 12" fill="none" stroke="#a58a74" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 9"/><path d="m84 8 26 10-15 7 1 10-7-6-9 4 4-9-7-6z" fill="#f3dca6" stroke="#a58a74" stroke-width="2.5" stroke-linejoin="round"/></g></svg>
               <span>Vagabond</span>
             </button>
-            <p class="spot__note" id="n-travel">Long trails, new food, a few words of the local language. Pick a window!</p>
+            <p class="spot__note" id="n-travel">I like long trails, and I try to learn a bit of the language wherever I go. Pick a photo!</p>
             <div class="views" id="views">
+              <p class="aside aside--views" aria-hidden="true">from my reels<svg viewBox="0 0 44 34"><path d="M4 5c16-3 30 5 32 22M27 20c4 3 7 5 9 8 1-4 3-7 6-10"/></svg></p>
               <ul class="views__strip" id="views-strip" data-lenis-prevent-horizontal>
                 <li><a class="view" href="https://www.instagram.com/reel/DfSI87xB7OU/" target="_blank" rel="noopener" style="--c1:#e6aaa4;--c2:#fff" data-reel="DfSI87xB7OU" data-place="Golden Gate, San Francisco" data-tip="Play it here" aria-label="Play my reel: Golden Gate, San Francisco">
                   <span class="view__pane"><img src="assets/reels/DfSI87xB7OU.webp" width="520" height="650" alt="The Golden Gate Bridge in evening light, with me on the path beside it" loading="lazy" decoding="async"><span class="view__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg></span></span>
@@ -191,8 +179,8 @@
                   <span class="view__name">Places to visit in Ladakh</span>
                 </a></li>
               </ul>
-              <button type="button" class="round views__btn views__btn--back" id="views-back" aria-label="Back to the windows before" hidden><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-              <button type="button" class="round views__btn views__btn--next" id="views-next" aria-label="On to the next windows"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              <button type="button" class="round views__btn views__btn--back" id="views-back" aria-label="Earlier photos" hidden><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <button type="button" class="round views__btn views__btn--next" id="views-next" aria-label="More photos"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
             </div>
           </li>
           <li>
@@ -200,14 +188,14 @@
               <svg viewBox="0 0 120 100" aria-hidden="true"><g class="bounce"><circle cx="60" cy="50" r="42" fill="#f4d795" stroke="#a58a74" stroke-width="3.1"/><path d="M60 8v84M18 50h84M30 21c17 17 17 41 0 58M90 21c-17 17-17 41 0 58" fill="none" stroke="#a58a74" stroke-width="2.5"/></g></svg>
               <span>Basketball</span>
             </button>
-            <p class="spot__note" id="n-hoops">School team, college team, and any free court since.</p>
+            <p class="spot__note" id="n-hoops">I played for my school, then my college. Now it’s whenever I get some time.</p>
           </li>
           <li>
             <button type="button" class="spot" data-act="dance" aria-describedby="n-dance">
               <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 26c14 26 82 26 96 0l4 16c-18 30-86 30-104 0z" fill="#cfc7e0" stroke="#a58a74" stroke-width="3.1" stroke-linejoin="round"/><g class="jingle" fill="#f3dca6" stroke="#a58a74" stroke-width="2.5"><circle cx="19" cy="62" r="11"/><circle cx="40" cy="73" r="12"/><circle cx="62" cy="77" r="12"/><circle cx="84" cy="72" r="12"/><circle cx="103" cy="60" r="11"/></g><g stroke="#a58a74" stroke-width="2.2" stroke-linecap="round"><path d="M14 66h10M35 78h10M57 82h10M79 77h10M98 64h10"/></g></svg>
               <span>Dance</span>
             </button>
-            <p class="spot__note" id="n-dance">The thing I love most. Weekends usually mean a workshop.</p>
+            <p class="spot__note" id="n-dance">I love dancing more than anything else. I still go to workshops on weekends.</p>
           </li>
         </ul>
       </div>
@@ -236,11 +224,11 @@
               <g class="rag-lens"><path d="m203 214 34 24" stroke="#a58a74" stroke-width="9.9" stroke-linecap="round"/><path d="m203 214 34 24" stroke="#c0d8e4" stroke-width="7" stroke-linecap="round"/><circle cx="176" cy="186" r="38" fill="#ffffff" fill-opacity="0.25" stroke="#a58a74" stroke-width="9.3"/><circle cx="176" cy="186" r="38" fill="none" stroke="#c0d8e4" stroke-width="7"/></g>
             </svg>
           </div>
-          <div class="work__cap"><h3><a href="https://singhniku.github.io/dspy-rag/">dspy-rag <svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 17 7"/><path d="M9 7h8v8"/></svg></a></h3><p>Who grades the grader?</p></div>
+          <div class="work__cap"><h3><a href="https://singhniku.github.io/dspy-rag/">dspy-rag <svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 17 7"/><path d="M9 7h8v8"/></svg></a></h3><p>Does tuning a prompt really help?</p></div>
           <div class="reveal__panel work__info" id="w-rag">
-            <p>Do auto-tuned prompts really help? Answers got better, but not by enough to prove it.</p>
-            <p class="work__num"><b>72%</b> how often the small AI judge agreed with a stronger one</p>
-            <p class="work__go"><a class="btn" href="https://singhniku.github.io/dspy-rag/">See the story</a></p>
+            <p>I let a tool rewrite my prompts, then tested the answers on 42 new questions. They got a little better, but not enough for me to be sure.</p>
+            <p class="work__num"><b>72%</b> of the time, my small AI judge agreed with a stronger one</p>
+            <p class="work__go"><a class="btn" href="https://singhniku.github.io/dspy-rag/">Read what I found</a></p>
           </div>
         </article>
 
@@ -258,10 +246,10 @@
               <g class="lab-person"><path d="M180 213c0-15 7-22 18-22s18 7 18 22z" fill="#cfc7e0" stroke="#a58a74" stroke-width="3.1" stroke-linejoin="round"/><circle cx="198" cy="181" r="10" fill="#f0bd97" stroke="#a58a74" stroke-width="3.1"/></g>
             </svg>
           </div>
-          <div class="work__cap"><h3><a href="https://singhniku.github.io/agent-reliability-lab/">Agent Reliability Lab <svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 17 7"/><path d="M9 7h8v8"/></svg></a></h3><p>Does it work twice?</p></div>
+          <div class="work__cap"><h3><a href="https://singhniku.github.io/agent-reliability-lab/">Agent Reliability Lab <svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 17 7"/><path d="M9 7h8v8"/></svg></a></h3><p>Same job, five times each</p></div>
           <div class="reveal__panel work__info" id="w-lab">
-            <p>One task, run again and again: does the agent work, or was it lucky? Tested on three small, free models.</p>
-            <p class="work__num"><b>11</b> kinds of failure it can name</p>
+            <p>I gave three small, free AI models the same 93 jobs, five times each, to see if a good answer happens again.</p>
+            <p class="work__num"><b>0</b> jobs that any of them got right all five times</p>
             <p class="work__go"><a class="btn" href="https://singhniku.github.io/agent-reliability-lab/">How it works</a> <a class="btn" href="lab/index.html">Open the lab</a></p>
           </div>
         </article>
@@ -275,10 +263,10 @@
               <g class="sign-hand" fill="#f0bd97" stroke="#a58a74" stroke-width="3.1" stroke-linejoin="round"><rect class="f1" x="222" y="66" width="17" height="80" rx="8.5"/><rect class="f2" x="238" y="56" width="17" height="90" rx="8.5"/><rect class="f3" x="254" y="60" width="17" height="86" rx="8.5"/><rect class="f4" x="270" y="76" width="16" height="70" rx="8"/><g transform="rotate(28 232 150)"><rect class="f5" x="184" y="142" width="52" height="17" rx="8.5"/></g><path d="M221 126h66v34c0 22-14 32-33 32s-33-10-33-32z"/></g>
             </svg>
           </div>
-          <div class="work__cap"><h3><a href="projects/speech-to-sign.html">Speech to sign <svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 17 7"/><path d="M9 7h8v8"/></svg></a></h3><p>From voice to hands</p></div>
+          <div class="work__cap"><h3><a href="projects/speech-to-sign.html">Speech to sign <svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 17 7"/><path d="M9 7h8v8"/></svg></a></h3><p>Say it, then see it signed</p></div>
           <div class="reveal__panel work__info" id="w-sign">
-            <p>Turns what you say into American Sign Language, one step at a time.</p>
-            <p class="work__num"><b>7</b> stages from voice to sign</p>
+            <p>It turns a spoken sentence into American Sign Language signs, and you can follow every step.</p>
+            <p class="work__num"><b>7</b> steps between a voice and the signs</p>
             <p class="work__go"><a class="btn" href="projects/speech-to-sign.html">Try it</a></p>
           </div>
         </article>
@@ -296,10 +284,10 @@
               <g class="bot-finger" stroke="#a58a74" stroke-width="3.1" stroke-linejoin="round" fill="#f0bd97"><rect x="253" y="100" width="19" height="50" rx="9.5"/><rect x="232" y="84" width="20" height="36" rx="10"/><rect x="241" y="66" width="50" height="46" rx="16"/><path d="M262 112v-14M276 112v-14" stroke-width="4" stroke-linecap="round"/><rect x="238" y="40" width="56" height="30" rx="8" fill="#a9c4b8"/></g>
             </svg>
           </div>
-          <div class="work__cap"><h3>scholar-bot</h3><p>Applies, but asks first</p></div>
+          <div class="work__cap"><h3>scholar-bot</h3><p>Fills in job forms, then asks</p></div>
           <div class="reveal__panel work__info" id="w-bot">
-            <p>Fills in job applications from a résumé. Nothing is sent until a person says yes.</p>
-            <p class="work__num"><b>50+</b> unit tests</p>
+            <p>It reads a résumé and fills in the application form. Nothing goes out until a person says yes.</p>
+            <p class="work__num"><b>50+</b> tests to keep it honest</p>
           </div>
         </article>
       </div>
@@ -309,52 +297,52 @@
     <section class="room room--hold" id="kit" aria-labelledby="kit-title">
       <div class="room__pin court" id="court">
         <div class="court__head">
-          <h2 id="kit-title">Toolkit</h2>
+          <h2 id="kit-title">What I work with</h2>
           <div class="legend" role="group" aria-label="Show one kind of skill">
             <button type="button" class="legend__b" data-g="ai" aria-pressed="false">AI</button>
             <button type="button" class="legend__b" data-g="backend" aria-pressed="false">Backend</button>
             <button type="button" class="legend__b" data-g="delivery" aria-pressed="false">Delivery</button>
-            <button type="button" class="round legend__shake" id="shake" data-tip="Shake them up" aria-label="Shake the balls"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20.5 5.5V11H15"/></svg></button>
+            <button type="button" class="round legend__shake" id="shake" data-tip="Shake them" aria-label="Shake the balls"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20.5 5.5V11H15"/></svg></button>
           </div>
         </div>
-        <button type="button" class="hoop" id="hoop" data-tip="Throw one in, or press to shoot" aria-label="Shoot a ball through the hoop">
+        <button type="button" class="hoop" id="hoop" data-tip="Throw a ball in, or press here to shoot" aria-label="Shoot a ball through the hoop">
           <svg viewBox="0 0 220 210" aria-hidden="true"><rect x="22" y="6" width="176" height="116" rx="14" fill="#fff" stroke="#a58a74" stroke-width="3.7"/><rect x="74" y="44" width="72" height="56" rx="6" fill="none" stroke="#e6aaa4" stroke-width="6"/><g class="hoop__net" stroke="#ffffff" stroke-width="4" fill="none"><path d="M38 128l18 72M74 128l8 74M110 128v76M146 128l-8 74M182 128l-18 72M44 152h132M52 177h116"/></g><path d="M30 126h160" stroke="#a58a74" stroke-width="10.5" stroke-linecap="round"/><path d="M30 126h160" stroke="#dc9584" stroke-width="8" stroke-linecap="round"/></svg>
           <span class="hoop__score" id="score" aria-hidden="true">0</span>
         </button>
         <button type="button" class="bow bow--kit" data-bow="4" aria-label="A hidden bow! Press to collect it"><svg viewBox="0 0 64 50" aria-hidden="true"><use href="#bow"/></svg></button>
         <ul class="pit" id="pit" aria-label="Skills">
-          <li><button type="button" class="ball" data-g="ai" data-name="Agentic AI"><span>Agentic AI</span></button><span class="ball__note">AI that takes actions. I built an assistant like this on my own initiative.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="LLMs"><span>LLMs</span></button><span class="ball__note">Large language models. I build with them, then measure them.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Llama"><span>Llama</span></button><span class="ball__note">The open model that answers the questions in dspy-rag.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Qwen"><span>Qwen</span></button><span class="ball__note">The judge in my dspy-rag experiments.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Gemini API"><span>Gemini API</span></button><span class="ball__note">Reads résumés inside scholar-bot.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Claude API"><span>Claude API</span></button><span class="ball__note">Scholar-bot’s other brain.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="RAG"><span>RAG</span></button><span class="ball__note">Answers drawn from real documents. My team built a chatbot on it: top 7 of 200 teams.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="DSPy"><span>DSPy</span></button><span class="ball__note">Tunes prompts from data instead of by hand.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="LangChain"><span>LangChain</span></button><span class="ball__note">Chains model calls together. I took a course on building agents with it.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Hugging Face"><span>Hugging Face</span></button><span class="ball__note">Where open models live. Part of the same course.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="ChromaDB"><span>ChromaDB</span></button><span class="ball__note">Finds the right passage in dspy-rag.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Ollama"><span>Ollama</span></button><span class="ball__note">Runs models on my laptop, fully offline.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="RAGAS"><span>RAGAS</span></button><span class="ball__note">Scores RAG answers. It gave full marks for faithfulness to 4 of my 11 failing ones.</span></li>
-          <li><button type="button" class="ball" data-g="ai" data-name="Prompt engineering"><span>Prompt engineering</span></button><span class="ball__note">Asking well, then checking that it helped.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="Java 21"><span>Java 21</span></button><span class="ball__note">What most of my services are written in.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="Python"><span>Python</span></button><span class="ball__note">What every project on this page is written in.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="SQL"><span>SQL</span></button><span class="ball__note">For asking a database a precise question.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="Spring Boot"><span>Spring Boot</span></button><span class="ball__note">How I build Java services.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="Hibernate"><span>Hibernate</span></button><span class="ball__note">Maps Java objects to database tables.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="REST"><span>REST</span></button><span class="ball__note">How services talk to each other.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="Microservices"><span>Microservices</span></button><span class="ball__note">Many small programs instead of one big one. My day job.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="MongoDB"><span>MongoDB</span></button><span class="ball__note">The main datastore on a high-volume app I built.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="PostgreSQL"><span>PostgreSQL</span></button><span class="ball__note">A relational database that never forgets.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="Kafka"><span>Kafka</span></button><span class="ball__note">Real-time event streams, with retries for whatever fails.</span></li>
-          <li><button type="button" class="ball" data-g="backend" data-name="RabbitMQ"><span>RabbitMQ</span></button><span class="ball__note">Message queues. It powered my internship project.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Agentic AI"><span>Agentic AI</span></button><span class="ball__note">AI that can take actions. I started building one at work on my own.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="LLMs"><span>LLMs</span></button><span class="ball__note">Large language models. Most of my side projects use one.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Llama"><span>Llama</span></button><span class="ball__note">It answers the questions in dspy-rag.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Qwen"><span>Qwen</span></button><span class="ball__note">I used it as the judge in dspy-rag.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Gemini API"><span>Gemini API</span></button><span class="ball__note">scholar-bot uses it to read résumés.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Claude API"><span>Claude API</span></button><span class="ball__note">scholar-bot can run on this one too.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="RAG"><span>RAG</span></button><span class="ball__note">The AI looks things up before it answers. My team built a chatbot this way and came in the top 7 of 200.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="DSPy"><span>DSPy</span></button><span class="ball__note">Rewrites prompts from examples, so I don’t have to do it by hand.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="LangChain"><span>LangChain</span></button><span class="ball__note">I took a course on building agents with this.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Hugging Face"><span>Hugging Face</span></button><span class="ball__note">Where open models are shared. It was part of the same course.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="ChromaDB"><span>ChromaDB</span></button><span class="ball__note">Finds the right passage for dspy-rag.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Ollama"><span>Ollama</span></button><span class="ball__note">Runs models on my laptop, with no internet.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="RAGAS"><span>RAGAS</span></button><span class="ball__note">Scores AI answers. It called 4 of my 11 wrong ones perfectly faithful.</span></li>
+          <li><button type="button" class="ball" data-g="ai" data-name="Prompt engineering"><span>Prompt engineering</span></button><span class="ball__note">Asking clearly, then checking whether it helped.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="Java 21"><span>Java 21</span></button><span class="ball__note">Most of my work is in this.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="Python"><span>Python</span></button><span class="ball__note">All four projects here are in Python.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="SQL"><span>SQL</span></button><span class="ball__note">For getting data out of a database.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="Spring Boot"><span>Spring Boot</span></button><span class="ball__note">How I build services in Java.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="Hibernate"><span>Hibernate</span></button><span class="ball__note">Saves Java objects to a database.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="REST"><span>REST</span></button><span class="ball__note">How my services talk to each other.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="Microservices"><span>Microservices</span></button><span class="ball__note">Lots of small programs working together. This is my day job.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="MongoDB"><span>MongoDB</span></button><span class="ball__note">The main database on a busy app I built.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="PostgreSQL"><span>PostgreSQL</span></button><span class="ball__note">A good, reliable relational database.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="Kafka"><span>Kafka</span></button><span class="ball__note">Passes events between services. I set up retries for the ones that fail.</span></li>
+          <li><button type="button" class="ball" data-g="backend" data-name="RabbitMQ"><span>RabbitMQ</span></button><span class="ball__note">Message queues. I used it in my internship.</span></li>
           <li><button type="button" class="ball" data-g="delivery" data-name="Kubernetes"><span>Kubernetes</span></button><span class="ball__note">Keeps containers running.</span></li>
-          <li><button type="button" class="ball" data-g="delivery" data-name="AWS"><span>AWS</span></button><span class="ball__note">Servers and storage in the cloud.</span></li>
-          <li><button type="button" class="ball" data-g="delivery" data-name="Git"><span>Git</span></button><span class="ball__note">Every change, remembered.</span></li>
-          <li><button type="button" class="ball" data-g="delivery" data-name="GitHub Actions"><span>GitHub Actions</span></button><span class="ball__note">Tests and ships on every push. I helped a team move to it.</span></li>
-          <li><button type="button" class="ball" data-g="delivery" data-name="Jenkins"><span>Jenkins</span></button><span class="ball__note">The build server I helped a team move on from.</span></li>
-          <li><button type="button" class="ball" data-g="delivery" data-name="CI/CD"><span>CI/CD</span></button><span class="ball__note">Test it, build it, ship it, automatically.</span></li>
-          <li><button type="button" class="ball" data-g="delivery" data-name="BPMN"><span>BPMN</span></button><span class="ball__note">Flowcharts that actually run. I automate workflows with it.</span></li>
+          <li><button type="button" class="ball" data-g="delivery" data-name="AWS"><span>AWS</span></button><span class="ball__note">Rented servers and storage.</span></li>
+          <li><button type="button" class="ball" data-g="delivery" data-name="Git"><span>Git</span></button><span class="ball__note">Keeps every version of my code.</span></li>
+          <li><button type="button" class="ball" data-g="delivery" data-name="GitHub Actions"><span>GitHub Actions</span></button><span class="ball__note">Tests the code on every push. I helped my team move to it.</span></li>
+          <li><button type="button" class="ball" data-g="delivery" data-name="Jenkins"><span>Jenkins</span></button><span class="ball__note">The build server we moved away from.</span></li>
+          <li><button type="button" class="ball" data-g="delivery" data-name="CI/CD"><span>CI/CD</span></button><span class="ball__note">Code gets tested and released without anyone doing it by hand.</span></li>
+          <li><button type="button" class="ball" data-g="delivery" data-name="BPMN"><span>BPMN</span></button><span class="ball__note">Flowcharts that run as real workflows. I use it to automate steps.</span></li>
         </ul>
       </div>
     </section>
@@ -362,7 +350,7 @@
     <!-- ============ a little break: games ============ -->
     <section class="room" id="play" aria-labelledby="play-title">
       <div class="room__pin arcade">
-        <h2 id="play-title">Let’s play</h2>
+        <h2 id="play-title">Two small games</h2>
         <div class="console" id="console">
           <div class="console__screen" id="screen">
             <canvas class="console__game" id="game" aria-hidden="true"></canvas>
@@ -393,7 +381,7 @@
             <svg class="mail__seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="#e6aaa4" stroke="#a58a74" stroke-width="3.7"/><path d="M30 43c-15-10-16-21-7-21 5 0 7 5 7 5s2-5 7-5c9 0 8 11-7 21z" fill="#fff"/></svg>
             <button type="button" class="reveal__btn mail__btn" aria-expanded="false" aria-controls="letter" aria-label="Open the envelope: ways to write to me"></button>
             <div class="reveal__panel mail__letter" id="letter">
-              <a class="btn" href="mailto:nikitasingh18dec@gmail.com?subject=Hello%20Nikita">Mail app</a>
+              <a class="btn" href="mailto:nikitasingh18dec@gmail.com?subject=Hello%20Nikita">Email app</a>
               <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nikitasingh18dec%40gmail.com&amp;su=Hello%20Nikita" target="_blank" rel="noopener">Gmail</a>
               <button type="button" class="btn" id="copy-mail">Copy address</button>
               <button type="button" class="bow bow--letter" data-bow="5" aria-label="A hidden bow! Press to collect it"><svg viewBox="0 0 64 50" aria-hidden="true"><use href="#bow"/></svg></button>
@@ -414,7 +402,7 @@
           <h2 class="reel__place" id="reel-place">Reel</h2>
           <button type="button" class="round reel__x" aria-label="Close the reel"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
-        <div class="reel__film"><p>Rolling the film…</p></div>
+        <div class="reel__film"><p>Loading the reel…</p></div>
         <a class="reel__out" href="https://www.instagram.com/the.vagabond.engineer/reels/" target="_blank" rel="noopener">Open on Instagram</a>
       </div>
     </div>

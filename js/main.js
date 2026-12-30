@@ -71,10 +71,10 @@ const ROOMS = {
 const SPOT_X = { yoga: 0.2, travel: 0.18, hoops: 0.6, dance: 0.8 };
 
 const LINES = {
-  work: 'Shipping services that stay up',
-  travel: 'Out being the vagabond engineer',
-  hoops: 'Still got the dunk',
-  dance: 'My favourite place to be',
+  work: 'One sec, nearly done here',
+  travel: 'Back on Monday!',
+  hoops: 'One more game?',
+  dance: 'Best part of my week',
 };
 
 let her = null;
@@ -276,7 +276,6 @@ for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) {
       const i = document.createElement('i');
       i.append(Object.assign(document.createElement('b'), { textContent: ch }));
       i.dataset.n = n;
-      i.style.color = `var(--p${n % 5})`;                 // the theme's five (css/style.css)
       n += 1;
       w.append(i);
     }
@@ -322,7 +321,7 @@ for (const a of document.querySelectorAll('a[href^="#"]:not(.skip)')) {
 const sky = createSky({
   gsap, still,
   getHer: () => (her?.isActive ? her.bounds() : null),
-  onCatch() { if (her?.isActive) { her.react('cheer'); speak('You caught a butterfly!', 2000); } },
+  onCatch() { if (her?.isActive) { her.react('cheer'); speak('Oh, you got one!', 2000); } },
 });
 function burst(x, y, n, shapes) { sky.burst(x, y, n, shapes); }
 
@@ -398,7 +397,7 @@ pit = createPit($('court'), $('pit'), $('hoop'), {
   still, tips,
   onSwish(name, x, y, score) {
     burst(x, y, 18);
-    if (her && here === 'kit') { her.react('cheer'); speak(score === 1 ? `${name}. Nothing but net!` : `${name}!`, 1700); }
+    if (her && here === 'kit') { her.react('cheer'); speak(score === 1 ? `${name}. Nice shot!` : `${name}!`, 1700); }
     $('live').textContent = `${name} went in. Score ${score}.`;
   },
 });
@@ -420,7 +419,7 @@ arcade = createArcade({
   onScore(x, y, worth) { burst(x, y, worth > 1 ? 14 : 6, ['heart', 'star']); },
   onEnd(name, score, record, x, y) {
     if (record) burst(x, y, 34, ['heart', 'bow', 'star']);
-    if (her && here === 'play') { her.react(record ? 'spin' : 'wave'); speak(record ? 'A new best!' : 'Good game!', 2200); }
+    if (her && here === 'play') { her.react(record ? 'spin' : 'wave'); speak(record ? 'That’s your best yet!' : 'Good game!', 2200); }
     $('live').textContent = $('card-text').textContent;
   },
 });
@@ -434,7 +433,7 @@ arcade = createArcade({
     for (const b of bows) b.hidden = got.has(b.dataset.bow);
     $('found-n').textContent = `${got.size}/${bows.length}`;
     $('found').setAttribute('aria-label', `Bow hunt: ${got.size} of ${bows.length} found`);
-    $('found').dataset.tip = got.size === bows.length ? 'You found all five. Press to hide them again.' : got.size ? `${bows.length - got.size} still hidden. Look in every room, and open things.` : 'Five bows are hidden on this page. Find them all!';
+    $('found').dataset.tip = got.size === bows.length ? 'You found all five. Press to hide them again.' : got.size ? `${bows.length - got.size} to go. Some of them are inside things.` : 'I hid five bows on this page. See if you can find them.';
     $('found').classList.toggle('is-done', got.size === bows.length);
     try { sessionStorage.setItem('bows', JSON.stringify([...got])); } catch { /* fine without */ }
   };
@@ -451,9 +450,9 @@ arcade = createArcade({
       if (!still) gsap.fromTo($('found'), { scale: 1.35 }, { scale: 1, duration: 1, ease: 'elastic.out(1.2, 0.4)' });
       if (all) {
         her?.prize(true);
-        if (her?.isActive) { her.react('spin'); speak('All five! This one is going in my hair.', 4200); }
+        if (her?.isActive) { her.react('spin'); speak('You found all five! I’m wearing this one.', 4200); }
         for (let i = 1; i < 6; i += 1) setTimeout(() => burst(Math.random() * innerWidth, Math.random() * innerHeight * 0.6, 22, ['bow', 'heart']), i * 260);
-      } else if (her?.isActive) speak(`${got.size} of ${bows.length}! Keep looking.`, 2200);
+      } else if (her?.isActive) speak(`That’s ${got.size} of ${bows.length}.`, 2200);
       $('live').textContent = `Bow found. ${got.size} of ${bows.length}.`;
     });
   }
@@ -516,7 +515,7 @@ createCharacter($('world'), {
   her.mood(window.nikitaTheme.isDark(), window.nikitaTheme.cloud());
   her.prize($('found').classList.contains('is-done'));
   goTo(here, { jump: true });
-  if (here === 'top') speak('Hi! Try touching everything.', 4200);
+  if (here === 'top') speak('Hi! Poke around, most things move.', 4200);
 }).catch(() => {
   her = null;
   document.documentElement.classList.add('no-webgl');

@@ -62,7 +62,7 @@ export function drawReliability(host, db) {
     svg.append(t);
   }
   const ax = el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 11 });
-  ax.textContent = 'trials that must all succeed';
+  ax.textContent = 'tries that all have to work';
   svg.append(ax);
 
   const used = [];
@@ -101,7 +101,7 @@ export function drawReliability(host, db) {
   wrap.className = 'chart-wrap';
   const h = document.createElement('p');
   h.className = 'chart-title';
-  h.textContent = 'pass^k, shaded to its confidence interval';
+  h.textContent = 'The shaded part is how sure the number is';
   wrap.append(h, svg);
   host.append(wrap);
 
@@ -144,8 +144,8 @@ export function drawComparisons(host, db) {
     name.innerHTML = `<b>${escapeHtml(shortAgent(r.a))}</b> against ${escapeHtml(shortAgent(r.b))},
       ${escapeHtml(String(r.metric).replace(/_/g, ' '))}
       <span class="cmp__verdict">${sig
-        ? `separated: ${fmtDelta(r.delta)} [${fmtNum(r.ci_low)}, ${fmtNum(r.ci_high)}]`
-        : `not separated: the interval [${fmtNum(r.ci_low)}, ${fmtNum(r.ci_high)}] contains zero`}</span>`;
+        ? `a real difference: ${fmtDelta(r.delta)}, range ${fmtNum(r.ci_low)} to ${fmtNum(r.ci_high)}`
+        : `can’t tell: the range ${fmtNum(r.ci_low)} to ${fmtNum(r.ci_high)} includes zero`}</span>`;
 
     const W = narrow.matches ? 320 : 520, H = narrow.matches ? 50 : 44, mid = W / 2;
     const sx = (v) => mid + (v / span) * (W / 2 - 16);
@@ -202,7 +202,7 @@ export function drawTaxonomy(host, db, onPickExample) {
         <span class="tax__bar"><i style="width:${Math.max(2, ((d.count || 0) / max) * 100)}%"></i></span>
         <span class="tax__n">${d.count ?? 0}</span>`;
       if (example) {
-        btn.title = `Show a run that ${modeWords(d.mode)}`;
+        btn.title = `Show a try that ${modeWords(d.mode)}`;
         btn.addEventListener('click', () => onPickExample?.(example));
       }
       list.append(btn);
@@ -250,11 +250,11 @@ export function gateView(chartHost, readHost, db) {
       svg.append(t);
     }
     const ax = el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 11 });
-    ax.textContent = 'human interventions per task';
+    ax.textContent = 'times a person steps in, per job';
     svg.append(ax);
     const ay = el('text', { x: 14, y: (m.t + H - m.b) / 2, fill: 'var(--null)', 'font-size': 11,
       transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' });
-    ay.textContent = 'task success kept';
+    ay.textContent = 'jobs still done right';
     svg.append(ay);
 
     svg.append(el('polyline', {
@@ -277,8 +277,8 @@ export function gateView(chartHost, readHost, db) {
 
     const read = [
       ['Warn above', fmtNum(sel.threshold)],
-      ['Success kept', fmtPct(sel.success_kept, 1)],
-      ['Interventions per task', fmtNum(sel.handoffs_per_task)],
+      ['Jobs still done right', fmtPct(sel.success_kept, 1)],
+      ['Times a person steps in', fmtNum(sel.handoffs_per_task)],
       ['Precision', fmtNum(sel.precision)],
       ['Recall', fmtNum(sel.recall)],
       ['Steps watched', String(sel.k ?? '—')],
@@ -300,14 +300,14 @@ export function gateView(chartHost, readHost, db) {
 
 export function drawRunDetail(host, db, run) {
   host.textContent = '';
-  if (!run) { host.innerHTML = '<p class="detail__empty">Pick a lane to read its steps.</p>'; return; }
+  if (!run) { host.innerHTML = '<p class="detail__empty">Click a lane above to read its steps.</p>'; return; }
 
   const task = db.tasksById.get(run.task_id);
   const h = document.createElement('h3');
-  h.textContent = `${shortAgent(run.agent_id)}, trial ${run.trial_index}`;
+  h.textContent = `${shortAgent(run.agent_id)}, try ${run.trial_index + 1}`;
   const meta = document.createElement('p');
   meta.className = 'detail__meta';
-  const verdict = Number(run.reward?.total) === 1 ? 'end state matched the goal' : 'end state did not match the goal';
+  const verdict = Number(run.reward?.total) === 1 ? 'done properly' : 'not done properly';
   meta.textContent = `${task?.title || run.task_id} · ${verdict} · stopped because it ${String(run.stop_reason || 'finished').replace(/_/g, ' ')} · ${run.n_steps ?? run.steps?.length ?? 0} steps`;
   host.append(h, meta);
 

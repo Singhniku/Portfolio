@@ -41,7 +41,7 @@ const SAID = {
     notes: ['', '', '', 'Nothing to tidy.', 'Time comes first in sign language, so “tomorrow” jumps the queue.', '', ''],
   },
 };
-const NOTES = ['Sound comes in, slice by slice.', 'Somebody is talking. The silence is dropped.', 'The sound becomes words.', 'Ums and repeats go.', 'Words become signs, in signing order.', 'Every sign gets a clip.', 'And it plays, in order.'];
+const NOTES = ['Sound comes in, slice by slice.', 'Somebody is talking. The silence is dropped.', 'The sound becomes words.', 'The ums and repeats go.', 'The words become signs, in signing order.', 'It finds a clip for every sign.', 'Now it plays them in order.'];
 
 const tilesEl = $('tiles');
 const wave = $('wave');

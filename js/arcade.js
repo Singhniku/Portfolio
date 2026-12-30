@@ -84,7 +84,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
     c.fillStyle = '#fff'; c.strokeStyle = '#dc8478'; c.lineWidth = 2; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(x - 27, H - 66); c.lineTo(x + 27, H - 66); c.lineTo(x + 20, H - 46); c.lineTo(x - 20, H - 46); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); for (const d of [-14, 0, 14]) { c.moveTo(x + d, H - 64); c.lineTo(x + d * 0.8, H - 48); } c.moveTo(x - 24, H - 56); c.lineTo(x + 24, H - 56); c.lineWidth = 1; c.stroke();
-    c.textAlign = 'center'; c.font = '600 14px Fredoka, sans-serif';
+    c.textAlign = 'center'; c.font = '600 14px Cabin, sans-serif';
     for (const p of pops) { c.globalAlpha = Math.max(0, 1 - p.t); c.fillStyle = p.bad ? (dark ? '#cdbcc0' : '#5d4a3c') : (dark ? '#f7c3b4' : '#c7685f'); c.fillText(p.w, p.x, p.y - p.t * 26); c.globalAlpha = 1; }
   }
   function drop() {
@@ -120,7 +120,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
       const best = Math.max(score, keep.get('best-hearts'));
       const record = score > keep.get('best-hearts');
       keep.set('best-hearts', best);
-      offer(`${lives <= 0 ? 'Bugs win this time.' : 'Time!'} You caught ${score}.${record && score ? ' A new best!' : ` Best so far: ${best}.`}`, 'Again');
+      offer(`${lives <= 0 ? 'The bugs got you.' : 'Time!'} You caught ${score}.${record && score ? ' That’s your best yet!' : ` Best so far: ${best}.`}`, 'Again');
       onEnd('hearts', score, record && score > 0, ...spot());
     }
   }
@@ -191,7 +191,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
       if (record) keep.set('best-pairs', turns);
       setTimeout(() => {
         if (game !== 'pairs' || found !== 6) return;
-        offer(`All six pairs in ${turns} turns.${record ? ' A new best!' : ` Best so far: ${old}.`}`, 'Again');
+        offer(`All six pairs in ${turns} turns.${record ? ' That’s your best yet!' : ` Best so far: ${old}.`}`, 'Again');
         onEnd('pairs', turns, record, ...spot());
       }, 900);
     }

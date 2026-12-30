@@ -12,10 +12,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three-addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from '../../vendor/three-addons/utils/SkeletonUtils.js';
-import { EffectComposer } from '../../vendor/three-addons/postprocessing/EffectComposer.js';
-import { RenderPass } from '../../vendor/three-addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from '../../vendor/three-addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from '../../vendor/three-addons/postprocessing/OutputPass.js';
 import { held, handedOff, shortAgent } from './data.js';
 
 const KIND_Y = { thought: 0.0, tool_call: 0.34, message: -0.34, escalate: 0.78 };
@@ -56,17 +52,6 @@ export function createRenderer() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   return renderer;
-}
-
-/** A light scene needs only a whisper of bloom: enough to make the rims glow. */
-export function makeComposer(renderer, scene, camera, strength = 0.16) {
-  const size = new THREE.Vector2(1, 1);
-  renderer.getSize(size);
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(size, strength, 0.5, 0.75));
-  composer.addPass(new OutputPass());
-  return composer;
 }
 
 let robotCache = null;
@@ -200,16 +185,16 @@ function paintDocket(ticket, { title, agent, state }) {
 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = INK_FAINT;
-  ctx.font = '600 18px "IBM Plex Mono", ui-monospace, monospace';
+  ctx.font = '600 18px Cabin, system-ui, sans-serif';
   ctx.fillText(agent, 36, 36);
 
   ctx.fillStyle = INK;
-  ctx.font = '500 22px "IBM Plex Sans", system-ui, sans-serif';
+  ctx.font = '500 22px Cabin, system-ui, sans-serif';
   wrapText(ctx, title, 36, 70, w - 56, 27, 2);
 
   if (VERDICT[state]) {
     ctx.fillStyle = edge;
-    ctx.font = '600 18px "IBM Plex Sans", system-ui, sans-serif';
+    ctx.font = '600 18px Cabin, system-ui, sans-serif';
     ctx.fillText(VERDICT[state], 36, h - 20);
   }
   ticket.tex.needsUpdate = true;
@@ -323,7 +308,7 @@ function orbit(host, state) {
 export function sweepScene(db, host, onTally, gltf) {
   const pal = palette();
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(pal.paper.getHex(), 15, 30);
+  scene.fog = new THREE.Fog(pal.paper.getHex(), 30, 70);
   const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 100);
   const cam = { az: 0.75, el: 0.34, r: 12.6 };
   const stopOrbit = orbit(host, cam);
@@ -543,7 +528,7 @@ export function sweepScene(db, host, onTally, gltf) {
 export function trajectoryScene(db, host, taskId, onPick) {
   const pal = palette();
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(pal.paper.getHex(), 17, 34);
+  scene.fog = new THREE.Fog(pal.paper.getHex(), 24, 60);
   const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 100);
   const cam = { az: 1.05, el: 0.42, r: 12.8 };
   const stopOrbit = orbit(host, cam);

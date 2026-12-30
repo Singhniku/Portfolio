@@ -12,12 +12,12 @@
   const KEY = 'nikita-theme';
   const night = matchMedia('(prefers-color-scheme: dark)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const START = { mode: 'auto', base: '', colour: '#a893d8', font: 'balloon', size: 'm' };
+  const START = { mode: 'auto', base: '', colour: '#a893d8', font: 'pen', size: 'm' };
   const COLOURS = [['Lavender', '#a893d8'], ['Sage', '#8fae86'], ['Sky', '#7fb0cf'], ['Honey', '#d9ab55'], ['Coral', '#e58f7d'], ['Berry', '#c46f96']];
   const FONTS = {
-    balloon: ['Balloon', ''],
+    pen: ['Pen', ''],
     story: ['Storybook', 'family=Caprasimo&family=Literata:opsz,wght@7..72,400..700'],
-    hand: ['Handmade', 'family=Shantell+Sans:wght@400..800'],
+    hand: ['Marker', 'family=Shantell+Sans:wght@400..800'],
     clear: ['Easy to read', 'family=Lexend:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@400..700'],
   };
   const SIZES = { s: '94%', m: '', l: '114%' };
@@ -25,7 +25,7 @@
 
   let state = { ...START };
   try { state = { ...START, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* a private window: fine without */ }
-  if (!FONTS[state.font]) state.font = 'balloon';
+  if (!FONTS[state.font]) state.font = 'pen';
 
   /* ---------------- a palette from one colour ---------------- */
 
@@ -95,7 +95,7 @@
       bar = p.baby; cloud = p.cloud;
     }
     sky = cloud;
-    const font = own ? state.font : 'balloon';
+    const font = own ? state.font : 'pen';
     root.dataset.font = font;
     letters(FONTS[font][1]);
     root.style.fontSize = own ? SIZES[state.size] || '' : '';
@@ -112,6 +112,7 @@
   addEventListener('storage', (e) => {                  // another tab changed its mind
     if (e.key !== KEY) return;
     try { state = { ...START, ...JSON.parse(e.newValue || '{}') }; } catch { return; }
+    if (!FONTS[state.font]) state.font = 'pen';
     wear(); show();
   });
 

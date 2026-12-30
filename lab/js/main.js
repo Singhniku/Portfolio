@@ -6,7 +6,7 @@
    hidden, when the reader pauses, and when the system asks for reduced motion. */
 
 import { load, sourceUrl, shortAgent } from './data.js';
-import { createRenderer, makeComposer, loadRobot, sweepScene, trajectoryScene } from './stage.js';
+import { createRenderer, loadRobot, sweepScene, trajectoryScene } from './stage.js';
 import { drawReliability, drawComparisons, drawTaxonomy, gateView, drawRunDetail } from './panels.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -23,7 +23,6 @@ let onScreen = true;
 let speed = 2;
 let view = 'sweep';
 let gate = null;
-let composer = null;
 let robot = null;
 let sweep = null;
 let trajectory = null;
@@ -120,7 +119,7 @@ function paint() {
   const when = ex.created_at ? new Date(ex.created_at) : null;
   lastCreatedAt = ex.created_at ?? null;
   $('#export-line').textContent =
-    `${ex.source || 'unknown'} source${when ? ` · written ${when.toLocaleDateString()}` : ''}`;
+    `${db.isReal ? 'real runs' : 'sample data'}${when ? `, ${when.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}`;
   const c = ex.counts || {};
   $('#counts').textContent =
     `${c.runs ?? db.runs.length} runs · ${c.tasks ?? db.taskIds.length} tasks · ${c.sweeps ?? (db.doc.sweeps || []).length} sweeps.`;
@@ -128,7 +127,6 @@ function paint() {
 
   const synth = $('#synthetic');
   synth.hidden = db.isReal;
-  if (!db.isReal && ex.notes) $('#synthetic-note').textContent = ex.notes;
 
   paintHeadline();
   paintWorld();
@@ -169,7 +167,7 @@ function paintHeadline() {
   set('#hero-gap', last ? `${Math.round((best.one - Number(last.value)) * 100)} points` : '—');
 
   const dt = $('#hero-kn')?.previousElementSibling;
-  if (dt && last) dt.textContent = `Tasks right on all ${last.k} attempts`;
+  if (dt && last) dt.textContent = `Right on all ${last.k} tries`;
 }
 
 function paintWorld() {
@@ -231,7 +229,6 @@ function mountActive() {
   activeHost = view === 'sweep' ? $('#host-sweep') : view === 'trajectory' ? $('#host-trajectory') : null;
   if (!active || !activeHost) return;
   if (renderer.domElement.parentElement !== activeHost) activeHost.append(renderer.domElement);
-  composer = makeComposer(renderer, active.scene, active.camera, view === 'sweep' ? 0.16 : 0.12);
   resizeActive();
   if (reduced) settleAndRender();
 }
@@ -241,7 +238,6 @@ function resizeActive() {
   const w = activeHost.clientWidth || 640;
   const h = activeHost.clientHeight || 360;
   renderer.setSize(w, h, false);
-  composer?.setSize(w, h);
   active.camera.aspect = w / Math.max(h, 1);
   active.camera.updateProjectionMatrix();
   paintFrame();
@@ -296,7 +292,7 @@ function onTally(tally, total, clock) {
   $('#t-fail').textContent = String(tally.fail);
   $('#t-hand').textContent = String(tally.hand);
   const pct = total ? Math.min(100, Math.round((clock / total) * 100)) : 0;
-  $('#sweep-read').innerHTML = `<b>${tally.done}</b> of ${db.runs.length} runs replayed, ${pct}% through the loop`;
+  $('#sweep-read').innerHTML = `<b>${tally.done}</b> of ${db.runs.length} tries played back`;
 }
 
 function showExample(run) {
@@ -364,11 +360,9 @@ function tick(now) {
   drawLabels();
 }
 
-/** Bloom where we have it, a plain render if the composer could not be built. */
 function paintFrame() {
   if (!active || !renderer) return;
-  if (composer) composer.render();
-  else renderer.render(active.scene, active.camera);
+  renderer.render(active.scene, active.camera);
 }
 
 /* ---------------- polling, so a long sweep updates itself ---------------- */
