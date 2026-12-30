@@ -229,6 +229,7 @@ function mountActive() {
   activeHost = view === 'sweep' ? $('#host-sweep') : view === 'trajectory' ? $('#host-trajectory') : null;
   if (!active || !activeHost) return;
   if (renderer.domElement.parentElement !== activeHost) activeHost.append(renderer.domElement);
+  active.update(0);          // put the camera in place before the first picture
   resizeActive();
   if (reduced) settleAndRender();
 }
@@ -239,6 +240,9 @@ function resizeActive() {
   const h = activeHost.clientHeight || 360;
   renderer.setSize(w, h, false);
   active.camera.aspect = w / Math.max(h, 1);
+  // on a narrow screen, open the lens until the scene still fits side to side
+  const half = Math.tan((20 * Math.PI) / 180);
+  active.camera.fov = (Math.atan(half * Math.max(1, 1.7 / active.camera.aspect)) * 360) / Math.PI;
   active.camera.updateProjectionMatrix();
   paintFrame();
   drawLabels();
@@ -271,18 +275,24 @@ function drawLabels() {
       layer.append(d);
     }
   }
-  items.forEach((item, i) => {
+  // nearest first: a label that would cover one already placed stays hidden
+  const placed = [];
+  const near = items.map((item, i) => ({ i, v: item.pos.clone().project(active.camera) })).sort((a, b) => a.v.z - b.v.z);
+  for (const { i, v } of near) {
     const node = layer.children[i];
-    if (!node) return;
-    const v = item.pos.clone().project(active.camera);
+    if (!node) continue;
+    const w = node.offsetWidth;
+    const h = node.offsetHeight;
     // Keep a label inside the frame rather than letting it slide off the edge.
-    const half = Math.min(node.offsetWidth, rect.width - 16) / 2 + 8;
+    const half = Math.min(w, rect.width - 16) / 2 + 8;
     const left = Math.min(Math.max((v.x * 0.5 + 0.5) * rect.width, half), rect.width - half);
-    const top = Math.min(Math.max((-v.y * 0.5 + 0.5) * rect.height, 10), rect.height - 10);
+    const top = Math.min(Math.max((-v.y * 0.5 + 0.5) * rect.height, h + 8), rect.height - 8);
+    const hit = placed.some((p) => Math.abs(p.left - left) < (p.w + w) / 2 && Math.abs(p.top - p.h / 2 - (top - h / 2)) < (p.h + h) / 2);
     node.style.left = `${left}px`;
     node.style.top = `${top}px`;
-    node.style.opacity = v.z > 1 ? '0' : '1';
-  });
+    node.style.opacity = v.z > 1 || hit ? '0' : '1';
+    if (v.z <= 1 && !hit) placed.push({ left, top, w, h });
+  }
 }
 
 /* ---------------- tallies and examples ---------------- */

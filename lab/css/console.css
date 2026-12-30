@@ -96,12 +96,13 @@ body.loading .live { opacity: 0; }
 
 .labels-layer { position: absolute; inset: 0; pointer-events: none; }
 .label {
-  position: absolute; transform: translate(-50%, -50%);
+  position: absolute; transform: translate(-50%, -100%);
   font-family: var(--font-body); font-size: var(--t-xs); line-height: 1.25;
   color: var(--ink); background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--rule); border-radius: 100px;
   padding: var(--s1) var(--s2); white-space: nowrap;
   box-shadow: 0 1px 4px rgba(27, 26, 46, 0.1);
+  opacity: 0; transition: opacity 0.2s;
 }
 .label b { font-weight: 600; }
 
@@ -209,7 +210,7 @@ select {
 
 @media (max-width: 760px) {
   .canvas-host { height: 320px; }
-  .label { max-width: 8.5rem; white-space: normal; }
+  .label { width: max-content; max-width: 6.5rem; white-space: normal; text-align: center; line-height: 1.1; font-size: 0.75rem; padding: 2px var(--s2); border-radius: var(--r1); }
   .taxon__row { grid-template-columns: 1fr 2.8rem; }
   .taxon__bar { grid-column: 1 / -1; }
   .steps li { grid-template-columns: 1.8rem 1fr; }
