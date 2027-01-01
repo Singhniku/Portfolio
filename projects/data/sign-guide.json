@@ -1,0 +1,629 @@
+{
+ "typed": {
+  "demo": [
+   "",
+   "  speech : um I I want to learn sign language please",
+   "  gloss  : IX-ME WANT LEARN SIGN LANGUAGE PLEASE",
+   "  render : modality=clip degraded=False units=6",
+   "",
+   "  speech : hello my name is Nikita",
+   "  gloss  : HELLO POSS-ME NAME fs:NIKITA",
+   "  render : modality=clip degraded=True units=9",
+   "",
+   "  speech : we need help tomorrow",
+   "  gloss  : TOMORROW IX-WE NEED HELP",
+   "  render : modality=clip degraded=False units=4",
+   "",
+   "  speech : do you understand the FBI",
+   "  gloss  : IX-YOU UNDERSTAND fs:FBI",
+   "  render : modality=clip degraded=True units=5"
+  ],
+  "test": [
+   "......................................................                   [100%]",
+   "54 passed in 0.12s"
+  ],
+  "eval": [
+   "slice        n      bleu    token_f1   seq_acc",
+   "----------------------------------------------",
+   "clean        7    1.0000      1.0000    1.0000",
+   "noisy        4    1.0000      1.0000    1.0000",
+   "oov          5    0.7225      0.9333    0.6000",
+   "overall     16    0.9134      0.9792    0.8750",
+   "",
+   "OK: no regressions beyond tolerance."
+  ]
+ },
+ "said": "um hello my name is Nikita",
+ "frames": 80,
+ "steps": [
+  [
+   "vad",
+   "SpeechSegment",
+   {
+    "start_ms": 0.0,
+    "end_ms": 1500.0,
+    "sample_rate": 16000,
+    "samples": 24000
+   }
+  ],
+  [
+   "asr",
+   "ASRHypothesis",
+   {
+    "text": "um hello my name is Nikita",
+    "confidence": 0.95,
+    "language": "en"
+   }
+  ],
+  [
+   "nlu",
+   "NormalizedText",
+   {
+    "tokens": [
+     "hello",
+     "my",
+     "name",
+     "is",
+     "Nikita"
+    ],
+    "removed_disfluencies": [
+     "um"
+    ],
+    "spans": [
+     {
+      "type": "name",
+      "text": "Nikita",
+      "start": 4,
+      "end": 5
+     }
+    ]
+   }
+  ],
+  [
+   "translation",
+   "GlossSequence",
+   {
+    "glosses": [
+     {
+      "gloss": "HELLO",
+      "is_fingerspell": false,
+      "confidence": 0.95,
+      "source_index": 0
+     },
+     {
+      "gloss": "POSS-ME",
+      "is_fingerspell": false,
+      "confidence": 0.95,
+      "source_index": 1
+     },
+     {
+      "gloss": "NAME",
+      "is_fingerspell": false,
+      "confidence": 0.95,
+      "source_index": 2
+     },
+     {
+      "gloss": "NIKITA",
+      "is_fingerspell": true,
+      "confidence": 0.9,
+      "source_index": 4
+     }
+    ],
+    "gloss_confidence": 0.9375
+   }
+  ],
+  [
+   "production",
+   "SignMotionPlan",
+   {
+    "total_duration_ms": 3320.0,
+    "degraded": true,
+    "degrade_reason": "low_confidence_or_oov_fingerspelled",
+    "modality": "clip",
+    "units": [
+     [
+      "HELLO",
+      "clip",
+      "clip::HELLO",
+      620.0
+     ],
+     [
+      "POSS-ME",
+      "clip",
+      "clip::POSS-ME",
+      420.0
+     ],
+     [
+      "NAME",
+      "clip",
+      "clip::NAME",
+      480.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::N",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::I",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::K",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::I",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::T",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::A",
+      220.0
+     ]
+    ]
+   }
+  ],
+  [
+   "rendering",
+   "RenderUpdate",
+   {
+    "caption": "HELLO POSS-ME NAME fs:NIKITA",
+    "modality": "clip",
+    "degraded": true,
+    "units": [
+     [
+      "HELLO",
+      "clip",
+      "clip::HELLO",
+      620.0
+     ],
+     [
+      "POSS-ME",
+      "clip",
+      "clip::POSS-ME",
+      420.0
+     ],
+     [
+      "NAME",
+      "clip",
+      "clip::NAME",
+      480.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::N",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::I",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::K",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::I",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::T",
+      220.0
+     ],
+     [
+      "fs:NIKITA",
+      "fingerspell",
+      "fs::A",
+      220.0
+     ]
+    ]
+   }
+  ]
+ ],
+ "wire": {
+  "type": "render",
+  "session_id": "…",
+  "segment_id": "…",
+  "seq": 0,
+  "is_final": true,
+  "caption": "HELLO POSS-ME NAME fs:NIKITA",
+  "modality": "clip",
+  "degraded": true,
+  "units": [
+   {
+    "gloss": "HELLO",
+    "kind": "clip",
+    "clip_id": "clip::HELLO",
+    "pose_ref": null,
+    "duration_ms": 620.0
+   },
+   {
+    "gloss": "POSS-ME",
+    "kind": "clip",
+    "clip_id": "clip::POSS-ME",
+    "pose_ref": null,
+    "duration_ms": 420.0
+   },
+   {
+    "gloss": "NAME",
+    "kind": "clip",
+    "clip_id": "clip::NAME",
+    "pose_ref": null,
+    "duration_ms": 480.0
+   },
+   {
+    "gloss": "fs:NIKITA",
+    "kind": "fingerspell",
+    "clip_id": "fs::N",
+    "pose_ref": null,
+    "duration_ms": 220.0
+   },
+   {
+    "gloss": "fs:NIKITA",
+    "kind": "fingerspell",
+    "clip_id": "fs::I",
+    "pose_ref": null,
+    "duration_ms": 220.0
+   },
+   {
+    "gloss": "fs:NIKITA",
+    "kind": "fingerspell",
+    "clip_id": "fs::K",
+    "pose_ref": null,
+    "duration_ms": 220.0
+   },
+   {
+    "gloss": "fs:NIKITA",
+    "kind": "fingerspell",
+    "clip_id": "fs::I",
+    "pose_ref": null,
+    "duration_ms": 220.0
+   },
+   {
+    "gloss": "fs:NIKITA",
+    "kind": "fingerspell",
+    "clip_id": "fs::T",
+    "pose_ref": null,
+    "duration_ms": 220.0
+   },
+   {
+    "gloss": "fs:NIKITA",
+    "kind": "fingerspell",
+    "clip_id": "fs::A",
+    "pose_ref": null,
+    "duration_ms": 220.0
+   }
+  ]
+ },
+ "speed": {
+  "vad": 0.01,
+  "asr": 0.01,
+  "nlu": 0.01,
+  "translation": 0.01,
+  "production": 0.01,
+  "rendering": 0.01,
+  "all": 0.07
+ },
+ "clips": 39,
+ "budget": 2000.0,
+ "vad": {
+  "gate": 0.012,
+  "least": 200.0,
+  "hold": 300.0
+ },
+ "whole": {
+  "rows": [
+   [
+    "clean",
+    "Hello my name is Nikita",
+    "HELLO POSS-ME NAME fs:NIKITA",
+    "HELLO POSS-ME NAME fs:NIKITA"
+   ],
+   [
+    "clean",
+    "I want to learn sign language",
+    "IX-ME WANT LEARN SIGN LANGUAGE",
+    "IX-ME WANT LEARN SIGN LANGUAGE"
+   ],
+   [
+    "clean",
+    "please help me",
+    "PLEASE HELP IX-ME",
+    "PLEASE HELP IX-ME"
+   ],
+   [
+    "clean",
+    "do you understand",
+    "IX-YOU UNDERSTAND",
+    "IX-YOU UNDERSTAND"
+   ],
+   [
+    "clean",
+    "I need help now",
+    "NOW IX-ME NEED HELP",
+    "NOW IX-ME NEED HELP"
+   ],
+   [
+    "clean",
+    "we learn today",
+    "TODAY IX-WE LEARN",
+    "TODAY IX-WE LEARN"
+   ],
+   [
+    "clean",
+    "good morning",
+    "MORNING GOOD",
+    "MORNING GOOD"
+   ],
+   [
+    "noisy",
+    "um I I want to to learn",
+    "IX-ME WANT LEARN",
+    "IX-ME WANT LEARN"
+   ],
+   [
+    "noisy",
+    "uh hello uh my name is Nikita",
+    "HELLO POSS-ME NAME fs:NIKITA",
+    "HELLO POSS-ME NAME fs:NIKITA"
+   ],
+   [
+    "noisy",
+    "please please help me um",
+    "PLEASE HELP IX-ME",
+    "PLEASE HELP IX-ME"
+   ],
+   [
+    "noisy",
+    "you you know I need help",
+    "IX-YOU KNOW IX-ME NEED HELP",
+    "IX-YOU KNOW IX-ME NEED HELP"
+   ],
+   [
+    "oov",
+    "my friend Sarah is here",
+    "POSS-ME FRIEND fs:SARAH HERE",
+    "POSS-ME FRIEND fs:SARAH HERE"
+   ],
+   [
+    "oov",
+    "I have three books",
+    "IX-ME HAVE THREE BOOK",
+    "IX-ME HAVE THREE BOOK"
+   ],
+   [
+    "oov",
+    "do you know the FBI",
+    "IX-YOU KNOW fs:FBI",
+    "IX-YOU KNOW fs:FBI"
+   ],
+   [
+    "oov",
+    "where are you going",
+    "IX-YOU GO WHERE",
+    "IX-YOU GOING WHERE"
+   ],
+   [
+    "oov",
+    "I want coffee please",
+    "COFFEE IX-ME WANT PLEASE",
+    "IX-ME WANT COFFEE PLEASE"
+   ]
+  ],
+  "report": {
+   "clean": {
+    "n": 7,
+    "bleu": 1.0,
+    "token_f1": 1.0,
+    "sequence_accuracy": 1.0
+   },
+   "noisy": {
+    "n": 4,
+    "bleu": 1.0,
+    "token_f1": 1.0,
+    "sequence_accuracy": 1.0
+   },
+   "oov": {
+    "n": 5,
+    "bleu": 0.7225,
+    "token_f1": 0.9333,
+    "sequence_accuracy": 0.6
+   },
+   "overall": {
+    "n": 16,
+    "bleu": 0.9134,
+    "token_f1": 0.9792,
+    "sequence_accuracy": 0.875
+   }
+  },
+  "blocked": []
+ },
+ "broken": {
+  "rows": [
+   [
+    "clean",
+    "Hello my name is Nikita",
+    "HELLO POSS-ME NAME fs:NIKITA",
+    "HELLO POSS-ME NAME fs:NIKITA"
+   ],
+   [
+    "clean",
+    "I want to learn sign language",
+    "IX-ME WANT LEARN SIGN LANGUAGE",
+    "IX-ME WANT LEARN SIGN LANGUAGE"
+   ],
+   [
+    "clean",
+    "please help me",
+    "PLEASE HELP IX-ME",
+    "PLEASE HELP IX-ME"
+   ],
+   [
+    "clean",
+    "do you understand",
+    "IX-YOU UNDERSTAND",
+    "IX-YOU UNDERSTAND"
+   ],
+   [
+    "clean",
+    "I need help now",
+    "NOW IX-ME NEED HELP",
+    "NOW IX-ME NEED HELP"
+   ],
+   [
+    "clean",
+    "we learn today",
+    "TODAY IX-WE LEARN",
+    "TODAY IX-WE LEARN"
+   ],
+   [
+    "clean",
+    "good morning",
+    "MORNING GOOD",
+    "MORNING GOOD"
+   ],
+   [
+    "noisy",
+    "um I I want to to learn",
+    "IX-ME WANT LEARN",
+    "UM IX-ME IX-ME WANT LEARN"
+   ],
+   [
+    "noisy",
+    "uh hello uh my name is Nikita",
+    "HELLO POSS-ME NAME fs:NIKITA",
+    "UH HELLO UH POSS-ME NAME fs:NIKITA"
+   ],
+   [
+    "noisy",
+    "please please help me um",
+    "PLEASE HELP IX-ME",
+    "PLEASE PLEASE HELP IX-ME UM"
+   ],
+   [
+    "noisy",
+    "you you know I need help",
+    "IX-YOU KNOW IX-ME NEED HELP",
+    "IX-YOU IX-YOU KNOW IX-ME NEED HELP"
+   ],
+   [
+    "oov",
+    "my friend Sarah is here",
+    "POSS-ME FRIEND fs:SARAH HERE",
+    "POSS-ME FRIEND fs:SARAH HERE"
+   ],
+   [
+    "oov",
+    "I have three books",
+    "IX-ME HAVE THREE BOOK",
+    "IX-ME HAVE THREE BOOK"
+   ],
+   [
+    "oov",
+    "do you know the FBI",
+    "IX-YOU KNOW fs:FBI",
+    "IX-YOU KNOW fs:FBI"
+   ],
+   [
+    "oov",
+    "where are you going",
+    "IX-YOU GO WHERE",
+    "IX-YOU GOING WHERE"
+   ],
+   [
+    "oov",
+    "I want coffee please",
+    "COFFEE IX-ME WANT PLEASE",
+    "IX-ME WANT COFFEE PLEASE"
+   ]
+  ],
+  "report": {
+   "clean": {
+    "n": 7,
+    "bleu": 1.0,
+    "token_f1": 1.0,
+    "sequence_accuracy": 1.0
+   },
+   "noisy": {
+    "n": 4,
+    "bleu": 0.4245,
+    "token_f1": 0.8023,
+    "sequence_accuracy": 0.0
+   },
+   "oov": {
+    "n": 5,
+    "bleu": 0.7225,
+    "token_f1": 0.9333,
+    "sequence_accuracy": 0.6
+   },
+   "overall": {
+    "n": 16,
+    "bleu": 0.6665,
+    "token_f1": 0.9297,
+    "sequence_accuracy": 0.625
+   }
+  },
+  "blocked": [
+   [
+    "noisy",
+    "bleu",
+    1.0,
+    0.4245
+   ],
+   [
+    "noisy",
+    "token_f1",
+    1.0,
+    0.8023
+   ],
+   [
+    "noisy",
+    "sequence_accuracy",
+    1.0,
+    0.0
+   ],
+   [
+    "overall",
+    "bleu",
+    0.9134,
+    0.6665
+   ],
+   [
+    "overall",
+    "token_f1",
+    0.9792,
+    0.9297
+   ],
+   [
+    "overall",
+    "sequence_accuracy",
+    0.875,
+    0.625
+   ]
+  ]
+ }
+}

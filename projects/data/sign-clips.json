@@ -1,0 +1,1833 @@
+{
+"source": "ASL Signbank, CC BY-NC-SA 4.0",
+"signs": {
+"HELLO": {
+"file": "media/signs/HELLO-482.mp4",
+"id": 482,
+"name": "HELLO",
+"ms": 2470,
+"means": "hello"
+},
+"THANK-YOU": {
+"file": "media/signs/THANK-YOU-1198.mp4",
+"id": 1198,
+"name": "THANK-YOU",
+"ms": 2630,
+"means": "thank you"
+},
+"PLEASE": {
+"file": "media/signs/PLEASE-527.mp4",
+"id": 527,
+"name": "PLEASE",
+"ms": 2730,
+"means": "please"
+},
+"SORRY": {
+"file": "media/signs/SORRY-566.mp4",
+"id": 566,
+"name": "SORRY",
+"ms": 2370,
+"means": "sorry"
+},
+"NAME": {
+"file": "media/signs/NAME-511.mp4",
+"id": 511,
+"name": "NAME",
+"ms": 2770,
+"means": "name"
+},
+"GOOD": {
+"file": "media/signs/GOOD-472.mp4",
+"id": 472,
+"name": "GOOD",
+"ms": 1630,
+"means": "good"
+},
+"BAD": {
+"file": "media/signs/BAD-29.mp4",
+"id": 29,
+"name": "BAD",
+"ms": 2130,
+"means": "bad"
+},
+"MORNING": {
+"file": "media/signs/MORNING-190.mp4",
+"id": 190,
+"name": "MORNING",
+"ms": 2500,
+"means": "morning"
+},
+"WANT": {
+"file": "media/signs/WANT-1409.mp4",
+"id": 1409,
+"name": "WANT",
+"ms": 1270,
+"means": "want"
+},
+"NEED": {
+"file": "media/signs/NEED-194.mp4",
+"id": 194,
+"name": "NEED",
+"ms": 2430,
+"means": "need"
+},
+"HELP": {
+"file": "media/signs/HELP-483.mp4",
+"id": 483,
+"name": "HELPstr",
+"ms": 2500,
+"means": "help"
+},
+"UNDERSTAND": {
+"file": "media/signs/UNDERSTAND-311.mp4",
+"id": 311,
+"name": "UNDERSTAND",
+"ms": 2300,
+"means": "understand"
+},
+"KNOW": {
+"file": "media/signs/KNOW-554.mp4",
+"id": 554,
+"name": "KNOWbb",
+"ms": 2030,
+"means": "know"
+},
+"LEARN": {
+"file": "media/signs/LEARN-170.mp4",
+"id": 170,
+"name": "LEARN",
+"ms": 2530,
+"means": "learn"
+},
+"SIGN": {
+"file": "media/signs/SIGN-256.mp4",
+"id": 256,
+"name": "SIGN",
+"ms": 2230,
+"means": "sign"
+},
+"LANGUAGE": {
+"file": "media/signs/LANGUAGE-600.mp4",
+"id": 600,
+"name": "LANGUAGEl",
+"ms": 2130,
+"means": "language"
+},
+"YES": {
+"file": "media/signs/YES-1472.mp4",
+"id": 1472,
+"name": "YES",
+"ms": 1800,
+"means": "yes"
+},
+"NO": {
+"file": "media/signs/NO-512.mp4",
+"id": 512,
+"name": "NO",
+"ms": 2170,
+"means": "no"
+},
+"NOT": {
+"file": "media/signs/NOT-515.mp4",
+"id": 515,
+"name": "NOT",
+"ms": 2900,
+"means": "not"
+},
+"TODAY": {
+"file": "media/signs/TODAY-299.mp4",
+"id": 299,
+"name": "TODAY",
+"ms": 2430,
+"means": "today"
+},
+"TOMORROW": {
+"file": "media/signs/TOMORROW-301.mp4",
+"id": 301,
+"name": "TOMORROW",
+"ms": 2430,
+"means": "tomorrow"
+},
+"YESTERDAY": {
+"file": "media/signs/YESTERDAY-327.mp4",
+"id": 327,
+"name": "YESTERDAYth",
+"ms": 2500,
+"means": "yesterday"
+},
+"NOW": {
+"file": "media/signs/NOW-517.mp4",
+"id": 517,
+"name": "NOW",
+"ms": 2170,
+"means": "now"
+},
+"LATER": {
+"file": "media/signs/LATER-169.mp4",
+"id": 169,
+"name": "LATERasym",
+"ms": 2430,
+"means": "later"
+},
+"WEEK": {
+"file": "media/signs/WEEK-1418.mp4",
+"id": 1418,
+"name": "WEEK",
+"ms": 1800,
+"means": "week"
+},
+"IX-ME": {
+"file": "media/signs/IX_1-1711.mp4",
+"id": 1711,
+"name": "IX_1",
+"ms": 1800,
+"means": "I, me (point to yourself)"
+},
+"IX-YOU": {
+"file": "media/signs/IX-1712.mp4",
+"id": 1712,
+"name": "IX",
+"ms": 1470,
+"means": "you (point to them)"
+},
+"IX-HE": {
+"file": "media/signs/IX-1712.mp4",
+"id": 1712,
+"name": "IX",
+"ms": 1470,
+"means": "he (point to him)"
+},
+"IX-SHE": {
+"file": "media/signs/IX-1712.mp4",
+"id": 1712,
+"name": "IX",
+"ms": 1470,
+"means": "she (point to her)"
+},
+"IX-WE": {
+"file": "media/signs/WE-1416.mp4",
+"id": 1416,
+"name": "WEix",
+"ms": 1630,
+"means": "we"
+},
+"IX-THEY": {
+"file": "media/signs/IXarc-1999.mp4",
+"id": 1999,
+"name": "IXarc",
+"ms": 2270,
+"means": "they"
+},
+"POSS-ME": {
+"file": "media/signs/POSS_1-2154.mp4",
+"id": 2154,
+"name": "POSS_1",
+"ms": 2900,
+"means": "my"
+},
+"POSS-YOU": {
+"file": "media/signs/POSS-919.mp4",
+"id": 919,
+"name": "POSS",
+"ms": 2330,
+"means": "your"
+},
+"WHO": {
+"file": "media/signs/WHO-1430.mp4",
+"id": 1430,
+"name": "WHObent",
+"ms": 2270,
+"means": "who"
+},
+"WHAT": {
+"file": "media/signs/WHAT-1425.mp4",
+"id": 1425,
+"name": "WHAT",
+"ms": 1800,
+"means": "what"
+},
+"WHEN": {
+"file": "media/signs/WHEN-1426.mp4",
+"id": 1426,
+"name": "WHEN",
+"ms": 2170,
+"means": "when"
+},
+"WHERE": {
+"file": "media/signs/WHERE-1427.mp4",
+"id": 1427,
+"name": "WHERE",
+"ms": 2100,
+"means": "where"
+},
+"WHY": {
+"file": "media/signs/WHY-1431.mp4",
+"id": 1431,
+"name": "WHY",
+"ms": 1970,
+"means": "why"
+},
+"HOW": {
+"file": "media/signs/HOW-487.mp4",
+"id": 487,
+"name": "HOW",
+"ms": 2430,
+"means": "how"
+},
+"GO": {
+"file": "media/signs/GO-469.mp4",
+"id": 469,
+"name": "GOix",
+"ms": 1630,
+"means": "go"
+},
+"COME": {
+"file": "media/signs/COME-434.mp4",
+"id": 434,
+"name": "COMEstr",
+"ms": 1670,
+"means": "come"
+},
+"EAT": {
+"file": "media/signs/EAT-399.mp4",
+"id": 399,
+"name": "EAT",
+"ms": 2470,
+"means": "eat"
+},
+"DRINK": {
+"file": "media/signs/DRINK-119.mp4",
+"id": 119,
+"name": "DRINKc",
+"ms": 1770,
+"means": "drink"
+},
+"SLEEP": {
+"file": "media/signs/SLEEP-709.mp4",
+"id": 709,
+"name": "SLEEPo",
+"ms": 2470,
+"means": "sleep"
+},
+"WORK": {
+"file": "media/signs/WORK-1450.mp4",
+"id": 1450,
+"name": "WORK",
+"ms": 2100,
+"means": "work"
+},
+"PLAY": {
+"file": "media/signs/PLAY-526.mp4",
+"id": 526,
+"name": "PLAY",
+"ms": 2300,
+"means": "play"
+},
+"SEE": {
+"file": "media/signs/SEE-538.mp4",
+"id": 538,
+"name": "SEE",
+"ms": 2370,
+"means": "see"
+},
+"LOOK": {
+"file": "media/signs/LOOK-500.mp4",
+"id": 500,
+"name": "LOOK",
+"ms": 2900,
+"means": "look"
+},
+"GIVE": {
+"file": "media/signs/GIVE-466.mp4",
+"id": 466,
+"name": "GIVEo",
+"ms": 1530,
+"means": "give"
+},
+"TAKE": {
+"file": "media/signs/TAKE-1159.mp4",
+"id": 1159,
+"name": "TAKE",
+"ms": 1670,
+"means": "take"
+},
+"MAKE": {
+"file": "media/signs/MAKE-502.mp4",
+"id": 502,
+"name": "MAKEext",
+"ms": 2470,
+"means": "make"
+},
+"LIKE": {
+"file": "media/signs/LIKE-498.mp4",
+"id": 498,
+"name": "LIKE",
+"ms": 2500,
+"means": "like"
+},
+"LOVE": {
+"file": "media/signs/LOVE-179.mp4",
+"id": 179,
+"name": "LOVEs",
+"ms": 2770,
+"means": "love"
+},
+"HAVE": {
+"file": "media/signs/HAVE-1779.mp4",
+"id": 1779,
+"name": "HAVE",
+"ms": 2430,
+"means": "have"
+},
+"GET": {
+"file": "media/signs/GET-464.mp4",
+"id": 464,
+"name": "GET",
+"ms": 2770,
+"means": "get"
+},
+"BUY": {
+"file": "media/signs/BUY-424.mp4",
+"id": 424,
+"name": "BUYb",
+"ms": 2470,
+"means": "buy"
+},
+"READ": {
+"file": "media/signs/READ-341.mp4",
+"id": 341,
+"name": "READ",
+"ms": 3000,
+"means": "read"
+},
+"WRITE": {
+"file": "media/signs/WRITE-1467.mp4",
+"id": 1467,
+"name": "WRITEbo",
+"ms": 2270,
+"means": "write"
+},
+"SPEAK": {
+"file": "media/signs/SPEAK-270.mp4",
+"id": 270,
+"name": "SPEAK",
+"ms": 2300,
+"means": "speak"
+},
+"TALK": {
+"file": "media/signs/TALK-289.mp4",
+"id": 289,
+"name": "TALK",
+"ms": 2530,
+"means": "talk"
+},
+"TELL": {
+"file": "media/signs/TELL-1189.mp4",
+"id": 1189,
+"name": "TELL",
+"ms": 1470,
+"means": "tell"
+},
+"ASK": {
+"file": "media/signs/ASK-22.mp4",
+"id": 22,
+"name": "ASKix",
+"ms": 2330,
+"means": "ask"
+},
+"CALL": {
+"file": "media/signs/CALL-65.mp4",
+"id": 65,
+"name": "CALL",
+"ms": 2270,
+"means": "call"
+},
+"MEET": {
+"file": "media/signs/MEET-1620.mp4",
+"id": 1620,
+"name": "MEET",
+"ms": 2800,
+"means": "meet"
+},
+"LIVE": {
+"file": "media/signs/LIVE-1641.mp4",
+"id": 1641,
+"name": "LIVEl",
+"ms": 1500,
+"means": "live"
+},
+"THINK": {
+"file": "media/signs/THINK-398.mp4",
+"id": 398,
+"name": "THINK",
+"ms": 2470,
+"means": "think"
+},
+"FEEL": {
+"file": "media/signs/FEEL-624.mp4",
+"id": 624,
+"name": "FEEL",
+"ms": 1870,
+"means": "feel"
+},
+"FINISH": {
+"file": "media/signs/FINISH-456.mp4",
+"id": 456,
+"name": "FINISH",
+"ms": 1700,
+"means": "finish"
+},
+"START": {
+"file": "media/signs/START-619.mp4",
+"id": 619,
+"name": "START",
+"ms": 2370,
+"means": "start"
+},
+"STOP": {
+"file": "media/signs/STOP-544.mp4",
+"id": 544,
+"name": "STOP",
+"ms": 2470,
+"means": "stop"
+},
+"OPEN": {
+"file": "media/signs/OPEN-520.mp4",
+"id": 520,
+"name": "OPEN",
+"ms": 2130,
+"means": "open"
+},
+"CLOSE": {
+"file": "media/signs/CLOSE-87.mp4",
+"id": 87,
+"name": "CLOSE",
+"ms": 2370,
+"means": "close"
+},
+"WAIT": {
+"file": "media/signs/WAIT-1405.mp4",
+"id": 1405,
+"name": "WAIT",
+"ms": 2600,
+"means": "wait"
+},
+"RUN": {
+"file": "media/signs/RUN-243.mp4",
+"id": 243,
+"name": "RUNasym",
+"ms": 2100,
+"means": "run"
+},
+"WALK": {
+"file": "media/signs/WALK-314.mp4",
+"id": 314,
+"name": "WALKb",
+"ms": 2670,
+"means": "walk"
+},
+"DRIVE": {
+"file": "media/signs/DRIVE-445.mp4",
+"id": 445,
+"name": "DRIVEpro",
+"ms": 1800,
+"means": "drive"
+},
+"COOK": {
+"file": "media/signs/COOK-2584.mp4",
+"id": 2584,
+"name": "COOK",
+"ms": 2370,
+"means": "cook"
+},
+"STUDY": {
+"file": "media/signs/STUDY-1139.mp4",
+"id": 1139,
+"name": "STUDYwig",
+"ms": 1930,
+"means": "study"
+},
+"TEACH": {
+"file": "media/signs/TEACH-291.mp4",
+"id": 291,
+"name": "TEACHneut",
+"ms": 2470,
+"means": "teach"
+},
+"WATCH": {
+"file": "media/signs/WATCH-317.mp4",
+"id": 317,
+"name": "WATCH",
+"ms": 2370,
+"means": "watch"
+},
+"LISTEN": {
+"file": "media/signs/LISTEN-478.mp4",
+"id": 478,
+"name": "LISTENthree",
+"ms": 2770,
+"means": "listen"
+},
+"SIT": {
+"file": "media/signs/SIT-541.mp4",
+"id": 541,
+"name": "SIT",
+"ms": 2330,
+"means": "sit"
+},
+"STAND": {
+"file": "media/signs/STAND-273.mp4",
+"id": 273,
+"name": "STAND",
+"ms": 2370,
+"means": "stand"
+},
+"FIND": {
+"file": "media/signs/FIND-2916.mp4",
+"id": 2916,
+"name": "FIND",
+"ms": 1300,
+"means": "find"
+},
+"REMEMBER": {
+"file": "media/signs/REMEMBER-532.mp4",
+"id": 532,
+"name": "REMEMBERsym",
+"ms": 2930,
+"means": "remember"
+},
+"FORGET": {
+"file": "media/signs/FORGET-565.mp4",
+"id": 565,
+"name": "FORGET",
+"ms": 1670,
+"means": "forget"
+},
+"TRY": {
+"file": "media/signs/TRY-1322.mp4",
+"id": 1322,
+"name": "TRYt",
+"ms": 2630,
+"means": "try"
+},
+"USE": {
+"file": "media/signs/USE-313.mp4",
+"id": 313,
+"name": "USEb",
+"ms": 2600,
+"means": "use"
+},
+"PAY": {
+"file": "media/signs/PAY-878.mp4",
+"id": 878,
+"name": "PAYix",
+"ms": 2730,
+"means": "pay"
+},
+"BRING": {
+"file": "media/signs/BRING-51.mp4",
+"id": 51,
+"name": "BRING",
+"ms": 2430,
+"means": "bring"
+},
+"SEND": {
+"file": "media/signs/SEND-613.mp4",
+"id": 613,
+"name": "SEND",
+"ms": 2370,
+"means": "send"
+},
+"VISIT": {
+"file": "media/signs/VISIT-836.mp4",
+"id": 836,
+"name": "VISITalt",
+"ms": 2530,
+"means": "visit"
+},
+"TRAVEL": {
+"file": "media/signs/TRAVEL-1307.mp4",
+"id": 1307,
+"name": "TRAVELarc",
+"ms": 2770,
+"means": "travel"
+},
+"WASH": {
+"file": "media/signs/WASH-316.mp4",
+"id": 316,
+"name": "WASH",
+"ms": 2530,
+"means": "wash"
+},
+"CLEAN": {
+"file": "media/signs/CLEAN-431.mp4",
+"id": 431,
+"name": "CLEAN",
+"ms": 2970,
+"means": "clean"
+},
+"DANCE": {
+"file": "media/signs/DANCE-1207.mp4",
+"id": 1207,
+"name": "DANCE",
+"ms": 2730,
+"means": "dance"
+},
+"SING": {
+"file": "media/signs/SING-3111.mp4",
+"id": 3111,
+"name": "SING",
+"ms": 1970,
+"means": "sing"
+},
+"SWIM": {
+"file": "media/signs/SWIM-1153.mp4",
+"id": 1153,
+"name": "SWIM",
+"ms": 2000,
+"means": "swim"
+},
+"WIN": {
+"file": "media/signs/WIN-1438.mp4",
+"id": 1438,
+"name": "WIN",
+"ms": 1800,
+"means": "win"
+},
+"CHANGE": {
+"file": "media/signs/CHANGE-1053.mp4",
+"id": 1053,
+"name": "CHANGEx",
+"ms": 2830,
+"means": "change"
+},
+"BELIEVE": {
+"file": "media/signs/BELIEVE-576.mp4",
+"id": 576,
+"name": "BELIEVEnoix",
+"ms": 3030,
+"means": "believe"
+},
+"HOPE": {
+"file": "media/signs/HOPE-1760.mp4",
+"id": 1760,
+"name": "HOPEnoix",
+"ms": 1830,
+"means": "hope"
+},
+"WORRY": {
+"file": "media/signs/WORRY-850.mp4",
+"id": 850,
+"name": "WORRYb",
+"ms": 2770,
+"means": "worry"
+},
+"CAN": {
+"file": "media/signs/CAN-426.mp4",
+"id": 426,
+"name": "CAN",
+"ms": 2130,
+"means": "can"
+},
+"FUTURE": {
+"file": "media/signs/FUTURE-320.mp4",
+"id": 320,
+"name": "FUTUREstr",
+"ms": 2630,
+"means": "will"
+},
+"MUST": {
+"file": "media/signs/MUST-192.mp4",
+"id": 192,
+"name": "MUST",
+"ms": 2430,
+"means": "must"
+},
+"SHOULD": {
+"file": "media/signs/MUST-192.mp4",
+"id": 192,
+"name": "MUST",
+"ms": 2430,
+"means": "should"
+},
+"CRY": {
+"file": "media/signs/CRY-437.mp4",
+"id": 437,
+"name": "CRY",
+"ms": 2170,
+"means": "cry"
+},
+"LAUGH": {
+"file": "media/signs/LAUGH-380.mp4",
+"id": 380,
+"name": "LAUGH",
+"ms": 2600,
+"means": "laugh"
+},
+"SMILE": {
+"file": "media/signs/SMILE-1077.mp4",
+"id": 1077,
+"name": "SMILEb",
+"ms": 2600,
+"means": "smile"
+},
+"WATER": {
+"file": "media/signs/WATER-1414.mp4",
+"id": 1414,
+"name": "WATER",
+"ms": 1870,
+"means": "water"
+},
+"HOME": {
+"file": "media/signs/HOME-152.mp4",
+"id": 152,
+"name": "HOME",
+"ms": 2430,
+"means": "home"
+},
+"HOUSE": {
+"file": "media/signs/HOUSE-486.mp4",
+"id": 486,
+"name": "HOUSE",
+"ms": 2430,
+"means": "house"
+},
+"SCHOOL": {
+"file": "media/signs/SCHOOL-247.mp4",
+"id": 247,
+"name": "SCHOOL",
+"ms": 1800,
+"means": "school"
+},
+"BOOK": {
+"file": "media/signs/BOOK-418.mp4",
+"id": 418,
+"name": "BOOK",
+"ms": 2470,
+"means": "book"
+},
+"TELEPHONE": {
+"file": "media/signs/TELEPHONE-546.mp4",
+"id": 546,
+"name": "TELEPHONE",
+"ms": 2530,
+"means": "phone"
+},
+"COMPUTER": {
+"file": "media/signs/COMPUTER-823.mp4",
+"id": 823,
+"name": "COMPUTER",
+"ms": 1630,
+"means": "computer"
+},
+"CAR": {
+"file": "media/signs/CAR-428.mp4",
+"id": 428,
+"name": "CAR",
+"ms": 2670,
+"means": "car"
+},
+"BUS": {
+"file": "media/signs/BUS-60.mp4",
+"id": 60,
+"name": "BUS",
+"ms": 2870,
+"means": "bus"
+},
+"TRAIN": {
+"file": "media/signs/TRAIN-368.mp4",
+"id": 368,
+"name": "TRAIN",
+"ms": 2370,
+"means": "train"
+},
+"MONEY": {
+"file": "media/signs/MONEY-670.mp4",
+"id": 670,
+"name": "MONEYb",
+"ms": 2300,
+"means": "money"
+},
+"FRIEND": {
+"file": "media/signs/FRIEND-462.mp4",
+"id": 462,
+"name": "FRIEND",
+"ms": 2870,
+"means": "friend"
+},
+"FAMILY": {
+"file": "media/signs/FAMILY-1379.mp4",
+"id": 1379,
+"name": "FAMILYf",
+"ms": 2670,
+"means": "family"
+},
+"MOTHER": {
+"file": "media/signs/MOTHER-509.mp4",
+"id": 509,
+"name": "MOTHERwig",
+"ms": 2470,
+"means": "mother"
+},
+"FATHER": {
+"file": "media/signs/FATHER-452.mp4",
+"id": 452,
+"name": "FATHERwig",
+"ms": 1900,
+"means": "father"
+},
+"SISTER": {
+"file": "media/signs/SISTER-260.mp4",
+"id": 260,
+"name": "SISTERth",
+"ms": 2630,
+"means": "sister"
+},
+"BROTHER": {
+"file": "media/signs/BROTHER-52.mp4",
+"id": 52,
+"name": "BROTHERix",
+"ms": 2870,
+"means": "brother"
+},
+"BABY": {
+"file": "media/signs/BABY-407.mp4",
+"id": 407,
+"name": "BABY",
+"ms": 2670,
+"means": "baby"
+},
+"CHILD": {
+"file": "media/signs/CHILD-75.mp4",
+"id": 75,
+"name": "CHILD",
+"ms": 2300,
+"means": "child"
+},
+"CHILDREN": {
+"file": "media/signs/CHILDREN-76.mp4",
+"id": 76,
+"name": "CHILDREN",
+"ms": 2700,
+"means": "children"
+},
+"TEACHER": {
+"file": "media/signs/TEACHER-792.mp4",
+"id": 792,
+"name": "TEACHER",
+"ms": 2770,
+"means": "teacher"
+},
+"STUDENT": {
+"file": "media/signs/STUDENT-828.mp4",
+"id": 828,
+"name": "STUDENTneut",
+"ms": 2330,
+"means": "student"
+},
+"DOCTOR": {
+"file": "media/signs/DOCTOR-344.mp4",
+"id": 344,
+"name": "DOCTORb",
+"ms": 1900,
+"means": "doctor"
+},
+"NURSE": {
+"file": "media/signs/NURSE-343.mp4",
+"id": 343,
+"name": "NURSE",
+"ms": 2600,
+"means": "nurse"
+},
+"HOSPITAL": {
+"file": "media/signs/HOSPITAL-1759.mp4",
+"id": 1759,
+"name": "HOSPITAL",
+"ms": 1970,
+"means": "hospital"
+},
+"DAY": {
+"file": "media/signs/DAY-102.mp4",
+"id": 102,
+"name": "DAYdown",
+"ms": 2830,
+"means": "day"
+},
+"TIME": {
+"file": "media/signs/TIME-1233.mp4",
+"id": 1233,
+"name": "TIME",
+"ms": 3000,
+"means": "time"
+},
+"YEAR": {
+"file": "media/signs/YEAR-656.mp4",
+"id": 656,
+"name": "YEARs",
+"ms": 2330,
+"means": "year"
+},
+"MONTH": {
+"file": "media/signs/MONTH-1595.mp4",
+"id": 1595,
+"name": "MONTH",
+"ms": 2570,
+"means": "month"
+},
+"CITY": {
+"file": "media/signs/CITY-551.mp4",
+"id": 551,
+"name": "CITYtwist",
+"ms": 2430,
+"means": "city"
+},
+"COUNTRY": {
+"file": "media/signs/COUNTRY-705.mp4",
+"id": 705,
+"name": "COUNTRYb",
+"ms": 2070,
+"means": "country"
+},
+"WORLD": {
+"file": "media/signs/WORLD-702.mp4",
+"id": 702,
+"name": "WORLD",
+"ms": 3670,
+"means": "world"
+},
+"SHOP": {
+"file": "media/signs/SHOP_2-1039.mp4",
+"id": 1039,
+"name": "SHOP",
+"ms": 1630,
+"means": "store"
+},
+"OFFICE": {
+"file": "media/signs/OFFICE-1549.mp4",
+"id": 1549,
+"name": "OFFICE",
+"ms": 2230,
+"means": "office"
+},
+"CLASS": {
+"file": "media/signs/CLASS-585.mp4",
+"id": 585,
+"name": "CLASS",
+"ms": 2430,
+"means": "class"
+},
+"COFFEE": {
+"file": "media/signs/COFFEE-2035.mp4",
+"id": 2035,
+"name": "COFFEE",
+"ms": 2600,
+"means": "coffee"
+},
+"TEA": {
+"file": "media/signs/TEA-1177.mp4",
+"id": 1177,
+"name": "TEA",
+"ms": 1470,
+"means": "tea"
+},
+"MILK": {
+"file": "media/signs/MILK-506.mp4",
+"id": 506,
+"name": "MILKasym",
+"ms": 2330,
+"means": "milk"
+},
+"APPLE": {
+"file": "media/signs/APPLE-406.mp4",
+"id": 406,
+"name": "APPLEx",
+"ms": 2430,
+"means": "apple"
+},
+"DOG": {
+"file": "media/signs/DOG-376.mp4",
+"id": 376,
+"name": "DOGsnap",
+"ms": 2970,
+"means": "dog"
+},
+"CAT": {
+"file": "media/signs/CAT-1037.mp4",
+"id": 1037,
+"name": "CATf",
+"ms": 1870,
+"means": "cat"
+},
+"BATHROOM": {
+"file": "media/signs/BATHROOM-32.mp4",
+"id": 32,
+"name": "BATHROOM",
+"ms": 2470,
+"means": "bathroom"
+},
+"DOOR": {
+"file": "media/signs/DOOR-116.mp4",
+"id": 116,
+"name": "DOORb",
+"ms": 2300,
+"means": "door"
+},
+"TABLE": {
+"file": "media/signs/TABLE-661.mp4",
+"id": 661,
+"name": "TABLE",
+"ms": 2630,
+"means": "table"
+},
+"MUSIC": {
+"file": "media/signs/MUSIC-1584.mp4",
+"id": 1584,
+"name": "MUSIC",
+"ms": 3230,
+"means": "music"
+},
+"MOVIE": {
+"file": "media/signs/MOVIE-590.mp4",
+"id": 590,
+"name": "MOVIE",
+"ms": 2470,
+"means": "movie"
+},
+"GAME": {
+"file": "media/signs/GAME-463.mp4",
+"id": 463,
+"name": "GAME",
+"ms": 3070,
+"means": "game"
+},
+"PARTY": {
+"file": "media/signs/PARTY-874.mp4",
+"id": 874,
+"name": "PARTYp",
+"ms": 2300,
+"means": "party"
+},
+"BIRTHDAY": {
+"file": "media/signs/BIRTHDAY-412.mp4",
+"id": 412,
+"name": "BIRTHDAY",
+"ms": 2500,
+"means": "birthday"
+},
+"QUESTION": {
+"file": "media/signs/QUESTION-3775.mp4",
+"id": 3775,
+"name": "QUESTION",
+"ms": 3130,
+"means": "question"
+},
+"PROBLEM": {
+"file": "media/signs/PROBLEM_1-2483.mp4",
+"id": 2483,
+"name": "PROBLEMtwist",
+"ms": 2000,
+"means": "problem"
+},
+"WEATHER": {
+"file": "media/signs/WEATHER-2268.mp4",
+"id": 2268,
+"name": "WEATHER",
+"ms": 3200,
+"means": "weather"
+},
+"RAIN": {
+"file": "media/signs/RAIN-1011.mp4",
+"id": 1011,
+"name": "RAIN",
+"ms": 2600,
+"means": "rain"
+},
+"SNOW": {
+"file": "media/signs/SNOW-686.mp4",
+"id": 686,
+"name": "SNOWstr",
+"ms": 2470,
+"means": "snow"
+},
+"PEOPLE": {
+"file": "media/signs/PEOPLE-570.mp4",
+"id": 570,
+"name": "PEOPLEdis",
+"ms": 1900,
+"means": "people"
+},
+"MAN": {
+"file": "media/signs/MAN-1627.mp4",
+"id": 1627,
+"name": "MANs5",
+"ms": 2730,
+"means": "man"
+},
+"WOMAN": {
+"file": "media/signs/WOMAN-1446.mp4",
+"id": 1446,
+"name": "WOMANs5",
+"ms": 2130,
+"means": "woman"
+},
+"BOY": {
+"file": "media/signs/BOY-377.mp4",
+"id": 377,
+"name": "BOY",
+"ms": 2530,
+"means": "boy"
+},
+"GIRL": {
+"file": "media/signs/GIRL-465.mp4",
+"id": 465,
+"name": "GIRL",
+"ms": 1700,
+"means": "girl"
+},
+"COLLEGE": {
+"file": "media/signs/COLLEGE-2038.mp4",
+"id": 2038,
+"name": "COLLEGE",
+"ms": 2970,
+"means": "college"
+},
+"UNIVERSITY": {
+"file": "media/signs/UNIVERSITY-1360.mp4",
+"id": 1360,
+"name": "UNIVERSITY",
+"ms": 1830,
+"means": "university"
+},
+"LIBRARY": {
+"file": "media/signs/LIBRARY-567.mp4",
+"id": 567,
+"name": "LIBRARY",
+"ms": 2830,
+"means": "library"
+},
+"RESTAURANT": {
+"file": "media/signs/RESTAURANT-969.mp4",
+"id": 969,
+"name": "RESTAURANT",
+"ms": 2070,
+"means": "restaurant"
+},
+"AIRPORT": {
+"file": "media/signs/AIRPLANE-401.mp4",
+"id": 401,
+"name": "AIRPLANE",
+"ms": 2300,
+"means": "airport"
+},
+"CHURCH": {
+"file": "media/signs/CHURCH-2296.mp4",
+"id": 2296,
+"name": "CHURCH",
+"ms": 2230,
+"means": "church"
+},
+"BED": {
+"file": "media/signs/BED-384.mp4",
+"id": 384,
+"name": "BEDpa",
+"ms": 2270,
+"means": "bed"
+},
+"MEETING": {
+"file": "media/signs/MEETING-790.mp4",
+"id": 790,
+"name": "MEETING",
+"ms": 2370,
+"means": "meeting"
+},
+"HAPPY": {
+"file": "media/signs/HAPPY-476.mp4",
+"id": 476,
+"name": "HAPPY",
+"ms": 2630,
+"means": "happy"
+},
+"SAD": {
+"file": "media/signs/SAD-245.mp4",
+"id": 245,
+"name": "SAD",
+"ms": 1770,
+"means": "sad"
+},
+"TIRED": {
+"file": "media/signs/TIRED-297.mp4",
+"id": 297,
+"name": "TIRED",
+"ms": 2430,
+"means": "tired"
+},
+"HUNGRY": {
+"file": "media/signs/DESIRE-488.mp4",
+"id": 488,
+"name": "DESIRE",
+"ms": 2700,
+"means": "hungry"
+},
+"THIRSTY": {
+"file": "media/signs/THIRSTY-293.mp4",
+"id": 293,
+"name": "THIRSTY",
+"ms": 2330,
+"means": "thirsty"
+},
+"SICK": {
+"file": "media/signs/SICK-255.mp4",
+"id": 255,
+"name": "SICKstr",
+"ms": 1770,
+"means": "sick"
+},
+"HOT": {
+"file": "media/signs/HOT-485.mp4",
+"id": 485,
+"name": "HOT",
+"ms": 2430,
+"means": "hot"
+},
+"COLD": {
+"file": "media/signs/COLD-432.mp4",
+"id": 432,
+"name": "COLD",
+"ms": 1830,
+"means": "cold"
+},
+"BIG": {
+"file": "media/signs/BIG-410.mp4",
+"id": 410,
+"name": "BIGb",
+"ms": 2300,
+"means": "big"
+},
+"SMALL": {
+"file": "media/signs/SMALL-174.mp4",
+"id": 174,
+"name": "SMALL",
+"ms": 2430,
+"means": "small"
+},
+"NEW": {
+"file": "media/signs/NEW-195.mp4",
+"id": 195,
+"name": "NEW",
+"ms": 2830,
+"means": "new"
+},
+"OLD": {
+"file": "media/signs/OLD-202.mp4",
+"id": 202,
+"name": "OLD",
+"ms": 1900,
+"means": "old"
+},
+"BEAUTIFUL": {
+"file": "media/signs/PRETTY-227.mp4",
+"id": 227,
+"name": "PRETTY",
+"ms": 2230,
+"means": "beautiful"
+},
+"NICE": {
+"file": "media/signs/NICE-198.mp4",
+"id": 198,
+"name": "NICE",
+"ms": 2900,
+"means": "nice"
+},
+"FINE": {
+"file": "media/signs/FINE-455.mp4",
+"id": 455,
+"name": "FINErep",
+"ms": 1800,
+"means": "fine"
+},
+"BUSY": {
+"file": "media/signs/BUSY-1981.mp4",
+"id": 1981,
+"name": "BUSY",
+"ms": 1800,
+"means": "busy"
+},
+"READY": {
+"file": "media/signs/READY-33.mp4",
+"id": 33,
+"name": "READY",
+"ms": 2200,
+"means": "ready"
+},
+"IMPORTANT": {
+"file": "media/signs/IMPORTANT-1746.mp4",
+"id": 1746,
+"name": "IMPORTANTarc",
+"ms": 2070,
+"means": "important"
+},
+"EASY": {
+"file": "media/signs/EASY-684.mp4",
+"id": 684,
+"name": "EASY",
+"ms": 2770,
+"means": "easy"
+},
+"HARD": {
+"file": "media/signs/HARD-146.mp4",
+"id": 146,
+"name": "HARD",
+"ms": 2470,
+"means": "hard"
+},
+"FAST": {
+"file": "media/signs/FAST-130.mp4",
+"id": 130,
+"name": "FASTonex",
+"ms": 1830,
+"means": "fast"
+},
+"SLOW": {
+"file": "media/signs/SLOW-261.mp4",
+"id": 261,
+"name": "SLOW",
+"ms": 2730,
+"means": "slow"
+},
+"RIGHT": {
+"file": "media/signs/RIGHT-533.mp4",
+"id": 533,
+"name": "RIGHT",
+"ms": 2100,
+"means": "right"
+},
+"WRONG": {
+"file": "media/signs/WRONG-326.mp4",
+"id": 326,
+"name": "WRONG",
+"ms": 1970,
+"means": "wrong"
+},
+"SAME": {
+"file": "media/signs/SAME-534.mp4",
+"id": 534,
+"name": "SAME",
+"ms": 2470,
+"means": "same"
+},
+"DIFFERENT": {
+"file": "media/signs/DIFFERENT-106.mp4",
+"id": 106,
+"name": "DIFFERENTstr",
+"ms": 1600,
+"means": "different"
+},
+"MORE": {
+"file": "media/signs/MORE-508.mp4",
+"id": 508,
+"name": "MORE",
+"ms": 2700,
+"means": "more"
+},
+"MANY": {
+"file": "media/signs/MANY-504.mp4",
+"id": 504,
+"name": "MANY",
+"ms": 2430,
+"means": "many"
+},
+"ALL": {
+"file": "media/signs/ALL-11.mp4",
+"id": 11,
+"name": "ALL",
+"ms": 2370,
+"means": "all"
+},
+"AGAIN": {
+"file": "media/signs/AGAIN-400.mp4",
+"id": 400,
+"name": "AGAIN",
+"ms": 2170,
+"means": "again"
+},
+"ALSO": {
+"file": "media/signs/ALSO-2066.mp4",
+"id": 2066,
+"name": "ALSO",
+"ms": 1930,
+"means": "also"
+},
+"HERE": {
+"file": "media/signs/HERE-484.mp4",
+"id": 484,
+"name": "HERE",
+"ms": 2370,
+"means": "here"
+},
+"THERE": {
+"file": "media/signs/IX-1712.mp4",
+"id": 1712,
+"name": "IX",
+"ms": 1470,
+"means": "there"
+},
+"EVERY": {
+"file": "media/signs/EVERY-1328.mp4",
+"id": 1328,
+"name": "EVERY",
+"ms": 2230,
+"means": "every"
+},
+"DEAF": {
+"file": "media/signs/DEAF-103.mp4",
+"id": 103,
+"name": "DEAFdown",
+"ms": 2070,
+"means": "deaf"
+},
+"HEARING": {
+"file": "media/signs/HEARING-1773.mp4",
+"id": 1773,
+"name": "HEARING",
+"ms": 2870,
+"means": "hearing"
+},
+"INTERPRETER": {
+"file": "media/signs/INTERPRETER-1722.mp4",
+"id": 1722,
+"name": "INTERPRETER",
+"ms": 2300,
+"means": "interpreter"
+},
+"AFTERNOON": {
+"file": "media/signs/AFTERNOON-6.mp4",
+"id": 6,
+"name": "AFTERNOON",
+"ms": 2300,
+"means": "afternoon"
+},
+"SOON": {
+"file": "media/signs/SOON-266.mp4",
+"id": 266,
+"name": "SOONch",
+"ms": 2570,
+"means": "soon"
+},
+"ALWAYS": {
+"file": "media/signs/ALWAYS-265.mp4",
+"id": 265,
+"name": "ALWAYS",
+"ms": 1830,
+"means": "always"
+},
+"NEVER": {
+"file": "media/signs/NEVER-1575.mp4",
+"id": 1575,
+"name": "NEVER",
+"ms": 2270,
+"means": "never"
+},
+"SOMETIMES": {
+"file": "media/signs/SOMETIME-1094.mp4",
+"id": 1094,
+"name": "SOMETIME",
+"ms": 2370,
+"means": "sometimes"
+},
+"ONE": {
+"file": "media/signs/ONE-519.mp4",
+"id": 519,
+"name": "ONE",
+"ms": 2270,
+"means": "one"
+},
+"FOUR": {
+"file": "media/signs/FOUR-461.mp4",
+"id": 461,
+"name": "FOUR",
+"ms": 2070,
+"means": "four"
+},
+"FIVE": {
+"file": "media/signs/FIVE-459.mp4",
+"id": 459,
+"name": "FIVE",
+"ms": 2200,
+"means": "five"
+},
+"SIX": {
+"file": "media/signs/SIX-603.mp4",
+"id": 603,
+"name": "SIX",
+"ms": 2370,
+"means": "six"
+},
+"SEVEN": {
+"file": "media/signs/SEVEN-641.mp4",
+"id": 641,
+"name": "SEVEN",
+"ms": 2470,
+"means": "seven"
+},
+"EIGHT": {
+"file": "media/signs/EIGHT-635.mp4",
+"id": 635,
+"name": "EIGHT",
+"ms": 2430,
+"means": "eight"
+},
+"NINE": {
+"file": "media/signs/NINE-1570.mp4",
+"id": 1570,
+"name": "NINE",
+"ms": 2470,
+"means": "nine"
+},
+"TEN": {
+"file": "media/signs/TEN-612.mp4",
+"id": 612,
+"name": "TEN",
+"ms": 1870,
+"means": "ten"
+}
+},
+"words": {
+"hello": "HELLO",
+"thank-you": "THANK-YOU",
+"please": "PLEASE",
+"sorry": "SORRY",
+"name": "NAME",
+"good": "GOOD",
+"bad": "BAD",
+"morning": "MORNING",
+"want": "WANT",
+"need": "NEED",
+"help": "HELP",
+"understand": "UNDERSTAND",
+"know": "KNOW",
+"learn": "LEARN",
+"sign": "SIGN",
+"language": "LANGUAGE",
+"yes": "YES",
+"no": "NO",
+"not": "NOT",
+"today": "TODAY",
+"tomorrow": "TOMORROW",
+"yesterday": "YESTERDAY",
+"now": "NOW",
+"later": "LATER",
+"week": "WEEK",
+"ix-me": "IX-ME",
+"ix-you": "IX-YOU",
+"ix-he": "IX-HE",
+"ix-she": "IX-SHE",
+"ix-we": "IX-WE",
+"ix-they": "IX-THEY",
+"poss-me": "POSS-ME",
+"poss-you": "POSS-YOU",
+"who": "WHO",
+"what": "WHAT",
+"when": "WHEN",
+"where": "WHERE",
+"why": "WHY",
+"how": "HOW",
+"go": "GO",
+"come": "COME",
+"eat": "EAT",
+"food": "EAT",
+"drink": "DRINK",
+"sleep": "SLEEP",
+"work": "WORK",
+"job": "WORK",
+"play": "PLAY",
+"see": "SEE",
+"look": "LOOK",
+"give": "GIVE",
+"take": "TAKE",
+"make": "MAKE",
+"like": "LIKE",
+"love": "LOVE",
+"have": "HAVE",
+"get": "GET",
+"buy": "BUY",
+"read": "READ",
+"write": "WRITE",
+"speak": "SPEAK",
+"talk": "TALK",
+"tell": "TELL",
+"ask": "ASK",
+"call": "CALL",
+"meet": "MEET",
+"live": "LIVE",
+"think": "THINK",
+"feel": "FEEL",
+"finish": "FINISH",
+"start": "START",
+"stop": "STOP",
+"open": "OPEN",
+"close": "CLOSE",
+"wait": "WAIT",
+"run": "RUN",
+"walk": "WALK",
+"drive": "DRIVE",
+"cook": "COOK",
+"study": "STUDY",
+"teach": "TEACH",
+"watch": "WATCH",
+"listen": "LISTEN",
+"sit": "SIT",
+"stand": "STAND",
+"find": "FIND",
+"remember": "REMEMBER",
+"forget": "FORGET",
+"try": "TRY",
+"use": "USE",
+"pay": "PAY",
+"bring": "BRING",
+"send": "SEND",
+"visit": "VISIT",
+"travel": "TRAVEL",
+"wash": "WASH",
+"clean": "CLEAN",
+"dance": "DANCE",
+"sing": "SING",
+"swim": "SWIM",
+"win": "WIN",
+"change": "CHANGE",
+"believe": "BELIEVE",
+"hope": "HOPE",
+"worry": "WORRY",
+"can": "CAN",
+"will": "FUTURE",
+"must": "MUST",
+"should": "SHOULD",
+"cry": "CRY",
+"laugh": "LAUGH",
+"smile": "SMILE",
+"water": "WATER",
+"home": "HOME",
+"house": "HOUSE",
+"school": "SCHOOL",
+"book": "BOOK",
+"phone": "TELEPHONE",
+"computer": "COMPUTER",
+"car": "CAR",
+"bus": "BUS",
+"train": "TRAIN",
+"money": "MONEY",
+"friend": "FRIEND",
+"family": "FAMILY",
+"mother": "MOTHER",
+"father": "FATHER",
+"sister": "SISTER",
+"brother": "BROTHER",
+"baby": "BABY",
+"child": "CHILD",
+"children": "CHILDREN",
+"teacher": "TEACHER",
+"student": "STUDENT",
+"doctor": "DOCTOR",
+"nurse": "NURSE",
+"hospital": "HOSPITAL",
+"day": "DAY",
+"time": "TIME",
+"year": "YEAR",
+"month": "MONTH",
+"city": "CITY",
+"country": "COUNTRY",
+"world": "WORLD",
+"store": "SHOP",
+"office": "OFFICE",
+"class": "CLASS",
+"coffee": "COFFEE",
+"tea": "TEA",
+"milk": "MILK",
+"apple": "APPLE",
+"dog": "DOG",
+"cat": "CAT",
+"bathroom": "BATHROOM",
+"door": "DOOR",
+"table": "TABLE",
+"music": "MUSIC",
+"movie": "MOVIE",
+"game": "GAME",
+"party": "PARTY",
+"birthday": "BIRTHDAY",
+"question": "QUESTION",
+"problem": "PROBLEM",
+"weather": "WEATHER",
+"rain": "RAIN",
+"snow": "SNOW",
+"people": "PEOPLE",
+"man": "MAN",
+"woman": "WOMAN",
+"boy": "BOY",
+"girl": "GIRL",
+"college": "COLLEGE",
+"university": "UNIVERSITY",
+"library": "LIBRARY",
+"restaurant": "RESTAURANT",
+"airport": "AIRPORT",
+"church": "CHURCH",
+"bed": "BED",
+"meeting": "MEETING",
+"happy": "HAPPY",
+"sad": "SAD",
+"tired": "TIRED",
+"hungry": "HUNGRY",
+"thirsty": "THIRSTY",
+"sick": "SICK",
+"hot": "HOT",
+"cold": "COLD",
+"big": "BIG",
+"small": "SMALL",
+"new": "NEW",
+"old": "OLD",
+"beautiful": "BEAUTIFUL",
+"nice": "NICE",
+"fine": "FINE",
+"busy": "BUSY",
+"ready": "READY",
+"important": "IMPORTANT",
+"easy": "EASY",
+"hard": "HARD",
+"fast": "FAST",
+"slow": "SLOW",
+"right": "RIGHT",
+"wrong": "WRONG",
+"same": "SAME",
+"different": "DIFFERENT",
+"more": "MORE",
+"many": "MANY",
+"all": "ALL",
+"again": "AGAIN",
+"also": "ALSO",
+"here": "HERE",
+"there": "THERE",
+"every": "EVERY",
+"deaf": "DEAF",
+"hearing": "HEARING",
+"interpreter": "INTERPRETER",
+"afternoon": "AFTERNOON",
+"soon": "SOON",
+"always": "ALWAYS",
+"never": "NEVER",
+"sometimes": "SOMETIMES",
+"one": "ONE",
+"four": "FOUR",
+"five": "FIVE",
+"six": "SIX",
+"seven": "SEVEN",
+"eight": "EIGHT",
+"nine": "NINE",
+"ten": "TEN",
+"1": "ONE",
+"4": "FOUR",
+"5": "FIVE",
+"6": "SIX",
+"7": "SEVEN",
+"8": "EIGHT",
+"9": "NINE",
+"10": "TEN"
+}
+}

@@ -1,0 +1,174 @@
+{
+ "cv": "Robin Sample\nLantern City, Exampleland\nrobin@example.com | 555 010 0199\n\nSUMMARY\nBackend engineer who likes small, tidy services.\n\nWORK EXPERIENCE\nPaper Kite Labs    March 2022 - Present\nSoftware Engineer\n- Built order services in Python and SQL that serve 40 shops\n- Packed every service in Docker, so a release takes minutes\n- Wrote tests that run on each change with GitHub Actions\nBlue Teapot    June 2019 - February 2022\nJunior Developer\n- Kept the menu API running and moved it to PostgreSQL\n- Mentoring for two interns\n\nEDUCATION\nLantern City University  GPA 3.6\nBSc Computer Science, 2015 - 2019\n\nSKILLS\nLanguages: Python, SQL, JavaScript\nFrameworks: Flask, FastAPI\nTools: Git, Docker, AWS\n",
+ "read": {
+  "name": "Robin Sample",
+  "email": "robin@example.com",
+  "phone": "555 010 0199",
+  "location": "Lantern City, Exampleland",
+  "linkedin": "",
+  "summary": "Software Engineer with 7+ years of experience. Skilled in Python, SQL, JavaScript, github actions, postgresql, Flask. Built order services in Python and SQL that serve 40 shops.",
+  "experience_years": 7,
+  "current_title": "Software Engineer",
+  "technical_skills": [
+   "Python",
+   "SQL",
+   "JavaScript",
+   "github actions",
+   "postgresql"
+  ],
+  "soft_skills": [
+   "mentoring"
+  ],
+  "tools": [
+   "Git",
+   "Docker",
+   "AWS"
+  ],
+  "languages": [],
+  "frameworks": [
+   "Flask",
+   "FastAPI"
+  ],
+  "certifications": [],
+  "education": [
+   {
+    "institution": "Lantern City University",
+    "degree": "BSc Computer Science, 2015 - 2019",
+    "year": "2015 – 2019",
+    "gpa": "GPA 3.6"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Software Engineer",
+    "company": "Paper Kite Labs",
+    "duration": "March 2022 - Present",
+    "tenure": "4y 9m",
+    "achievements": [
+     "Built order services in Python and SQL that serve 40 shops",
+     "Packed every service in Docker, so a release takes minutes",
+     "Wrote tests that run on each change with GitHub Actions"
+    ],
+    "location": ""
+   },
+   {
+    "title": "Junior Developer",
+    "company": "Blue Teapot",
+    "duration": "June 2019 - February 2022",
+    "tenure": "2y 8m",
+    "achievements": [
+     "Kept the menu API running and moved it to PostgreSQL",
+     "Mentoring for two interns"
+    ],
+    "location": ""
+   }
+  ],
+  "projects": [],
+  "all_keywords": [
+   "aws",
+   "docker",
+   "fastapi",
+   "flask",
+   "git",
+   "github actions",
+   "javascript",
+   "mentoring",
+   "postgresql",
+   "python",
+   "sql"
+  ],
+  "_fallback": true
+ },
+ "form": [
+  [
+   "First name",
+   "Robin",
+   "fill"
+  ],
+  [
+   "Email address",
+   "robin@example.com",
+   "fill"
+  ],
+  [
+   "Mobile phone",
+   "555 010 0199",
+   "fill"
+  ],
+  [
+   "City",
+   "Lantern City",
+   "fill"
+  ],
+  [
+   "Current company",
+   "Paper Kite Labs",
+   "fill"
+  ],
+  [
+   "Years of experience with Python",
+   "5",
+   "fill"
+  ],
+  [
+   "Will you now or in the future require visa sponsorship?",
+   "",
+   "stop"
+  ],
+  [
+   "Why do you want this job?",
+   "",
+   "stop"
+  ]
+ ],
+ "pdf": {
+  "pages": 1,
+  "pictures": 0,
+  "tables": 0,
+  "text": "Robin Sample\nrobin@example.com | 555 010 0199 | Lantern City, Exampleland\nPROFESSIONAL SUMMARY\nSoftware Engineer with 7+ years of experience. Skilled in Python, SQL, JavaScript, github actions, postgresql, Flask.\nBuilt order services in Python and SQL that serve 40 shops.\nSKILLS\nTechnical: Python, SQL, JavaScript, github actions, postgresql, Flask, FastAPI, Git, Docker, AWS\nSoft Skills: mentoring\nWORK EXPERIENCE\nSoftware Engineer — Paper Kite Labs\nMarch 2022 - Present\n– Built order services in Python and SQL that serve 40 shops\n– Packed every service in Docker, so a release takes minutes\n– Wrote tests that run on each change with GitHub Actions\nJunior Developer — Blue Teapot\nJune 2019 - February 2022\n– Kept the menu API running and moved it to PostgreSQL\n– Mentoring for two interns\nEDUCATION\nBSc Computer Science, 2015 - 2019 — Lantern City University 2015 – 2019"
+ },
+ "tests": [
+  [
+   "Parser",
+   5
+  ],
+  [
+   "Profile",
+   16
+  ],
+  [
+   "AI client",
+   9
+  ],
+  [
+   "Optimizer",
+   23
+  ],
+  [
+   "Forms",
+   47
+  ],
+  [
+   "App",
+   28
+  ]
+ ],
+ "states": [
+  "idle",
+  "logging_in",
+  "navigating",
+  "filling",
+  "reviewing",
+  "waiting_approval",
+  "submitting",
+  "needs_you",
+  "done",
+  "failed",
+  "skipped"
+ ],
+ "models": [
+  "models/gemini-2.5-flash",
+  "models/gemini-2.0-flash",
+  "models/gemini-2.0-flash-lite"
+ ]
+}
