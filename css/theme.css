@@ -18,6 +18,17 @@
 /* touch: no grey flash, no waiting to see if a second tap is coming */
 a, button, input, label, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
+/* a finger gets about 44px to hit, however small the thing looks */
+@media (pointer: coarse) {
+  :is(.btn, .cart, .legend__b, .says__b, .work__cap h3 a, .top__links a, .bow--letter, .legend__shake) { position: relative; }
+  :is(.btn, .cart, .legend__b, .says__b, .work__cap h3 a, .top__links a, .bow, .views__btn, .legend__shake)::before { content: ""; position: absolute; inset: var(--reach, -4px) 0; }
+  .views__btn::before { inset: -5px; }
+  .work__cap h3 a { --reach: -9px; }
+  .top__links a { --reach: -11px; }
+  input[type="range"] { height: 2.75rem; margin-block: -0.6rem; }
+  select { min-height: 2.75rem; }
+}
+
 /* going from one page to another fades instead of blinking */
 @view-transition { navigation: auto; }
 ::view-transition-group(root) { animation-duration: 0.28s; }
