@@ -50,7 +50,7 @@ export function createPit(root, list, hoop, { still = false, tips, onSwish = () 
     list.classList.add('pit--still');
     measure();
     window.addEventListener('resize', measure);
-  }
+  } else list.classList.add('pit--waiting');          // out of sight until they drop in, or they would sit in a heap in the corner
 
   /* ---- the world ---- */
   function scatter() {
@@ -258,8 +258,10 @@ export function createPit(root, list, hoop, { still = false, tips, onSwish = () 
       running = on;
       if (still) return;
       if (on) {
-        if (!dropped) { dropped = true; measure(); scatter(); }
+        const first = !dropped;
+        if (first) { dropped = true; measure(); scatter(); }
         wake();
+        if (first) requestAnimationFrame(() => requestAnimationFrame(() => list.classList.remove('pit--waiting')));
       } else stop();
     },
     filter(g) {

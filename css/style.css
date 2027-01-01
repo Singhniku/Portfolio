@@ -494,6 +494,7 @@ border: 1.5px solid #dc9584; background:
 .ball:active { cursor: grabbing; }
 .ball:hover, .ball.is-picked { background: var(--rose) !important; color: var(--on-rose); z-index: 2; }
 .ball:focus-visible { border-radius: 50%; outline-offset: 2px; z-index: 3; }
+.pit--waiting .ball { visibility: hidden; }
 .ball.is-dim { pointer-events: none; }
 .ball.is-dim span { opacity: 0; }
 /* no physics (reduced motion): the same balls, simply laid out */
@@ -569,6 +570,7 @@ border: 1.5px solid #dc9584; background:
 .js .mail:not(.is-open) .mail__letter > * { visibility: hidden; }
 .js .mail.is-open .mail__letter { translate: 0 -34% !important; }
 .mail.is-open { rotate: 0deg; }
+.mail.is-open .mail__btn { top: 62%; }          /* below the letter, or it would take the taps meant for its buttons */
 .mail.is-open .mail__flap { scale: 1 -0.62; z-index: 1; }
 .mail.is-open .mail__seal { scale: 0; }
 .mail:not(.is-open):has(.mail__btn:hover) { rotate: 2deg; }

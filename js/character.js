@@ -335,9 +335,10 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
     dance: { look: 'stage', bangles: true, flower: true, mouth: 'wide' }, yoga: { look: 'dawn' },
   };
   let baseMouth = 'soft';
+  let packed = true;                     // until the other outfits arrive, she keeps on what she came in
   function wear(name) {
     const o = OUTFIT[name] || OUTFIT.work;
-    const on = new Set([...ALWAYS, ...LOOKS[o.look].split(' ')]);
+    const on = new Set([...ALWAYS, ...LOOKS[packed ? 'office' : o.look].split(' ')]);
     for (const [n, p] of Object.entries(parts)) p.visible = on.has(n);
     baseMouth = o.mouth || 'soft';
     pole.visible = !!o.pole;
@@ -947,7 +948,13 @@ export async function createCharacter(host, { reduced = false, onScene = () => {
 
   resize();
   show('work');
+  await renderer.compileAsync(scene, camera);      // ready before the first frame, so she doesn't arrive with a stutter
   start();
+  model.wardrobe().then(() => renderer.compileAsync(scene, camera)).then(() => {
+    packed = false;
+    wear(sceneName);
+    if (reduced) settle();
+  }).catch((e) => console.warn('Her other clothes could not be loaded:', e));
 
   return {
     mood,

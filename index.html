@@ -20,7 +20,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+  <!-- the page starts in the stand-in letters and never waits for these -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap"></noscript>
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
@@ -28,6 +31,24 @@
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.min.js" } }
   </script>
+  <!-- everything she needs to appear, asked for at once -->
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/character.js">
+  <link rel="modulepreload" href="js/model.js">
+  <link rel="modulepreload" href="js/face.js">
+  <link rel="modulepreload" href="js/sky.js">
+  <link rel="modulepreload" href="js/reveal.js">
+  <link rel="modulepreload" href="js/pit.js">
+  <link rel="modulepreload" href="js/reels.js">
+  <link rel="modulepreload" href="js/arcade.js">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="modulepreload" href="vendor/three.core.js">
+  <link rel="preload" as="fetch" crossorigin href="assets/her/her.bin">
+  <link rel="preload" as="image" href="assets/her/face.webp">
+  <link rel="preload" as="image" crossorigin href="assets/her/hair.webp">
+  <link rel="preload" as="image" crossorigin href="assets/her/skin.webp">
+  <link rel="preload" as="image" crossorigin href="assets/her/blouse.webp">
+  <link rel="preload" as="image" crossorigin href="assets/her/wide.webp">
 </head>
 <body data-room="top">
   <a class="skip" href="#main">Skip to content</a>

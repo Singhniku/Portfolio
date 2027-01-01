@@ -52,16 +52,16 @@ export function drawReliability(host, db) {
   // Grid and axes.
   for (let v = 0; v <= 1.0001; v += 0.25) {
     svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--rule)' }));
-    const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11 });
+    const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 13 });
     t.textContent = fmtPct(v);
     svg.append(t);
   }
   for (const k of ks) {
-    const t = el('text', { x: x(k), y: H - m.b + 20, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11 });
+    const t = el('text', { x: x(k), y: H - m.b + 20, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 13 });
     t.textContent = `k = ${k}`;
     svg.append(t);
   }
-  const ax = el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 11 });
+  const ax = el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 13 });
   ax.textContent = 'tries that all have to work';
   svg.append(ax);
 
@@ -89,9 +89,9 @@ export function drawReliability(host, db) {
 
     const last = pts[pts.length - 1];
     let ly = y(last.value) + 4;
-    while (used.some((v) => Math.abs(v - ly) < 15)) ly += 15;   // never let two labels sit on top of each other
+    while (used.some((v) => Math.abs(v - ly) < 16)) ly -= 16;   // never on top of each other, and never down among the numbers of the axis
     used.push(ly);
-    const lab = el('text', { x: W - m.r + 12, y: ly, fill: colour, 'font-size': 12 });
+    const lab = el('text', { x: W - m.r + 12, y: ly, fill: colour, 'font-size': 13 });
     lab.textContent = shortAgent(a.agent_id);
     svg.append(lab);
     svg.append(el('line', { x1: x(last.k) + 5, x2: W - m.r + 8, y1: y(last.value), y2: ly - 4, stroke: colour, opacity: 0.4 }));
@@ -159,7 +159,7 @@ export function drawComparisons(host, db) {
       svg.append(el('line', { x1: sx(v ?? 0), x2: sx(v ?? 0), y1: H / 2 - 7, y2: H / 2 + 7, stroke: colour, 'stroke-width': 2, opacity: sig ? 0.9 : 0.5 }));
     }
     svg.append(el('circle', { cx: sx(r.delta ?? 0), cy: H / 2, r: 5, fill: colour }));
-    const zero = el('text', { x: mid, y: H - 1, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 10 });
+    const zero = el('text', { x: mid, y: H - 1, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 13 });
     zero.textContent = 'no difference';
     svg.append(zero);
 
@@ -240,20 +240,20 @@ export function gateView(chartHost, readHost, db) {
 
     for (let v = 0; v <= 1.0001; v += 0.25) {
       svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--rule)' }));
-      const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11 });
+      const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 13 });
       t.textContent = fmtPct(v);
       svg.append(t);
     }
     for (let v = 0; v <= maxH + 1e-9; v += 0.25) {
-      const t = el('text', { x: x(v), y: H - m.b + 20, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11 });
+      const t = el('text', { x: x(v), y: H - m.b + 20, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 13 });
       t.textContent = v.toFixed(2);
       svg.append(t);
     }
-    const ax = el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 11 });
+    const ax = el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle', fill: 'var(--null)', 'font-size': 13 });
     ax.textContent = 'times a person steps in, per job';
     svg.append(ax);
-    const ay = el('text', { x: 14, y: (m.t + H - m.b) / 2, fill: 'var(--null)', 'font-size': 11,
-      transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' });
+    const ay = el('text', { x: 12, y: (m.t + H - m.b) / 2, fill: 'var(--null)', 'font-size': 13,
+      transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' });
     ay.textContent = 'jobs still done right';
     svg.append(ay);
 

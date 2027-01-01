@@ -2,7 +2,10 @@
 
    She was modelled in Blender from her portrait: the same outlines, wrapped in
    the same paint. The file holds shapes, bones and weights, squeezed with gzip,
-   so the browser unpacks it itself and no model loader is needed. */
+   so the browser unpacks it itself and no model loader is needed.
+
+   It comes in two: her, dressed for the desk, and then the other four outfits,
+   which are fetched once she is on screen. */
 
 import * as THREE from 'three';
 import { makeFace } from './face.js';
@@ -96,7 +99,8 @@ export const LINE = { value: 0.006 };
 /* How far each cloth darkens as it turns from the light. */
 const SHADE = { hair: [0.74, 0.68, 0.7], blouse: [0.7, 0.68, 0.76], skin: [0.92, 0.79, 0.74], face: [0.93, 0.82, 0.77] };
 const CLOTH = [0.84, 0.78, 0.74];
-const PAINT = ['hair', 'skin', 'blouse', 'sweater', 'tee', 'kurti', 'henley', 'wide', 'jeans', 'jogger', 'skirt'];
+const PAINT = ['hair', 'skin', 'blouse', 'wide'];
+const PAINT_LATER = ['sweater', 'tee', 'kurti', 'henley', 'jeans', 'jogger', 'skirt'];
 
 export async function loadNikita() {
   const tex = async (name) => {
@@ -123,22 +127,30 @@ export async function loadNikita() {
   group.add(bones[0]);
 
   const parts = {};
-  for (const m of file.meshes) {
-    const flat = m.tex.startsWith('#');
-    const mat = paint(flat ? null : maps[m.tex], flat ? m.tex : 0xffffff, SHADE[m.tex] || CLOTH, m.tex === 'hair' ? THREE.DoubleSide : THREE.FrontSide);
-    const mesh = new THREE.SkinnedMesh(m.geometry, mat);
-    mesh.bind(skeleton, new THREE.Matrix4());
-    mesh.frustumCulled = false;
-    mesh.castShadow = true;
-    if (m.ink) {
-      const line = new THREE.SkinnedMesh(m.geometry, ink(m.ink));
-      line.bind(skeleton, new THREE.Matrix4());
-      line.frustumCulled = false;
-      mesh.add(line);
+  function sew(meshes) {
+    for (const m of meshes) {
+      const flat = m.tex.startsWith('#');
+      const mat = paint(flat ? null : maps[m.tex], flat ? m.tex : 0xffffff, SHADE[m.tex] || CLOTH, m.tex === 'hair' ? THREE.DoubleSide : THREE.FrontSide);
+      const mesh = new THREE.SkinnedMesh(m.geometry, mat);
+      mesh.bind(skeleton, new THREE.Matrix4());
+      mesh.frustumCulled = false;
+      mesh.castShadow = true;
+      if (m.ink) {
+        const line = new THREE.SkinnedMesh(m.geometry, ink(m.ink));
+        line.bind(skeleton, new THREE.Matrix4());
+        line.frustumCulled = false;
+        mesh.add(line);
+      }
+      group.add(mesh);
+      parts[m.name] = mesh;
     }
-    group.add(mesh);
-    parts[m.name] = mesh;
+  }
+  sew(file.meshes);
+  async function wardrobe() {
+    const [more, ...cloth2] = await Promise.all([unpack(new URL('wardrobe.bin', HERE)), ...PAINT_LATER.map(tex)]);
+    PAINT_LATER.forEach((n, i) => { maps[n] = cloth2[i]; });
+    sew(more.meshes);
   }
   const bone = Object.fromEntries(bones.map((b) => [b.name, b]));
-  return { group, bone, parts, face, rest: Object.fromEntries(file.bones.map(([n, , p]) => [n, p])) };
+  return { group, bone, parts, face, wardrobe, rest: Object.fromEntries(file.bones.map(([n, , p]) => [n, p])) };
 }
