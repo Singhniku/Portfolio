@@ -61,13 +61,23 @@ const L = {
   U: [UP, UP, FIST, FIST, 'front', { fan: [1, 1, 0, 0] }],
   V: [UP, UP, FIST, FIST, 'front', { fan: [13, -10, 0, 0] }],
   W: [UP, UP, UP, [70, 92, 50], 'W', { fan: [14, 0, -14, 0] }],
-  X: [HOOK, FIST, FIST, FIST, 'front'],
+  X: [HOOK, FIST, FIST, FIST, 'front', { turn: [0, 50, 0] }],
   Y: [FIST, FIST, FIST, UP, 'out', { fan: [0, 0, 0, -20] }],
   Z: [UP, FIST, FIST, FIST, 'front', { move: 'Z' }],
 };
+/* Numbers, palm out, the way a phone number is spelled. */
+const TUCK = [62, 84, 46];
+Object.assign(T, { pinky: [[0.5, -0.1, 0.54], [-0.3, 0.16, 0.78]], third: [[0.56, -0.08, 0.58], [-0.06, 0.2, 0.9]], second: [[0.62, -0.04, 0.62], [0.18, 0.26, 0.98]] });
+const N = {
+  0: L.O, 1: [UP, FIST, FIST, FIST, 'front'], 2: L.V, 3: [UP, UP, FIST, FIST, 'out', { fan: [10, -7, 0, 0] }], 4: [UP, UP, UP, UP, 'palm', { fan: [13, 4, -5, -15] }], 5: [UP, UP, UP, UP, 'out', { fan: [13, 4, -5, -15] }],
+  6: [UP, UP, UP, TUCK, 'pinky', { fan: [13, 1, -11, 0] }], 7: [UP, UP, TUCK, UP, 'third', { fan: [10, 2, 0, -13] }], 8: [UP, TUCK, UP, UP, 'second', { fan: [8, 0, -6, -15] }], 9: L.F,
+};
+/* Not letters: pointing to somebody at the side (he, she, it), and an open hand turned to them (his, her). */
+const G = { point: [UP, FIST, FIST, FIST, 'front', { turn: BACK_RIGHT, move: 'point' }], open: [UP, UP, UP, UP, 'side', { turn: [0, 52, 0], move: 'open' }] };
 const REST = [[8, 14, 8], [6, 12, 8], [8, 14, 8], [12, 16, 10], 'out', { fan: [9, 2, -6, -15] }];
 const ILY = [UP, FIST, FIST, UP, 'out', { fan: [4, 0, 0, -10] }];
 export const LETTERS = Object.keys(L);
+export const DIGITS = Object.keys(N);
 
 export function makeHand(parent, at = [0, 0, 0], { scale = 1, skin = HUE.skin, sleeve = '#8dbdb3' } = {}) {
   const g = group(parent, at); g.scale.setScalar(scale);
@@ -107,14 +117,14 @@ export function makeHand(parent, at = [0, 0, 0], { scale = 1, skin = HUE.skin, s
     wrist.quaternion.copy(now.q);
   }
   g.pose = (name, snap = false) => {
-    want = read(name === 'rest' ? REST : name === 'ily' ? ILY : L[name] || REST); move = want.move; mt = 0;
+    want = read(name === 'rest' ? REST : name === 'ily' ? ILY : L[name] || N[name] || G[name] || REST); move = want.move; mt = 0;
     if (snap || !now.a.length) {
       now.a = want.a.map((x) => [...x]); now.fan = [...want.fan]; now.z = want.cross ? [0.14, -0.1] : [0, 0];
       now.mid.set(...want.th[0]); now.tip.set(...want.th[1]); now.q.copy(facing(want)); apply();
     }
   };
   /* J and Z are drawn in the air as if on a board in front of the signer, so you see them mirrored. */
-  const path = { J: [[0, 0.1], [0, -0.5], [0.25, -0.8], [0.6, -0.5]], Z: [[0.5, 0.35], [-0.5, 0.35], [0.5, -0.4], [-0.5, -0.4]] };
+  const path = { J: [[0, 0.1], [0, -0.5], [0.25, -0.8], [0.6, -0.5]], Z: [[0.5, 0.35], [-0.5, 0.35], [0.5, -0.4], [-0.5, -0.4]], point: [[-0.3, 0], [0.12, 0], [-0.04, 0], [0.12, 0]], open: [[-0.35, 0], [0.25, 0.05], [0, 0], [0.25, 0.05]] };
   g.tick = (dt, speed = 11) => {
     if (!want) return;
     const k = Math.min(1, dt * speed);

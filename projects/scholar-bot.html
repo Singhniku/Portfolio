@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>scholar-bot, by Nikita Singh</title>
+  <meta name="description" content="A job-search robot that reads a résumé, ranks jobs and fills in the form, then waits until you say yes.">
+  <meta property="og:title" content="scholar-bot"><meta property="og:description" content="A job-search robot that asks before it sends anything.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <script>try{var t=JSON.parse(localStorage.getItem('nikita-theme')||'{}'),m=t.mode||'auto';document.documentElement.dataset.theme=(m==='dark'||(m==='custom'&&t.base==='dark')||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+  <link rel="stylesheet" href="kit/kit.css">
+  <link rel="stylesheet" href="scholar/scholar.css">
+  <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+  <script src="../vendor/gsap.min.js" defer></script>
+</head>
+<body>
+<main id="main">
+  <section class="page on" id="overview" data-group="Start here" data-title="Overview" data-keys="approve skip button robot" data-try="Wait for the button to rise, then press Approve or Skip.">
+    <h1 class="hero">A job-search robot that asks first</h1>
+    <p class="lead">My robot reads a résumé, ranks jobs and fills in the form. Then it waits until you say yes.</p>
+    <div data-w="overview"></div>
+  </section>
+
+  <section class="page" id="reading" data-group="What the robot does" data-title="Reading a résumé" data-keys="parse pdf scan ocr extract facts" data-try="Cover a line of the résumé and see what goes missing.">
+    <h1>What it reads from a résumé</h1>
+    <p class="lead">It turns a page of text into facts it can use: who, where, which skills and how many years.</p>
+    <div data-w="reading"></div>
+    <details class="hood"><summary>How it reads</summary><p>PDFs are read as text, and scans, photos and drawings go through text recognition first. With an AI key, a model picks out the facts. Without one, fixed rules do it, and this page shows what those rules found on 1 January 2027.</p></details>
+  </section>
+
+  <section class="page" id="scoring" data-group="What the robot does" data-title="Scoring a job" data-keys="match rank formula points required preferred keywords years" data-try="Press a skill to take it off the résumé.">
+    <h1>One marble for every point</h1>
+    <p class="lead">The AI lists what a job asks for. Plain arithmetic turns that list into a score out of 100.</p>
+    <div data-w="scoring"></div>
+    <details class="hood"><summary>The exact sum</summary><p>Required skills are worth 70 points, preferred skills 20, keywords 10 and years of experience 10. That could make 110, so the score stops at 100. Without an AI key, the score is the share of the skills in the post that are on the résumé.</p></details>
+  </section>
+
+  <section class="page" id="tailoring" data-group="What the robot does" data-title="Tailoring the résumé" data-keys="rewrite ai optimize invent added keywords" data-try="Let the AI forget something, then let it make something up.">
+    <h1>New words, same facts</h1>
+    <p class="lead">An AI rewrites the résumé in the job’s own words. Its first rule is to use only what is already there.</p>
+    <div data-w="tailoring"></div>
+    <details class="hood"><summary>What the code can and can’t promise</summary><p>The rule is an instruction to the AI, and code can’t prove that it was followed. The app puts back sections the AI drops and lists added skill words, but an invented sentence would only be caught by reading the new résumé. The AI replies on this page are examples, and the app’s own code decided what happened to them.</p></details>
+  </section>
+
+  <section class="page" id="form" data-group="What the robot does" data-title="Filling in the form" data-keys="visa sponsorship eligibility salary terms answer settings" data-try="Choose a question and see who has to answer it.">
+    <h1>It types what it knows, then stops</h1>
+    <p class="lead">Some answers are on the résumé. Anything personal or legal has to come from the person applying.</p>
+    <div data-w="form"></div>
+    <details class="hood"><summary>The full rule</summary><p>Questions about work permits, visas, citizenship, clearance, disability, veteran status, gender and ethnicity are answered only from what you set yourself. Salary, age and similar questions are never answered. One question it may not answer is enough to hand the whole application back.</p></details>
+  </section>
+
+  <section class="page" id="approval" data-group="What you do" data-title="The approval step" data-keys="approve skip timeout stop waiting states train signal" data-try="Approve the train, skip it or let the time run out.">
+    <h1>Nothing leaves without a yes</h1>
+    <p class="lead">Each application is a train that stops at a red signal. Only a person can let it through.</p>
+    <div data-w="approval"></div>
+    <details class="hood"><summary>Why one yes can’t open two gates</summary><p>The robot works in the background and waits until an answer arrives for that one application. An answer for anything that isn’t waiting right now is thrown away, so a late press can’t send the next one.</p></details>
+  </section>
+
+  <section class="page" id="how" data-group="Behind it" data-title="How it works" data-keys="architecture privacy demo mode key data computer" data-try="Change the mode, or press any box.">
+    <h1>What stays on your computer</h1>
+    <p class="lead">The app runs on your own computer. Change the mode to see what goes out and what stays.</p>
+    <div data-w="how"></div>
+  </section>
+
+  <section class="page" id="testing" data-group="Behind it" data-title="Tests and limits" data-keys="tests limits terms job sites fake browser" data-try="Run the tests, then press a group to see what it checks.">
+    <h1>128 small tests, no internet</h1>
+    <p class="lead">Each lamp is one automatic test. The network is blocked while they run, so no job site is ever contacted.</p>
+    <div data-w="testing"></div>
+    <h2>What can still go wrong</h2>
+    <div data-w="limits"></div>
+  </section>
+</main>
+<script type="module">
+import { start } from './kit/kit.js';
+const load = (file, name) => (root, page) => { import(`./scholar/${file}.js`).then((m) => m[name](root, page)).catch((e) => console.error(name, e)); };
+start({ id: 'scholar-bot', name: 'scholar-bot', home: '../', widgets: {
+  overview: load('overview', 'overview'), scoring: load('scoring', 'scoring'), approval: load('approval', 'approval'),
+  reading: load('paper', 'reading'), tailoring: load('paper', 'tailoring'), form: load('form', 'form'),
+  how: load('behind', 'how'), testing: load('behind', 'testing'), limits: load('behind', 'limits'),
+} });
+</script>
+</body></html>

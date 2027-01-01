@@ -1,5 +1,7 @@
 /* One look for every project page, taken from the Agent Reliability Lab's documentation:
    calm paper and ink by day, a soft evening by night, one font and one gap. */
+/* system letters stretched to Cabin's size, so nothing jumps when Cabin arrives */
+@font-face { font-family: "Cabin stand-in"; src: local("Helvetica Neue"), local("Arial"), local("Roboto"); size-adjust: 94%; ascent-override: 103%; descent-override: 27%; line-gap-override: 0%; }
 :root {
   --page: #fbf5ec; --panel: #ffffff; --panel-2: #f7efe3; --ink: #4a3a2e; --ink-2: #66523f;
   --line: #eaddcc; --wire: #cdb8a1; --accent: #a9625c; --accent-ink: #ffffff; --link: #8c4b45; --soft: #f0cfc6; --flow: #a9625c;
@@ -12,7 +14,7 @@
   --shadow: 0 1px 2px rgb(126 96 68 / .1), 0 8px 24px -10px rgb(126 96 68 / .22);
   --space: 1rem; --space-half: .5rem;
   --t-small: .875rem; --t-text: 1rem; --t-lead: 1.25rem; --t-big: 1.5rem; --t-title: clamp(2rem, 4vw, 2.5rem);
-  --f-body: "Cabin", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-body: "Cabin", "Cabin stand-in", -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -75,7 +77,7 @@ nav { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .themes button { flex: 1; border: 0; background: transparent; padding: var(--space-half); font-size: var(--t-small); }
 .themes button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 main { margin-left: 272px; padding: var(--space) var(--space) var(--space); max-width: 1180px; }
-.page { display: none; }
+.page { display: none; scroll-margin-top: 72px; }
 .page.on { display: block; animation: arrive .35s ease-out; }
 @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
 .pager { display: flex; justify-content: space-between; gap: var(--space); margin-top: var(--space); flex-wrap: wrap; }
@@ -318,5 +320,5 @@ pre { tab-size: 72px; font-variant-numeric: tabular-nums; }
 .space__keys button { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .space__keys button:focus-visible { position: static; clip-path: none; width: auto; height: auto; background: var(--panel); border: 2px solid var(--accent); border-radius: 10px; padding: var(--space-half); }
 .space--off::after { content: "This browser can't show 3D, but the rest of the page works."; position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space); text-align: center; color: var(--ink-2); }
-@media (max-width: 920px) { .topbar { min-height: 56px; } .navlink { min-height: 2.5rem; } .themes button { min-height: 2.5rem; } .railfoot > a, .more a, .more summary { min-height: 2.5rem; display: flex; align-items: center; } .rail { overflow-y: auto; } .rail nav { flex: none; overflow: visible; } }
+@media (max-width: 920px) { .topbar { min-height: 56px; } .topbar .brand { min-height: 2.5rem; padding-right: var(--space); } .navlink { min-height: 2.5rem; } .themes button { min-height: 2.5rem; } .railfoot > a, .more a, .more summary { min-height: 2.5rem; display: flex; align-items: center; } .rail { overflow-y: auto; } .rail nav { flex: none; overflow: visible; } }
 @media (max-width: 639px) { .space { height: min(var(--space-h, 430px), 380px); } }

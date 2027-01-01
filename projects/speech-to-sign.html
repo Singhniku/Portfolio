@@ -1,60 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Speech to sign, by Nikita Singh</title>
-  <meta name="description" content="Pick a sentence and follow it through seven steps, from speech to American Sign Language.">
-  <meta name="theme-color" content="#fbf5ec">
+  <meta name="description" content="Speak or type a sentence and get one video of it in American Sign Language.">
+  <meta property="og:title" content="Speech to sign"><meta property="og:description" content="Speak or type a sentence and get one video of it in American Sign Language.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap"></noscript>
-  <meta name="color-scheme" content="light dark">
-  <script src="../js/theme.js"></script>
-  <link rel="stylesheet" href="../css/theme.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="speech.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('nikita-theme')||'{}'),m=t.mode||'auto';document.documentElement.dataset.theme=(m==='dark'||(m==='custom'&&t.base==='dark')||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+  <link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="sign/sign.css">
+  <link rel="modulepreload" href="sign/main.js"><link rel="modulepreload" href="sign/try.js"><link rel="modulepreload" href="sign/film.js"><link rel="preload" href="data/sign-clips.json" as="fetch" crossorigin>
+  <script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+  <script src="../vendor/gsap.min.js" defer></script>
 </head>
-<body data-room="projects">
-  <div class="sky" aria-hidden="true">
-    <svg class="sky__cloud c1" viewBox="0 0 200 90"><path d="M30 80a26 26 0 0 1 4-52 40 40 0 0 1 74-8 30 30 0 0 1 44 20 21 21 0 0 1 14 40z"/></svg>
-    <svg class="sky__cloud c2" viewBox="0 0 200 90"><path d="M30 80a26 26 0 0 1 4-52 40 40 0 0 1 74-8 30 30 0 0 1 44 20 21 21 0 0 1 14 40z"/></svg>
-  </div>
-
-  <main class="lab">
-    <a class="round back" href="../index.html#projects" data-tip="Back to my projects" aria-label="Back to all projects"><svg class="ico ico--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></a>
-    <h1 class="lab__title">Speech to sign</h1>
-
-    <div class="says" role="group" aria-label="Pick something to say">
-      <button type="button" class="says__b" data-say="learn">“um, I I want to learn sign language please”</button>
-      <button type="button" class="says__b" data-say="name">“hello my name is Nikita”</button>
-      <button type="button" class="says__b" data-say="help">“we need help tomorrow”</button>
-    </div>
-
-    <p class="now" id="now" role="status"></p>
-    <div class="table" id="table">
-      <div class="wave" id="wave" aria-hidden="true"></div>
-      <ul class="tiles" id="tiles" aria-label="The sentence so far"></ul>
-    </div>
-
-    <ol class="line" id="line">
-      <li><button type="button" data-tip="Cuts the sound into small slices as you talk."><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="6" width="14" height="22" rx="7" fill="#e6aaa4"/><path d="M11 22c0 9 6 13 13 13s13-4 13-13M24 35v8M16 43h16" fill="none"/></svg><span>Listen</span></button></li>
-      <li><button type="button" data-tip="Keeps the slices where somebody is talking and drops the rest."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h4M17 16v16M24 9v30M31 16v16M36 24h4" fill="none"/></svg><span>Speech?</span></button></li>
-      <li><button type="button" data-tip="Turns the sound into words."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l4-12L32 8l8 8-20 20z" fill="#f4d795"/><path d="m27 13 8 8" fill="none"/></svg><span>Write</span></button></li>
-      <li><button type="button" data-tip="Takes out the ums, the stutters and the repeats."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6 20 26" fill="none"/><path d="M14 24h14l6 18H8z" fill="#b5c4a5"/><path d="M17 34v8M25 34v8" fill="none"/></svg><span>Tidy</span></button></li>
-      <li><button type="button" data-tip="Sign language has its own grammar, so small words go and time comes first."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17h26l-7-8M40 31H14l7 8" fill="none"/></svg><span>Translate</span></button></li>
-      <li><button type="button" data-tip="Picks a clip for each word. If there isn’t one, it spells the word out by hand."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 24V12a3 3 0 0 1 6 0V8a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v5a3 3 0 0 1 6 0v14c0 8-5 12-12 12-6 0-9-3-12-8l-6-9c-1-3 3-5 5-2z" fill="#e9b184"/></svg><span>Choose</span></button></li>
-      <li><button type="button" data-tip="Plays them in order. If it runs late, you see a caption instead."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8v32l26-16z" fill="#cfc7e0"/></svg><span>Play</span></button></li>
-    </ol>
-
-    <p class="small">For now, every step follows simple rules. I want to swap in trained models next.</p>
-  </main>
-
-  <p class="tip" id="tip" role="tooltip" hidden></p>
-  <script src="../vendor/gsap.min.js"></script>
-  <script type="module" src="speech.js"></script>
-</body>
-</html>
+<body>
+<main id="main">
+  <section class="page on" id="try" data-group="Start here" data-title="Try it" data-keys="translator speak type video save microphone home" data-try="Press an example, then press one of the small pictures.">
+    <h1 class="hero">Say it, then watch it signed</h1>
+    <p class="lead">Speak or type a sentence, and get one video of it in American Sign Language.</p>
+    <div data-w="translator"></div>
+    <p class="cite"><b>Sign videos:</b> ASL Signbank (ASL Signbank, 2026). Hochgesang, J. A., Crasborn, O., &amp; Lillo-Martin, D. (2017–2026). <a href="https://aslsignbank.com">aslsignbank.com</a>, <a href="https://doi.org/10.6084/m9.figshare.9741788">doi:10.6084/m9.figshare.9741788</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Changes: made smaller (360 pixels high), sound removed, trimmed, cropped and joined into one video with captions. A video you save carries the same license.</p>
+  </section>
+  <section class="page" id="how" data-group="Start here" data-title="How it works" data-keys="steps pipeline architecture 3d machine" data-try="Pick a sentence, then press any machine.">
+    <h1>How a sentence becomes a video</h1>
+    <p class="lead">The words ride along a belt, and each machine does one small job.</p>
+    <div data-w="how"></div>
+  </section>
+  <section class="page" id="order" data-group="Look closer" data-title="Why the order changes" data-keys="grammar word order rules time question negation game" data-try="Drag the cards into sign order, then press Check.">
+    <h1>Signs have their own word order</h1>
+    <p class="lead">Time comes first, question words come last, and small words disappear.</p>
+    <div data-w="order"></div>
+  </section>
+  <section class="page" id="spell" data-group="Look closer" data-title="Fingerspelling" data-keys="alphabet letters hand name numbers 3d" data-try="Type your name, then drag the hand to turn it.">
+    <h1>Names are spelled by hand</h1>
+    <p class="lead">A word with no sign in the set is spelled, one letter at a time.</p>
+    <div data-w="spell"></div>
+  </section>
+  <section class="page" id="signs" data-group="Look closer" data-title="The sign dictionary" data-keys="vocabulary words clips list search signbank" data-try="Rest the pointer on a picture, or press it, to see the sign.">
+    <h1>Every sign the page knows</h1>
+    <p class="lead">There are 224 signs here, played from 223 ASL Signbank videos.</p>
+    <div data-w="signs"></div>
+  </section>
+  <section class="page" id="tests" data-group="Does it work?" data-title="How I tested it" data-keys="evaluation tests bleu accuracy results coverage" data-try="Press a lamp to see the sentence behind it.">
+    <h1>How I tested it</h1>
+    <p class="lead">Each lamp is one test sentence. It is green when the signs come out as expected.</p>
+    <div data-w="tests"></div>
+  </section>
+  <section class="page" id="limits" data-group="Does it work?" data-title="What it can’t do yet" data-keys="limits limitations face grammar movement deaf signer review" data-try="Press a dashed shape to see what belongs there.">
+    <h1>What it can’t do yet</h1>
+    <p class="lead">Everything drawn with a dashed line is missing from the video.</p>
+    <div data-w="limits"></div>
+  </section>
+</main>
+<script type="module" src="sign/main.js"></script>
+</body></html>

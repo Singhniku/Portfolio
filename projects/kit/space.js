@@ -1,6 +1,5 @@
 /* A 3D board. It draws only while its page is open and the board is on the screen,
-   gives its graphics memory back when you leave the page, fits itself to phones, and
-   stands still for people who ask for less motion.
+   fits itself to phones, and stands still for people who ask for less motion.
 
      const S = space(root, { alt: 'A robot reads a question', wide: 12, high: 6, look: [0, 1.4, 0], from: [0, 4, 14] });
      robot(S.scene, [0, 0, 0]);                       // things from toy.js
@@ -62,7 +61,7 @@ export function space(root, { alt, height = 430, wide = 12, high = 6, look = [0,
   function draw() { if (!renderer) { dirty = true; return; } size(); place(); renderer.render(scene, camera); words(); dirty = false; }
   function frame(now) {
     raf = 0; if (!on || !renderer) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt;
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
     yaw += (goal - yaw) * Math.min(1, dt * 7);
     for (const f of ticks) f(dt, t);
     draw(); raf = requestAnimationFrame(frame);

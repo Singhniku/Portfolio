@@ -54,7 +54,7 @@ export function start({ id, name, home = '../', widgets = {}, arts = {}, extra =
   const rail = h('aside', { class: 'rail', id: 'rail', 'aria-label': 'Pages' }, brand(), h('div', { class: 'search' }, search), nav,
     h('div', { class: 'railfoot' }, tourButton(),
       h('div', { class: 'meter' }, h('div', { class: 'meterbar' }, fill), seenText),
-      h('div', { class: 'themes', role: 'group', 'aria-label': 'Day or night colours' }, modes),
+      h('div', { class: 'themes', role: 'group', 'aria-label': 'Day or night colors' }, modes),
       h('details', { class: 'more' }, h('summary', null, 'My other projects'), PROJECTS(home).filter(([k]) => k !== id).map(([, t, u]) => h('a', { href: u }, t))),
       extra.map(([t, u]) => h('a', { href: u, target: /\.pdf$/.test(u) ? '_blank' : null, rel: /\.pdf$/.test(u) ? 'noopener' : null }, t)),
       h('a', { class: 'back', href: `${home}#projects` }, icon('home'), 'Back to my portfolio')));
