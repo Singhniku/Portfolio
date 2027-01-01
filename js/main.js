@@ -103,10 +103,15 @@ function spotFor(room) {
   let spot = wide ? r.wide : side ? r.side : r.tall;
   // a short phone has less room between her desk and her name
   if (r === ROOMS.top && spot === r.tall && innerHeight < 720) spot = { ...spot, cy: 0.34, s: 0.35, w: 0.72 };
+  // a tablet held upright: a little higher and smaller, clear of her name and the buttons under it
+  if (r === ROOMS.top && spot === r.tall && innerWidth >= 600 && innerHeight >= 720) spot = { ...spot, cy: 0.33, s: 0.37 };
+  // and on a taller phone, a little smaller, with her head where it was and her feet clear of the buttons' row
+  else if (r === ROOMS.top && spot === r.tall && innerHeight >= 720) spot = innerWidth < 400 ? { ...spot, cy: 0.325, s: 0.34 } : { ...spot, cy: 0.34, s: 0.37 };      // narrower: three lines under her name
   if (!spot) return null;
   if (room === 'life' && side) return { ...spot, cx: clamp(SPOT_X[act], 0.27, 0.76) };
   if (room === 'life' && !wide && act === 'travel') return { ...spot, cy: 0.565, s: 0.34 };        // room above her for the windows
   if (room === 'life' && wide) return { ...spot, cx: clamp(SPOT_X[act], 0.21, 0.79) };
+  if (room === 'kit' && wide && innerWidth < 1180) return { ...spot, cy: 0.39 };      // the legend sits under its heading here
   return spot;
 }
 
@@ -168,7 +173,7 @@ const sun = $('sun');
 const SUN = {
   wide: { top: [0.445, 0.58], life: [0.6, 0.11], wall: [0.6, 0.12], projects: [0.5, 0.17], kit: [0.72, 0.19], play: [0.385, 0.2], contact: [0.46, 0.6] },
   tall: { top: [0.9, 0.55], life: [0.9, 0.46], wall: [0.8, 0.1], projects: [0.88, 0.1], kit: [0.44, 0.3], play: [0.84, 0.18], contact: [0.86, 0.5] },
-  side: { top: [0.46, 0.5], life: [0.5, 0.09], wall: [0.5, 0.1], projects: [0.52, 0.09], kit: [0.6, 0.27], play: [0.36, 0.13], contact: [0.5, 0.3] },
+  side: { top: [0.88, 0.6], life: [0.5, 0.09], wall: [0.5, 0.1], projects: [0.52, 0.09], kit: [0.6, 0.27], play: [0.36, 0.13], contact: [0.5, 0.3] },
 };
 function hangSun() {
   const [x, y] = (wideQuery.matches ? SUN.wide : sideQuery.matches ? SUN.side : SUN.tall)[here] || SUN.wide.top;

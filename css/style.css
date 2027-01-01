@@ -252,8 +252,8 @@ border: 1.5px solid #dc9584; background:
 /* ---------------- morning: hello ---------------- */
 
 .hello { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gutter) var(--dock); }
-/* as big as it can be with the badge above it and two lines below */
-.name { --n: min(11.6vw, 18.4svh, (100svh - var(--dock) - 21rem) / 2.05); font-weight: 700; font-size: var(--n); line-height: 0.95; letter-spacing: -0.02em; }
+/* as big as it can be with the badge above it, and two lines and the buttons below */
+.name { --n: min(11.6vw, 18.4svh, (100svh - var(--dock) - 24.5rem) / 2.05); font-weight: 700; font-size: var(--n); line-height: 0.95; letter-spacing: -0.02em; }
 .name__art { display: block; width: max-content; }
 .name__word { display: block; white-space: nowrap; }
 .name__art i { display: inline-block; font-style: normal; will-change: transform; pointer-events: auto; cursor: pointer; }
@@ -274,6 +274,10 @@ border: 1.5px solid #dc9584; background:
   margin-top: var(--gap); max-width: 32ch; text-wrap: pretty; font-weight: 500;
   font-size: var(--t-l); line-height: 1.35;
 }
+/* the next step, named: the work first, then the CV */
+.hello__go { display: flex; flex-wrap: wrap; gap: var(--half); margin-top: var(--gap); }
+.btn--main { background: var(--rose); border-color: var(--rose); color: var(--on-rose); }
+.btn--main:hover { background: var(--ink); border-color: var(--ink); color: var(--card); }
 
 .lanyard { position: absolute; left: var(--gutter); top: 0; z-index: 2; }
 .lanyard__swing { width: 11.25rem; transform-origin: 50% 0; }
@@ -580,6 +584,11 @@ border: 1.5px solid #dc9584; background:
 
 .burst { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; }
 
+/* a window between phone and laptop: the legend goes under its heading, clear of the buttons along the top */
+@media (min-width: 900px) and (max-width: 1179px) and (min-height: 600px) {
+  .court__head { display: grid; justify-items: start; gap: var(--gap); top: calc(var(--gap) + var(--safe-t)); translate: none; }
+}
+
 /* ---------------- phones and small windows ---------------- */
 
 @media (max-width: 899px), (max-height: 599px) {
@@ -651,6 +660,11 @@ border: 1.5px solid #dc9584; background:
 
   .name { --n: 17svh; }
   .hello__line { font-size: var(--t-s); max-width: 30ch; }
+  /* no height to spare for a row of buttons: they stand beside her name instead */
+  .hello__words { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: end; column-gap: var(--gap); }
+  .hello__words .name { grid-column: 1; grid-row: 1; width: min-content; }      /* as wide as the longer word, so the buttons sit close */
+  .hello__go { grid-column: 2; grid-row: 1; flex-direction: column; align-items: stretch; margin: 0 0 var(--gap); }
+  .hello__line { grid-column: 1 / -1; }
   .lanyard__swing { max-width: 230px; }
   .lanyard__strap { height: 14px; }
   .lanyard__card { grid-template-columns: auto 1fr; column-gap: var(--half); justify-items: start; padding: calc(var(--half) * 2.5) var(--half) var(--half); }
