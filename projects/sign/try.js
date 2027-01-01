@@ -32,7 +32,7 @@ export function player(root, { clips, signs, pick = () => {} }) {
   line.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); film.jump(Math.max(0, Math.min(film.segs.length - 1, film.at() + d))); } if (e.key === 'Home') { e.preventDefault(); film.jump(0); } if (e.key === 'End') { e.preventDefault(); film.jump(film.segs.length - 1); } if (e.key === ' ') { e.preventDefault(); play.click(); } };
   const say = (t) => { swap(save, icon('save'), h('span', null, t)); };
   save.onclick = async () => {
-    if (film.saving) { film.cancelSave(); return; } for (const b of [play, again, ...speeds.children]) b.disabled = true; say('Saving, press to cancel');
+    if (film.saving) { film.cancelSave(); return; } for (const b of [play, again, ...speeds.children]) b.disabled = true; say('Saving. Press to cancel');
     try { const out = await film.save((p) => { save.style.setProperty('--done', `${p}%`); }); if (out) { const a = h('a', { href: URL.createObjectURL(out.blob), download: `signed-${film.name || 'sentence'}.${out.ext}` }); film.saved = out; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } say(out ? 'Saved' : 'Save this video'); setTimeout(() => { if (!film.saving) say('Save this video'); }, 2500); } catch { say('This browser can’t save it'); }
     save.style.removeProperty('--done'); for (const b of [play, again, ...speeds.children]) b.disabled = false;
   };
@@ -72,7 +72,7 @@ export async function translator(root) {
       show(n === 'listening' || n === 'asking'); wait(n === 'loading' || n === 'thinking', n === 'thinking' ? MODEL_MB : info.mb);
       if (n === 'asking') say('Allow the microphone if your browser asks.');
       if (n === 'listening') say(info.again ? 'I missed that. Please say it once more.' : info.by === 'device' ? 'Listening on this device. Say a sentence, then pause.' : 'Listening. Say a sentence, then pause.');
-      if (n === 'loading') say(`Your browser can’t turn speech into text, so I’m loading a speech model. ${Math.round(info.mb || 0)} of ${MODEL_MB} MB, only once. Your voice stays on this device.`);
+      if (n === 'loading') say(`Your browser can’t turn speech into text, so I’m loading a speech model, just this once: ${Math.round(info.mb || 0)} of ${MODEL_MB} MB. Your voice stays on this device.`);
       if (n === 'thinking') say('Writing down what you said…');
       if (n === 'refused') say('The microphone is blocked. Press the icon beside the web address, allow the microphone, then press Speak again. Typing works too.');
       if (n === 'nomic') say('I can’t find a microphone. You can type the sentence instead.');

@@ -71,10 +71,10 @@ const ROOMS = {
 const SPOT_X = { yoga: 0.2, travel: 0.18, hoops: 0.6, dance: 0.8 };
 
 const LINES = {
-  work: 'One sec, I’m nearly done',
+  work: 'One sec, I’m nearly done.',
   travel: 'Back on Monday!',
   hoops: 'One more game?',
-  dance: 'Best part of my week',
+  dance: 'Best part of my week.',
 };
 
 let her = null;
@@ -403,7 +403,7 @@ pit = createPit($('court'), $('pit'), $('hoop'), {
   onSwish(name, x, y, score) {
     burst(x, y, 18);
     if (her && here === 'kit') { her.react('cheer'); speak(score === 1 ? `${name}. Nice shot!` : `${name}!`, 1700); }
-    $('live').textContent = `${name} went in. Score ${score}.`;
+    $('live').textContent = `${name} went in. Score: ${score}.`;
   },
 });
 tips.text((el) => el.dataset.tip || pit.note(el));
@@ -438,7 +438,7 @@ arcade = createArcade({
     for (const b of bows) b.hidden = got.has(b.dataset.bow);
     $('found-n').textContent = `${got.size}/${bows.length}`;
     $('found').setAttribute('aria-label', `Bow hunt: ${got.size} of ${bows.length} found`);
-    $('found').dataset.tip = got.size === bows.length ? 'You found all five. Press to hide them again.' : got.size ? `${bows.length - got.size} to go. Some of them are inside things.` : 'I hid five bows on this page. See if you can find them.';
+    $('found').dataset.tip = got.size === bows.length ? 'You found all five. Press to hide them again.' : got.size ? `${bows.length - got.size} to go. Some bows are hidden inside things.` : 'I hid five bows on this page. See if you can find them.';
     $('found').classList.toggle('is-done', got.size === bows.length);
     try { sessionStorage.setItem('bows', JSON.stringify([...got])); } catch { /* fine without */ }
   };
@@ -520,7 +520,7 @@ createCharacter($('world'), {
   her.mood(window.nikitaTheme.isDark(), window.nikitaTheme.cloud());
   her.prize($('found').classList.contains('is-done'));
   goTo(here, { jump: true });
-  if (here === 'top') speak('Hi! Poke around, most things move.', 4200);
+  if (here === 'top') speak('Hi! Poke around. Most things move.', 4200);
 }).catch(() => {
   her = null;
   document.documentElement.classList.add('no-webgl');

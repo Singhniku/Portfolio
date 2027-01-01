@@ -9,7 +9,7 @@ Drop your own images in this folder (jpg, png or webp), then list them in `photo
 ]
 ```
 
-The section stays hidden while that list is empty. Four to eight pictures looks best. Keep each one
+The section stays hidden while that list is empty. Four to eight pictures look best. Keep each one
 under about 400 KB (1600 px on the long edge is plenty) so the page stays quick.
 
-Only your own photographs, please, and ask anyone else who appears in them.
+Please use only your own photographs, and check with anyone else who appears in them.

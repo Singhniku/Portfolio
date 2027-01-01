@@ -135,8 +135,8 @@
     const look = isDark() ? 'dark' : 'light';
     /* a switch with a sun side and a moon side; your own colours put a palette on whichever side is up */
     btn.innerHTML = ['light', 'dark'].map((side) => `<span class="th__side${side === look ? ' is-on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[side === look && mode === 'custom' ? 'custom' : side]}</svg></span>`).join('');
-    btn.setAttribute('aria-label', `${mode === 'auto' ? `Following your device, ${look} now` : `Theme: ${mode}`}. Choose light, dark or your own`);
-    panel.querySelector('.th__hint').textContent = mode === 'auto' ? `Following your device, which is on ${look}` : '';
+    btn.setAttribute('aria-label', `${mode === 'auto' ? `Following your device, which is set to ${look}` : `Theme: ${mode}`}. Choose light, dark or your own`);
+    panel.querySelector('.th__hint').textContent = mode === 'auto' ? `Following your device, which is set to ${look}.` : '';
     const set = (group, value) => { for (const i of panel.querySelectorAll(`[name="th-${group}"]`)) i.checked = i.value === value; };
     set('mode', mode); set('base', isDark() ? 'dark' : 'light'); set('colour', state.colour); set('size', state.size);
     panel.querySelector('.th__own').hidden = mode !== 'custom';
@@ -182,7 +182,7 @@
       <p class="th__hint" role="status"></p>
       <div class="th__own" hidden>
         <fieldset><legend>Sky</legend><div class="th__row th__pills">${radio('base', 'light', '<b>Day</b>')}${radio('base', 'dark', '<b>Night</b>')}</div></fieldset>
-        <fieldset><legend>Colour</legend><div class="th__row">${COLOURS.map(([n, c]) => radio('colour', c, `<i class="th__dot" style="--c:${c}"></i>`, n)).join('')}<label class="th__o th__any" title="Any colour"><input type="color" aria-label="Pick any colour"><i class="th__dot"></i></label></div></fieldset>
+        <fieldset><legend>Color</legend><div class="th__row">${COLOURS.map(([n, c]) => radio('colour', c, `<i class="th__dot" style="--c:${c}"></i>`, n)).join('')}<label class="th__o th__any" title="Any color"><input type="color" aria-label="Pick any color"><i class="th__dot"></i></label></div></fieldset>
         <fieldset><legend>Text size</legend><div class="th__row th__pills">${radio('size', 's', '<b style="font-size:.85em">A</b>', 'Small')}${radio('size', 'm', '<b>A</b>', 'Normal')}${radio('size', 'l', '<b style="font-size:1.3em">A</b>', 'Large')}</div></fieldset>
       </div>`;
     document.body.append(panel);

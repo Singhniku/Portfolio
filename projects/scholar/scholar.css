@@ -116,3 +116,6 @@
 @media (max-width: 639px) { #overview .space, #approval .space { height: 300px; } }
 @media (max-height: 500px) { #overview .space, #approval .space, #scoring .space { height: 270px; } }
 @media (max-width: 820px) and (min-height: 600px) { #scoring .s-split > :first-child { position: sticky; top: 64px; z-index: 4; background: var(--panel); padding-bottom: var(--space-half); } #scoring .space { height: 290px; } }
+/* on a pressed box the small line needs the strong ink too */
+.s-map [aria-pressed="true"] text.sub { fill: var(--ink); }
+@media (pointer: coarse) { .s-line { min-height: 2.25rem; } }

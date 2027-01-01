@@ -322,3 +322,4 @@ pre { tab-size: 72px; font-variant-numeric: tabular-nums; }
 .space--off::after { content: "This browser can't show 3D, but the rest of the page works."; position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space); text-align: center; color: var(--ink-2); }
 @media (max-width: 920px) { .topbar { min-height: 56px; } .topbar .brand { min-height: 2.5rem; padding-right: var(--space); } .navlink { min-height: 2.5rem; } .themes button { min-height: 2.5rem; } .railfoot > a, .more a, .more summary { min-height: 2.5rem; display: flex; align-items: center; } .rail { overflow-y: auto; } .rail nav { flex: none; overflow: visible; } }
 @media (max-width: 639px) { .space { height: min(var(--space-h, 430px), 380px); } }
+@media (pointer: coarse) { input[type="range"] { min-height: 2.5rem; } }

@@ -30,16 +30,18 @@ I also hid five bows around the page. The sun, the clouds and the butterflies do
 
 ## Light, dark or your own
 
-<p align="center"><img src="docs/themes-4.webp" alt="The same page by day, by moonlight, and in a custom theme with another colour" width="840"></p>
+<p align="center"><img src="docs/themes-4.webp" alt="The same page by day, by moonlight, and in a custom theme with another color" width="840"></p>
 
-The page follows your device, so a phone set to dark gets the night version. You can change that with the sun and moon switch at the top. Custom lets you pick your own colour and the text size.
+The page follows your device, so a phone set to dark gets the night version. You can change that with the sun and moon switch at the top. Custom lets you pick your own color and text size.
 
 ## The projects
 
-- dspy-rag: I let a tool rewrite my prompts, then checked whether the answers got better. [What I found](https://singhniku.github.io/dspy-rag/)
-- Agent Reliability Lab: I gave three small AI models the same jobs, five times each. [How it works](https://singhniku.github.io/agent-reliability-lab/) · [Lab](https://singhniku.github.io/Portfolio/lab/) *(the lab shows sample data for now)*
-- Speech to sign: it turns a spoken sentence into American Sign Language signs. [Try it](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
-- scholar-bot: it fills in job application forms and asks a person before sending them.
+<p align="center"><img src="docs/pages-1.webp" alt="Four project pages: three small robots answer a question while an owl marks them, robots answer the phone, a woman signs the word doctor, and a toy train waits at a red signal" width="840"></p>
+
+- dspy-rag: I let tools rewrite my prompts, then checked whether the answers got better. [Try it and see what I found](https://singhniku.github.io/dspy-rag/)
+- Agent Reliability Lab: I gave three small AI models the same jobs, five times each. [Read how it works](https://singhniku.github.io/agent-reliability-lab/), or [watch the 1,395 real calls](https://singhniku.github.io/Portfolio/lab/)
+- Speech to sign: you type or say a sentence, and it answers with one video in American Sign Language. [Try it](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
+- scholar-bot: it fills in job application forms and asks a person before sending them. [See it work](https://singhniku.github.io/Portfolio/projects/scholar-bot.html)
 
 ## How it works
 
@@ -61,7 +63,7 @@ flowchart LR
     class main,sky,her,model,face,pit,arcade,reveal file
 ```
 
-It works on phones held either way, and everything that opens with a mouse also opens with a tap or the keyboard. If you have reduced motion switched on, nothing moves. Without 3D support you get a still picture of her instead.
+It works on phones held either way, and everything that opens with a mouse also opens with a tap or the keyboard. If you have reduced motion switched on, nothing moves. Without 3D support, you get a still picture of her instead.
 
 <p align="center"><img src="docs/phone-4.webp" alt="The site on a phone" width="230"></p>
 
@@ -80,7 +82,7 @@ Then open <http://localhost:4173>. Add `?still` to the address to see it without
 |---|---|
 | `index.html` | All the words. Edit text here |
 | `css/theme.css` | The font, the text sizes, the gap and the corners every page uses |
-| `css/style.css` | Colours at the top, then one block per room |
+| `css/style.css` | Colors at the top, then one block per room |
 | `js/theme.js` | Light, dark and custom, shared by every page |
 | `js/main.js` | Rooms, sky and dock. `ROOMS` is the table to edit |
 | `js/character.js` | Her outfits, scenes, moves and props |
@@ -90,18 +92,19 @@ Then open <http://localhost:4173>. Add `?still` to the address to see it without
 | `js/reels.js` | The travel photos, and the reels that open from them |
 | `assets/reels/` | The photos |
 | `js/reveal.js`, `js/pit.js` | Hover notes, and the ball pit's physics |
-| `lab/` | Agent Reliability Lab, with its own styles |
-| `projects/` | Full pages for projects without a home of their own |
+| `lab/` | Agent Reliability Lab, where you can watch the real calls |
+| `projects/` | Full pages for speech to sign and scholar-bot, and the kit that every project page shares |
 | `vendor/` | Pinned libraries |
 
 </details>
 
 <details>
-<summary><b>Licences</b></summary>
+<summary><b>Licenses</b></summary>
 
 three.js and Lenis are MIT (`vendor/LICENSE-*.txt`). GSAP uses its
-[standard "no charge" licence](https://gsap.com/standard-license). The font is Cabin, from Google
-Fonts, under the SIL Open Font Licence. The robot in `lab/` is RobotExpressive by Tomás Laulhé, modified
-by Don McCurdy (CC0).
+[standard "no charge" license](https://gsap.com/standard-license). The font is Cabin, from Google
+Fonts, under the SIL Open Font License. The sign videos in
+`projects/media/signs/` come from [ASL Signbank](https://aslsignbank.com) (Hochgesang, Crasborn and
+Lillo-Martin) under CC BY-NC-SA 4.0, and so do the small pictures of them in `projects/sign/posters/`.
 
 </details>

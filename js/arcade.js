@@ -120,7 +120,7 @@ export function createArcade({ still, onScore = () => {}, onEnd = () => {} }) {
       const best = Math.max(score, keep.get('best-hearts'));
       const record = score > keep.get('best-hearts');
       keep.set('best-hearts', best);
-      offer(`${lives <= 0 ? 'The bugs got you.' : 'Time!'} You caught ${score}.${record && score ? ' That’s your best yet!' : ` Best so far: ${best}.`}`, 'Again');
+      offer(`${lives <= 0 ? 'The bugs got you.' : 'Time’s up!'} You scored ${score}.${record && score ? ' That’s your best yet!' : ` Best so far: ${best}.`}`, 'Again');
       onEnd('hearts', score, record && score > 0, ...spot());
     }
   }
