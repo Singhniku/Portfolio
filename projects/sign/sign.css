@@ -131,3 +131,8 @@
 @media (max-width: 760px) { .dict-top { grid-template-columns: 1fr; gap: var(--space-half); } .dgrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } .wcard { font-size: var(--t-text); } .spell-now { right: 4%; } }
 
 .how-keys { display: flex; flex-wrap: wrap; gap: var(--space-half); margin-top: var(--space-half); } .how-keys .chips { margin: 0; } .how-keys + .says { margin-top: var(--space-half); min-height: 1.6em; }
+
+/* the video waits for the list of signs, so its place is kept free */
+.trier .film:empty { min-height: 75vh; }
+.trier .examples:empty { min-height: 2.5rem; }
+@media (scripting: none), print { .trier .film:empty, .trier .examples:empty { min-height: 0; } }
