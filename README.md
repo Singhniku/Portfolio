@@ -36,11 +36,10 @@ The page follows your device, so a phone set to dark gets the night version. You
 
 ## The projects
 
-<p align="center"><img src="docs/pages-1.webp" alt="Four project pages: three small robots answer a question while an owl marks them, robots answer the phone, a woman signs the word doctor, and a toy train waits at a red signal" width="840"></p>
+<p align="center"><img src="docs/pages-2.webp" alt="Three project pages: small robots answer a question while an owl marks them, robots answer the phone, and a toy train waits at a red signal" width="900"></p>
 
 - dspy-rag: I let tools rewrite my prompts, then checked whether the answers got better. [Try it and see what I found](https://singhniku.github.io/dspy-rag/)
 - Agent Reliability Lab: I gave three small AI models the same jobs, five times each. [Read how it works](https://singhniku.github.io/agent-reliability-lab/), or [watch the 1,395 real calls](https://singhniku.github.io/Portfolio/lab/)
-- Speech to sign: you type or say a sentence, and it answers with one video in American Sign Language. [Try it](https://singhniku.github.io/Portfolio/projects/speech-to-sign.html)
 - scholar-bot: it fills in job application forms and asks a person before sending them. [See it work](https://singhniku.github.io/Portfolio/projects/scholar-bot.html)
 
 ## How it works
@@ -93,7 +92,7 @@ Then open <http://localhost:4173>. Add `?still` to the address to see it without
 | `assets/reels/` | The photos |
 | `js/reveal.js`, `js/pit.js` | Hover notes, and the ball pit's physics |
 | `lab/` | Agent Reliability Lab, where you can watch the real calls |
-| `projects/` | Full pages for speech to sign and scholar-bot, and the kit that every project page shares |
+| `projects/` | The full page for scholar-bot, and the kit that every project page shares |
 | `vendor/` | Pinned libraries |
 
 </details>
@@ -103,8 +102,6 @@ Then open <http://localhost:4173>. Add `?still` to the address to see it without
 
 three.js and Lenis are MIT (`vendor/LICENSE-*.txt`). GSAP uses its
 [standard "no charge" license](https://gsap.com/standard-license). The font is Cabin, from Google
-Fonts, under the SIL Open Font License. The sign videos in
-`projects/media/signs/` come from [ASL Signbank](https://aslsignbank.com) (Hochgesang, Crasborn and
-Lillo-Martin) under CC BY-NC-SA 4.0, and so do the small pictures of them in `projects/sign/posters/`.
+Fonts, under the SIL Open Font License.
 
 </details>

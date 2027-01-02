@@ -374,7 +374,7 @@ border: 1.5px solid #dc9584; background:
 
 .works { display: grid; grid-template-columns: 1fr min(27vw, 380px) 1fr; grid-template-rows: 1fr 1fr; gap: var(--gap); padding: var(--head) var(--gutter) var(--dock); align-items: center; }
 .work { position: relative; justify-self: center; width: min(100%, 45svh); }
-.work--rag { grid-area: 1 / 1; } .work--lab { grid-area: 1 / 3; } .work--sign { grid-area: 2 / 1; } .work--bot { grid-area: 2 / 3; }
+.work--rag { grid-area: 1 / 1; } .work--bot { grid-area: 2 / 1; } .work--lab { grid-area: 1 / 3 / 3 / 4; }
 .work__toy {
   position: relative; aspect-ratio: 4 / 3; max-height: 26svh; margin: 0 auto; overflow: hidden;
   border: 2px solid var(--pencil); box-shadow: 0 22px 32px -18px rgb(var(--shade) / calc(0.42 * var(--sh)));
@@ -383,12 +383,11 @@ border: 1.5px solid #dc9584; background:
 }
 .work.is-open .work__toy { translate: 0 -6px; rotate: calc(var(--lean, 1) * -1.4deg); }
 .work__toy svg { width: 100%; height: 100%; }
-/* four shapes, one for each kind of thing: a courtroom arch, a test tunnel, a speech bubble, a ticket */
+/* three shapes, one for each kind of thing: a courtroom arch, a test tunnel, a ticket */
 .work--rag .work__toy { background: #f8eee3; border-radius: 46% 46% 22px 22px / 62% 62% 22px 22px; }
 .work--lab .work__toy { background: #fdf8f1; border-radius: 34px; }
-.work--sign .work__toy { background: #fbf5ec; border-radius: 50% 50% 50% 14px / 50% 50% 50% 14px; }
 .work--bot .work__toy { background: #f3e6d6; border-radius: 22px 22px 46% 46% / 22px 22px 34% 34%; }
-[data-theme="dark"] :is(.work--rag, .work--lab, .work--sign, .work--bot) .work__toy { background: #4b4778; }
+[data-theme="dark"] :is(.work--rag, .work--lab, .work--bot) .work__toy { background: #4b4778; }
 [data-theme="dark"] :is(.work__toy > svg, .pair__face svg, .mail > svg) { filter: brightness(0.93); }
 [data-theme="dark"] .view__pane img { filter: brightness(0.9); }
 [data-theme="dark"] .legend__b, [data-theme="dark"] .ball { filter: brightness(0.94); --sh: 0.9; color: #42322a; }
@@ -417,7 +416,7 @@ border: 1.5px solid #dc9584; background:
 
 /* the toys. Six-second loops; they only run while the room is on screen. */
 .work__toy svg :is(g, use) { transform-box: view-box; animation-duration: 6s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-play-state: paused; }
-.is-here .work__toy svg :is(g, use), .is-here .sign-wave rect, .is-here .sign-hand rect { animation-play-state: running; }
+.is-here .work__toy svg :is(g, use) { animation-play-state: running; }
 .rag-stamp { animation-name: rag-stamp; } .rag-tick { animation-name: rag-tick; transform-origin: 176px 186px; } .rag-cross { animation-name: rag-cross; transform-origin: 176px 186px; } .rag-lens { animation-name: rag-lens; }
 @keyframes rag-stamp { 0%, 100% { translate: 0 0; } 9% { translate: 0 -10px; } 14%, 17% { translate: 0 92px; } 26% { translate: 0 0; } }
 @keyframes rag-tick { 0%, 14% { scale: 0; } 18%, 56% { scale: 1; } 60%, 100% { scale: 0; } }
@@ -438,15 +437,6 @@ border: 1.5px solid #dc9584; background:
 @keyframes lamp-bad { 0%, 52% { fill: #fff; } 56%, 100% { fill: #8a6a55; } }
 @keyframes lamp-ask { 0%, 38% { fill: #fff; } 42%, 100% { fill: #f3dca6; } }
 
-.sign-wave rect { transform-box: fill-box; transform-origin: 50% 50%; animation: wave 0.7s ease-in-out infinite alternate; animation-play-state: paused; }
-.sign-wave rect:nth-child(2n) { animation-duration: 0.52s; } .sign-wave rect:nth-child(3n) { animation-duration: 0.86s; }
-@keyframes wave { from { scale: 1 0.3; } to { scale: 1 1; } }
-.sign-hand rect { transform-box: fill-box; transform-origin: 50% 100%; animation: 6s ease-in-out infinite; animation-play-state: paused; }
-.sign-hand .f1 { animation-name: f1; } .sign-hand .f2, .sign-hand .f3 { animation-name: f23; } .sign-hand .f4 { animation-name: f4; } .sign-hand .f5 { transform-origin: 100% 50%; animation-name: f5; }
-@keyframes f1 { 0%, 100% { scale: 1 1; } }
-@keyframes f23 { 0%, 24% { scale: 1 1; } 30%, 88% { scale: 1 0.34; } 94%, 100% { scale: 1 1; } }
-@keyframes f4 { 0%, 56% { scale: 1 1; } 62%, 88% { scale: 1 0.42; } 94%, 100% { scale: 1 1; } }
-@keyframes f5 { 0%, 56% { scale: 1 1; } 62%, 88% { scale: 0.5 1; } 94%, 100% { scale: 1 1; } }
 
 .bot-paper { animation-name: paper; } .bot-gate { animation-name: bot-gate; transform-origin: 200px 198px; } .bot-finger { animation-name: finger; } .bot-yes { animation-name: yes; } .bot-plane { animation-name: plane; transform-origin: 190px 150px; }
 @keyframes paper { 0%, 4% { translate: -34px 0; opacity: 0; } 9% { opacity: 1; } 30%, 60% { translate: 44px 0; opacity: 1; } 64%, 100% { translate: 44px 0; opacity: 0; } }
@@ -678,7 +668,7 @@ border: 1.5px solid #dc9584; background:
   .view__pane { height: 27svh; }
   .view__name { min-height: 1.9em; }
 
-  #projects > .works { height: 100svh; display: grid; grid-template: 1fr / repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: center; padding: var(--head) var(--gutter) var(--dock); }
+  #projects > .works { height: 100svh; display: grid; grid-template: 1fr / repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: center; padding: var(--head) var(--gutter) var(--dock); }
   .works h2 { position: absolute; margin: 0; }
   .work { grid-area: auto; width: 100%; margin: 0; }
   .work__cap h3 { font-size: var(--t-m); } .work__cap p { font-size: var(--t-xs); }
@@ -712,7 +702,7 @@ border: 1.5px solid #dc9584; background:
 .still .rag-stamp { translate: 0 -6px; } .still .rag-tick { scale: 0; } .still .bot-plane { scale: 0; }
 .still .b1 { translate: 196px 0; } .still .b2 { translate: 168px 17px; rotate: 58deg; } .still .b3 { translate: 62px 0; }
 .still .l1 { fill: #e7b4ab; } .still .l2 { fill: #8a6a55; } .still .l3 { fill: #f3dca6; }
-.still .sign-hand :is(.f2, .f3) { scale: 1 0.34; } .still .bot-paper { translate: 44px 0; }
+.still .bot-paper { translate: 44px 0; }
 
 /* without JavaScript everything is simply written out */
 .no-js .room--hold { height: auto; } .no-js .room--hold > .room__pin { position: static; height: auto; }

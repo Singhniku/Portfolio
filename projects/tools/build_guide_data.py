@@ -1,9 +1,8 @@
-"""Runs both projects and saves what really came out, for the "How it's built" pages.
+"""Runs scholar-bot and saves what really came out, for its "How it's built" pages.
 
     cd scholar-bot && python3 …/projects/tools/build_guide_data.py scholar
-    cd Real-time-Speech-to-Sign-Language-Translator && PYTHONPATH=src python3 …/build_guide_data.py sign
 
-Nothing here is typed in by hand except the made-up résumé and the made-up sentence.
+Nothing here is typed in by hand except the made-up résumé.
 """
 import asyncio, io, json, sys, tempfile
 from pathlib import Path
@@ -76,73 +75,9 @@ def scholar():
     save("scholar-guide", {"cv": CV, "read": rd, "form": form, "pdf": facts, "tests": tests, "states": states, "models": AIClient._GEMINI_FALLBACK_ORDER})
 
 
-def sign():
-    import math
-    from s2s.builder import build_pipeline
-    from s2s.contracts.messages import AudioFrame, new_id
-    from s2s.core.config import Settings
-    from s2s.core.telemetry import METRICS
-    from s2s.data import sign_dictionary
-    from s2s.eval.datasets import load_translation
-    from s2s.eval.harness import _text_to_gloss, compare_to_baseline, evaluate_translation, load_baseline
-    from s2s.gateway.protocol import render_to_wire
-
-    settings = Settings.load()
-    said = "um hello my name is Nikita"
-
-    async def trace():
-        pipe = build_pipeline(settings); await pipe.warmup(); seen = []
-        for stage in pipe.stages:
-            def tap(stage=stage, inner=stage.process):
-                async def process(msg, ctx):
-                    async for out in inner(msg, ctx): seen.append([stage.name, out]); yield out
-                return process
-            stage.process = tap()
-        n = 320; tone = [0.3 * math.sin(2 * math.pi * 180 * i / 16000) for i in range(n)]
-        sid = "demo"; pipe.scratch(sid)["asr_script"] = [said]; env = dict(session_id=sid, trace_id="t")
-        frames = [tone] * 60 + [[0.0] * n] * 20; done = []
-        for f in frames: done += await pipe.push(AudioFrame(samples=f, segment_id=new_id(), **env))
-        return seen, done, len(frames)
-
-    seen, done, count = asyncio.run(trace())
-    keep = {"vad": ("start_ms", "end_ms", "sample_rate"), "asr": ("text", "confidence", "language"), "nlu": ("tokens", "removed_disfluencies", "spans"),
-            "translation": ("glosses", "gloss_confidence"), "production": ("total_duration_ms", "degraded", "degrade_reason", "modality"), "rendering": ("caption", "modality", "degraded")}
-    steps = []
-    for name, out in seen:
-        d = json.loads(out.model_dump_json()); row = {k: d[k] for k in keep[name]}
-        if "samples" in d: row["samples"] = len(d["samples"])
-        if name in ("production", "rendering"): row["units"] = [[u["gloss"], u["kind"], u["clip_id"], u["duration_ms"]] for u in d["units"]]
-        steps.append([name, type(out).__name__, row])
-    wire = json.loads(render_to_wire(done[0])); wire["segment_id"] = wire["session_id"] = "…"
-
-    # time: the same sentence many times, rules only
-    async def timed():
-        METRICS.reset(); pipe = build_pipeline(settings); await pipe.warmup()
-        for i in range(400):
-            sid = f"s{i}"; pipe.scratch(sid)["asr_script"] = [said]
-            await pipe.push(AudioFrame(session_id=sid, samples=[0.3] * 320, is_final=True))
-        return METRICS.snapshot()["latency_ms"]
-    took = asyncio.run(timed())
-    speed = {k.split("=")[-1].rstrip("}"): v["p50"] for k, v in took.items() if "stage" in k}
-    speed["all"] = took["pipeline_latency_ms"]["p50"]
-
-    def scores(strip):
-        s = Settings.load(); s.nlu.strip_disfluencies = strip
-        rows = [[e.slice, e.text, " ".join(e.gloss), " ".join(asyncio.run(_text_to_gloss(e.text, s)))] for e in load_translation(None)]
-        report = evaluate_translation(s)
-        return {"rows": rows, "report": report, "blocked": [[r.slice, r.metric, r.baseline, r.current] for r in compare_to_baseline(report, load_baseline())]}
-
-    import os, subprocess
-    def printed(*cmd): return subprocess.run([sys.executable, *cmd], capture_output=True, text=True, env={**os.environ, "PYTHONPATH": "src"}).stdout.rstrip().split("\n")
-    typed = {"demo": printed("scripts/run_pipeline_demo.py"), "test": printed("-m", "pytest", "-q", "-p", "no:cacheprovider"), "eval": printed("scripts/run_eval.py")}
-
-    save("sign-guide", {"typed": typed, "said": said, "frames": count, "steps": steps, "wire": wire, "speed": speed, "clips": len(sign_dictionary.vocabulary()),
-                        "budget": settings.latency_budget_ms, "vad": {"gate": settings.vad.energy_threshold, "least": settings.vad.min_speech_ms, "hold": settings.vad.hangover_ms},
-                        "whole": scores(True), "broken": scores(False)})
-
 
 def save(name, data):
     p = OUT / f"data/{name}.json"; p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n"); print(p, p.stat().st_size)
 
 
-{"scholar": scholar, "sign": sign}[sys.argv[1]]()
+{"scholar": scholar}[sys.argv[1]]()
